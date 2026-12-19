@@ -1,7 +1,17 @@
-# Qwen4 Flash / Flash-Next Forecast
+# Qwen4 27B / Flash / Air Forecast
 
-> Tracking public clues and expected specs of **Qwen4 Flash**, the successor to Qwen3.8-Flash-Next · switching to hands-on benchmarks once weights drop
-> Stage: **watching** · Updated 2026-12-19 · [中文版](./README.md) · [Qwen3.8-Flash-Next benchmark archive](./archive/docs/qwen3.8-flash-next-benchmark-archive.en.md) · [Legacy homepage](./archive/index.html)
+> Tracking the latest public leads on the unreleased **Qwen4-27B / Flash / Air** tiers · switches to measured results once weights land
+> Status: **watch** · Updated 2026-12-19 · [简体中文](./README.md) · Merged from `qwen4-27b-forecast` + `qwen4-flash-air-forecast`
+
+## 🗂️ Scope
+
+| Tier | Location | Status |
+|---|---|---|
+| **Qwen4-27B** | [`qwen4-27b/README_EN.md`](./qwen4-27b/README_EN.md) ([中文](./qwen4-27b/README.md)) | Watch · no weights |
+| **Qwen4 Flash** | This page (news / specs / family lineup / deployment ledger below) | Watch · no model ID |
+| **Qwen4 Air** | This page + [`qwen4-27b/README_EN.md`](./qwen4-27b/README_EN.md) (Dec 09 PR #9 lead) | Watch · rumored codename |
+
+> Both repos' `archive/` trees are preserved: Flash / Air at the repo root, 27B under `qwen4-27b/archive/`. Evidence grading applies (🟢 first-party / 🟡 lead / 🔴 rumor / ⚫ blank); no numeric extrapolation for unreleased tiers.
 
 ---
 

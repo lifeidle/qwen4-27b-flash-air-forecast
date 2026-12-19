@@ -1,7 +1,17 @@
-# Qwen4 Flash / Flash-Next Forecast
+# Qwen4 27B / Flash / Air Forecast
 
-> 追踪 **Qwen4 Flash**（Qwen3.8-Flash-Next 的正代后继）的最新公开线索与预期表现 · 权重 / API 上线后切换为实测
-> 当前阶段：**观察期** · 更新：2026-12-19 · [English](./README_EN.md) · [Qwen3.8-Flash-Next 实测档案](./archive/docs/qwen3.8-flash-next-benchmark-archive.md) · [旧版主页](./archive/index.html)
+> 追踪 **Qwen4-27B / Flash / Air** 三个未发布档位的最新公开线索与预期表现 · 权重 / API 上线后切换为实测
+> 当前阶段：**观察期** · 更新：2026-12-19 · [English](./README_EN.md) · 本仓由 `qwen4-27b-forecast` 与 `qwen4-flash-air-forecast` 合并而来
+
+## 🗂️ 本仓覆盖范围 / Scope
+
+| 型号 | 位置 | 状态 |
+|---|---|---|
+| **Qwen4-27B** | [`qwen4-27b/README.md`](./qwen4-27b/README.md)（[English](./qwen4-27b/README_EN.md)） | 观察期 · 权重未发布 |
+| **Qwen4 Flash** | 本页（下方最新消息 / 规格 / 家族线路图 / 部署账本） | 观察期 · 无独立 model ID |
+| **Qwen4 Air** | 本页 + [`qwen4-27b/README.md`](./qwen4-27b/README.md)（12-09 PR #9 线索） | 观察期 · 疑似代号，未证实 |
+
+> 两仓原有 `archive/` 档案均完整保留：Flash / Air 的档案在本仓根目录 `archive/`，27B 的档案在 `qwen4-27b/archive/`。消息按证据分级（🟢 一手 / 🟡 线索 / 🔴 传闻 / ⚫ 空白），未发布型号不做数字外推。
 
 ---
 
