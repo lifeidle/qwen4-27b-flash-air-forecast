@@ -1,7 +1,7 @@
 # Qwen4 Flash / Flash-Next Forecast
 
 > Tracking public clues and expected specs of **Qwen4 Flash**, the successor to Qwen3.8-Flash-Next · switching to hands-on benchmarks once weights drop
-> Stage: **watching** · Updated 2026-12-12 · [中文版](./README.md) · [Qwen3.8-Flash-Next benchmark archive](./archive/docs/qwen3.8-flash-next-benchmark-archive.en.md) · [Legacy homepage](./archive/index.html)
+> Stage: **watching** · Updated 2026-12-19 · [中文版](./README.md) · [Qwen3.8-Flash-Next benchmark archive](./archive/docs/qwen3.8-flash-next-benchmark-archive.en.md) · [Legacy homepage](./archive/index.html)
 
 ---
 
@@ -10,12 +10,13 @@
 ![News grid light](./archive/assets/qwen4-news-grid.svg#gh-light-mode-only)
 ![News grid dark](./archive/assets/qwen4-news-grid-dark.svg#gh-dark-mode-only)
 
-**Current assessment (Dec 12)**: Qwen4 Flash is **announced but not available** — no model ID, weights, pricing or spec sheet. On Dec 9 an unannounced model `qwen4-air` surfaced in Qwen's own repo (community speculates it may be Flash's internal codename or a lower tier — **no official basis**); the family has already shipped Max (API-only) and 35B-A3B (open weights), Flash remains the next release window worth watching.
+**Current assessment (Dec 19)**: Qwen4 Flash is **announced but not available** — no model ID, weights, pricing or spec sheet. On Dec 18 leaker shaun said he has information on **Flash** but is **unsure about Air** — neither confirming nor denying Air=Flash, so the community link remains speculation. The family has shipped Max (API-only) and 35B-A3B (open weights); Flash remains the next release window worth watching.
 
 <details><summary>Full news list with source links (click to expand)</summary>
 
 | Time | News | Grade | Source |
 |---|---|:---:|---|
+| **Dec 18** | When asked about `qwen4-air`, leaker shaun said he has information on **Flash** but is unsure about Air; separately said 27B is still training and teased a 300–400B coding-specialized model. No official word; the Air↔Flash relation remains unresolved | 🟡 | [Zhixing/Xiang via NetEase](https://www.163.com/dy/article/LEEI00LJ0556KHRQ.html) |
 | **Dec 12** | Model Studio list re-checked: still no `qwen4-flash` / `qwen4-air` / `qwen4-27b`; HF @Qwen has no matching weights either (401 control test is uninformative) | 🟢 | [Model list](https://www.alibabacloud.com/help/tc/model-studio/vision-model) |
 | **Dec 9** | Unannounced model `qwen4-air` appeared in QwenLM/open-computer-use PR #9 (0.30.0, merged): OPCBench macOS 57/100 paired, R2 score 80.47; already used internally since 0.29.0. **Whether it is Flash's codename is community speculation only** — no official announcement | 🟢 | [PR #9](https://github.com/QwenLM/open-computer-use/pull/9) |
 | **Dec 7** | Alibaba Model Studio list still shows only `qwen4-max` / `qwen4-35b-a3b` / `qwen3.8-flash` — no `qwen4-flash` | 🟢 | [Model list](https://www.alibabacloud.com/help/tc/model-studio/vision-model) |
