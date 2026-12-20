@@ -7,9 +7,9 @@
 
 | Tier | Location | Status |
 |---|---|---|
-| **Qwen4-27B** | [`qwen4-27b/README_EN.md`](./qwen4-27b/README_EN.md) ([中文](./qwen4-27b/README.md)) | Watch · no weights |
+| **Qwen4-27B** | [`qwen4-27b/README.md`](./qwen4-27b/README.md) ([中文](./qwen4-27b/README.md)) | Watch · no weights |
 | **Qwen4 Flash** | This page (news / specs / family lineup / deployment ledger below) | Watch · no model ID |
-| **Qwen4 Air** | This page + [`qwen4-27b/README_EN.md`](./qwen4-27b/README_EN.md) (Dec 09 PR #9 lead) | Watch · rumored codename |
+| **Qwen4 Air** | This page + [`qwen4-27b/README.md`](./qwen4-27b/README.md) (Dec 09 PR #9 lead) | Watch · rumored codename |
 
 > Both repos' `archive/` trees are preserved: Flash / Air at the repo root, 27B under `qwen4-27b/archive/`. Evidence grading applies (🟢 first-party / 🟡 lead / 🔴 rumor / ⚫ blank); no numeric extrapolation for unreleased tiers.
 
