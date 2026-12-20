@@ -119,3 +119,5 @@ Vendor-reported results: 35B-A3B beats the 125B / 6B-active Flash-Next on 6 of 1
 ---
 
 > **Disclaimer**: aggregates public information; no certainty is claimed about an unreleased model. Every expectation carries an evidence grade — do not make hardware purchasing decisions before official weights.
+
+- Sister repos: [qwen4-35b-a3b-benchmarks](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks) · [mistral-5-nano-nemochonk-95b-benchmarks](https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks) · [muse-glimmer-1.5-30b-benchmarks](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks) · [llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks) · [qwen4-27b-flash-air-forecast](https://github.com/lifeidle/qwen4-27b-flash-air-forecast)
