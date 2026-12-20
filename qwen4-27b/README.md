@@ -1,7 +1,7 @@
 # Qwen4-27B Forecast
 
 > Tracking the latest public clues and expected performance of Qwen4-27B · switching to benchmarks once weights drop
-> Stage: **watching** · Updated 2026-12-19 · [简体中文](./README.zh.md) · [Previous-gen archive](./archive/docs/qwen3.8-benchmark-archive.en.md)
+> Stage: **watching** · Updated 2026-12-20 · [简体中文](./README.zh.md) · [Previous-gen archive](./archive/docs/qwen3.8-benchmark-archive.en.md)
 
 ---
 
@@ -16,6 +16,7 @@
 
 | Time | News | Grade | Source |
 |---|---|:---:|---|
+| **Dec 20** | At the Amsterdam event, Qwen research scientist Guo Xudong relayed that **Qwen4-27B is expected to launch next week** together with the rest of the Qwen4 family; official channels remain silent and HF still has no weights | 🟡 | WeChat Channels 「算力炼丹炉」 event relay |
 | **Dec 18** | Leaker shaun: Qwen4-27B **still in training**, release depends on reinforcement-learning progress; separately said 27B **does not use Engram** and denied Loop architecture; also teased a 300–400B coding-specialized open model (possibly `qwen4-coder-plus`, hinted in Qwen Code repo Oct 28) — not an official statement; architecture aligns with Dec 3 transformers code, no date | 🟡 | [Zhixing/Xiang calls via NetEase](https://www.163.com/dy/article/LEEI00LJ0556KHRQ.html) |
 | **Dec 10** | r/LocalLLaMA thread (405+ upvotes); community speculates Air sits below Flash / is an internal codename — **no official basis**, no numeric extrapolation | 🟡 | [MindPattern](https://mindpattern.ai/f/38225) |
 | **Dec 9** | QwenLM/open-computer-use PR #9 (v0.30.0, merged) first shows unannounced `qwen4-air`: OPCBench macOS 100 tasks, 57/100 paired, R2 score 80.47 (gpt-6.1-sol 84.74 / deepseek-v4.1-flash 71.72 same-run); internal testing since 0.29.0; no weights/params/announcement; PR #10/#11 no longer mention it | 🟢 | [PR #9](https://github.com/QwenLM/open-computer-use/pull/9) · [diff](https://github.com/QwenLM/open-computer-use/pull/9/files) |
