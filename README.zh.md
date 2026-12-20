@@ -20,13 +20,16 @@
 ![最新消息网格 · 浅色](./archive/assets/qwen4-news-grid.svg#gh-light-mode-only)
 ![最新消息网格 · 深色](./archive/assets/qwen4-news-grid-dark.svg#gh-dark-mode-only)
 
-**当前判断（12-19）**：Qwen4 Flash **已官宣但尚未开放**——没有独立 model ID、权重、价格或参数表。12-18 爆料者 shaun 称自己掌握的是 Flash 的消息、**对 Air 并不确定**——既未证实也未否认 Air=Flash，社区关联仍属推测。家族已落地 Max（API）与 35B-A3B（开源权重），Flash 仍是下一档值得盯的发布窗口。
+**当前判断（12-20）**：Qwen4 Flash **已官宣但尚未开放**——没有独立 model ID、权重、价格或参数表；12-20 阿姆斯特丹现场研究科学家郭旭东转述 CTO 口径「Qwen4 全系下周上线（27B 同步）」（🟡 现场转述，官方仍未公告），社区还在 qwen-code 中挖到 `qwen4-omni-120b-think` 预埋配置。12-18 爆料者 shaun 称自己掌握的是 Flash 的消息、**对 Air 并不确定**——Air=Flash 仍属推测。家族已落地 Max（API）与 35B-A3B（开源权重），Flash 是下周窗口的头号观察对象。
+
+> 等 Qwen4 期间想先上手同档模型：见下节「同档开放模型参照」（Muse Glimmer 1.5-30B / Mistral 5 Nano 95B）。
 
 <details><summary>逐条消息与来源链接（点击展开）</summary>
 
 | 时间 | 消息 | 等级 | 来源 |
 |---|---|:---:|---|
 | **12-20** | 阿姆斯特丹活动现场，千问团队研究科学家郭旭东转述 CTO 口径：**Qwen4 全系下周上线**（27B 同步登场）；Qoder 预告「下周新朋友」；社区在 qwen-code 代码里发现 `qwen4-omni-120b-think` 预埋配置。均为现场转述 / 社区挖掘，官方尚未公告 | 🟡 | 视频号「算力炼丹炉」现场转述 |
+| **12-20** | 第三方代码层梳理（Low VRAM Lab）：transformers / llama.cpp / SGLang 已有 Qwen4 稠密 27B 支持；已删除的 Intel PR（10-23 合并）曾用真实 FP8/INT4 权重在双 Arc Pro B70 上验 4-draft MTP，并写了 QSA 内核但无 QSA 权重；20 题 GSM8K 旧候选小样本 13/20 FP8、14/20 INT4（对比 Flash-Next 18–19），作者明示样本太小不代表最终质量；同时提醒 HF 的 `Qwen4-27B-A3B-*` 仓库多为 35B 剪枝或空壳 | 🟡 | [dev.to](https://dev.to/lowvramlab_official/qwen-4-27b-before-release-read-from-the-code-3bo8) |
 | **12-18** | 爆料者 shaun 被问及 `qwen4-air` 时表示：自己掌握的是 **Flash** 的消息，对 Air 并不确定；同期称 27B 仍在训练、并爆料 3000–4000 亿参数编程专用模型。官方口径仍无，Air 与 Flash 关系未定 | 🟡 | [智猩猩/网易](https://www.163.com/dy/article/LEEI00LJ0556KHRQ.html) |
 | **12-12** | 百炼模型列表复查：仍无 `qwen4-flash` / `qwen4-air` / `qwen4-27b`；HF @Qwen 亦无对应权重（401 对照测试无信息量） | 🟢 | [Model list](https://www.alibabacloud.com/help/tc/model-studio/vision-model) |
 | **12-09** | QwenLM/open-computer-use PR #9（0.30.0，已合并）出现未官宣型号 `qwen4-air`：OPCBench macOS 57/100 paired、R2 得分 80.47；0.29.0 已用其内测。**是否即 Flash 代号纯属社区推测**，官方无公告 | 🟢 | [PR #9](https://github.com/QwenLM/open-computer-use/pull/9) |
@@ -60,6 +63,20 @@
 ![四档产品线 · 深色](./archive/assets/qwen4-family-lineup-dark.svg#gh-dark-mode-only)
 
 **关键区分**：12-03 开源的 `Qwen4-35B-A3B` 是 Qwen4 第一个开放权重的型号，但它是 35B-A3B 档，**不是 Flash 档**；Flash 仍无独立模型卡。
+
+---
+
+## 🧩 同档开放模型参照：Qwen4 还没到，先用谁对照？
+
+> 2026-12-17～18 开源的两款模型正好落在 27B 与 Flash 的参照位；完整规格 / 量化 / 硬件 / 来源见 **[同档参照专页](./alternatives.zh.md)**（[English](./alternatives.md)）。
+
+| 参照位 | 模型 | 一句话规格 | 官方关键分（各自口径，🟢 官方自报） | 本地门槛 | 与 Qwen4 的关系 |
+|---|---|---|---|---|---|
+| **27B / 30B 稠密本地档** | **Muse Glimmer 1.5-30B**（Meta，12-18，Apache-2.0） | ~29.6B 稠密 + 视觉编码器，1M+，文本 / 图像 / 视频 | AA v5.0.2 34；DeepSWE 74.1；TB 4.1 34.9；FrontierCode 26.2；AutomationBench 65.0 | INT4 QAT + 1M KV ≈22.1 GiB → 24GB 跑 512K（1M 需视觉卸载）；24GB 最优档 UD-Q5_K_XL 21.78GB | **像 Qwen4-27B 的使用位**：同级稠密、长上下文、多模态；27B 上线前最接近的本地替代与分数参照（非预测） |
+| **Flash / 大 MoE 稀疏档** | **Mistral 5 Nano 95B-A7B**（Mistral × NVIDIA，12-17，非 Apache 生态许可） | 95.2B 总参 / 6.7B 激活 MoE，1M，图文 | AA v5.0.2 35.7；AutomationBench 70.2；TB 4.1 32.8；FrontierCode 28.2 | 全驻留 ~55.4 GiB（96GB 卡 266.3 tok/s）；24GB 需专家缓存 + 系统内存（3090 108.2 / 4090 112.2） | **像 Qwen4 Flash 的路线参照**：大总参小激活 + 1M 上下文；但单卡 24GB 不是「装下即用」 |
+
+- 同期更大的 **Mistral 5 Flash 422B-A24B**（422.1B / 24.1B 激活，AA 40.4，1M）与 **INTELLECT-4**（284B-A13B，MIT，1M，基于 DeepSeek-V4-Flash）、**NVIDIA Cascade-3-30B-A3B** 也在[专页](./alternatives.zh.md)收录，作为 Flash / 30B 档观察对象。
+- ⚠ 以上均为跨发布方、各自 harness 的官方自报分；**不能当 Qwen4-27B / Flash 的预测，也不要拼成绝对总榜**。量化 × 硬件 × 引擎实测矩阵见各自的姊妹基准仓（专页附链接）。
 
 ---
 
@@ -114,6 +131,7 @@
 - [项目总结](./archive/docs/project-summary.md) · [AI 交接文档](./archive/docs/ai-handoff.md)
 - [证据日志](./archive/docs/qwen4-evidence-log.md) · [规格推导](./archive/docs/qwen4-spec-expectations.md)
 - [Qwen3.8-Flash-Next 实测档案](./archive/docs/qwen3.8-flash-next-benchmark-archive.md)（原仓库 5090 实测全文，数据原样保留）· [English](./archive/docs/qwen3.8-flash-next-benchmark-archive.en.md)
+- [同档参照：Muse Glimmer 1.5-30B / Mistral 5 Nano 95B / 同期开放模型](./alternatives.zh.md)（[English](./alternatives.md)）
 - [完整迭代史（2026-09 → 11）](./archive/docs/history-legacy.md) · [原始结果数据](./archive/results/README.md)
 
 ---
