@@ -1,13 +1,13 @@
 # Qwen4 27B / Flash / Air Forecast
 
 > 追踪 **Qwen4-27B / Flash / Air** 三个未发布档位的最新公开线索与预期表现 · 权重 / API 上线后切换为实测
-> 当前阶段：**观察期** · 更新：2026-12-19 · [English](./README.md) · 本仓由 `qwen4-27b-forecast` 与 `qwen4-flash-air-forecast` 合并而来
+> 当前阶段：**观察期** · 更新：2026-12-20 · [English](./README.md) · 本仓由 `qwen4-27b-forecast` 与 `qwen4-flash-air-forecast` 合并而来
 
 ## 🗂️ 本仓覆盖范围 / Scope
 
 | 型号 | 位置 | 状态 |
 |---|---|---|
-| **Qwen4-27B** | [`qwen4-27b/README.md`](./qwen4-27b/README.md)（[English](./qwen4-27b/README_EN.md)） | 观察期 · 权重未发布 |
+| **Qwen4-27B** | [`qwen4-27b/README.md`](./qwen4-27b/README.md)（[English](./qwen4-27b/README.md)） | 观察期 · 权重未发布 |
 | **Qwen4 Flash** | 本页（下方最新消息 / 规格 / 家族线路图 / 部署账本） | 观察期 · 无独立 model ID |
 | **Qwen4 Air** | 本页 + [`qwen4-27b/README.md`](./qwen4-27b/README.md)（12-09 PR #9 线索） | 观察期 · 疑似代号，未证实 |
 
@@ -26,6 +26,7 @@
 
 | 时间 | 消息 | 等级 | 来源 |
 |---|---|:---:|---|
+| **12-20** | 阿姆斯特丹活动现场，千问团队研究科学家郭旭东转述 CTO 口径：**Qwen4 全系下周上线**（27B 同步登场）；Qoder 预告「下周新朋友」；社区在 qwen-code 代码里发现 `qwen4-omni-120b-think` 预埋配置。均为现场转述 / 社区挖掘，官方尚未公告 | 🟡 | 视频号「算力炼丹炉」现场转述 |
 | **12-18** | 爆料者 shaun 被问及 `qwen4-air` 时表示：自己掌握的是 **Flash** 的消息，对 Air 并不确定；同期称 27B 仍在训练、并爆料 3000–4000 亿参数编程专用模型。官方口径仍无，Air 与 Flash 关系未定 | 🟡 | [智猩猩/网易](https://www.163.com/dy/article/LEEI00LJ0556KHRQ.html) |
 | **12-12** | 百炼模型列表复查：仍无 `qwen4-flash` / `qwen4-air` / `qwen4-27b`；HF @Qwen 亦无对应权重（401 对照测试无信息量） | 🟢 | [Model list](https://www.alibabacloud.com/help/tc/model-studio/vision-model) |
 | **12-09** | QwenLM/open-computer-use PR #9（0.30.0，已合并）出现未官宣型号 `qwen4-air`：OPCBench macOS 57/100 paired、R2 得分 80.47；0.29.0 已用其内测。**是否即 Flash 代号纯属社区推测**，官方无公告 | 🟢 | [PR #9](https://github.com/QwenLM/open-computer-use/pull/9) |
