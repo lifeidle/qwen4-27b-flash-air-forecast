@@ -1,7 +1,7 @@
 # Qwen4-27B Forecast
 
 > 追踪 Qwen4-27B 的最新公开线索与预期表现 · 权重发布后切换为实测
-> 当前阶段：**观察期** · 更新：2026-12-19 · [English](./README.md) · [上一代实测档案](./archive/docs/qwen3.8-benchmark-archive.md)
+> 当前阶段：**观察期** · 更新：2026-12-20 · [English](./README.md) · [上一代实测档案](./archive/docs/qwen3.8-benchmark-archive.md)
 
 ---
 
@@ -16,6 +16,7 @@
 
 | 时间 | 消息 | 等级 | 来源 |
 |---|---|:---:|---|
+| **12-20** | 阿姆斯特丹活动现场，千问团队研究科学家郭旭东转述 CTO 口径：**Qwen4-27B 预计下周与 Qwen4 全系同步上线**；官方仍未公告，HF 仍无权重 | 🟡 | 视频号「算力炼丹炉」现场转述 |
 | **12-18** | 爆料者 shaun：Qwen4-27B **仍在训练中**，是否推出取决于强化学习阶段进展；另发帖称 27B **不采用 Engram**、否认 Loop 循环架构；同期爆料 3000–4000 亿参数编程专用模型（可能即 `qwen4-coder-plus`，Qwen Code 仓 10-28 代码线索）——非官方声明，架构口径与 12-03 transformers 代码一致，日期未定 | 🟡 | [智猩猩/网易](https://www.163.com/dy/article/LEEI00LJ0556KHRQ.html) |
 | **12-09** | QwenLM/open-computer-use PR #9（0.30.0 release，已合并）首次出现 `qwen4-air`：OPCBench macOS 100 任务、57/100 paired、R2 得分 80.47（gpt-6.1-sol 84.74 / deepseek-v4.1-flash 71.72 同场对照）；0.29.0 已用 air 内测，内部至少用了两个 release 周期；HF 无权重、无参数、无公告；后续 PR #10/#11（0.31.0/0.32.0）不再提及 | 🟢 | [PR #9](https://github.com/QwenLM/open-computer-use/pull/9) · [diff 原文](https://github.com/QwenLM/open-computer-use/pull/9/files) |
 | **12-10** | r/LocalLLaMA 线程发酵（405+ upvotes）；社区推测 Air 定位 Flash 以下 / 内部代号，**均无官方依据**，不做数字外推 | 🟡 | [MindPattern 汇总](https://mindpattern.ai/f/38225) |
