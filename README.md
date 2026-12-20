@@ -1,13 +1,13 @@
 # Qwen4 27B / Flash / Air Forecast
 
 > Tracking the latest public leads on the unreleased **Qwen4-27B / Flash / Air** tiers · switches to measured results once weights land
-> Status: **watch** · Updated 2026-12-19 · [简体中文](./README.zh.md) · Merged from `qwen4-27b-forecast` + `qwen4-flash-air-forecast`
+> Status: **watch** · Updated 2026-12-20 · [简体中文](./README.zh.md) · Merged from `qwen4-27b-forecast` + `qwen4-flash-air-forecast`
 
 ## 🗂️ Scope
 
 | Tier | Location | Status |
 |---|---|---|
-| **Qwen4-27B** | [`qwen4-27b/README.md`](./qwen4-27b/README.md) ([中文](./qwen4-27b/README.md)) | Watch · no weights |
+| **Qwen4-27B** | [`qwen4-27b/README.md`](./qwen4-27b/README.md) ([中文](./qwen4-27b/README.zh.md)) | Watch · no weights |
 | **Qwen4 Flash** | This page (news / specs / family lineup / deployment ledger below) | Watch · no model ID |
 | **Qwen4 Air** | This page + [`qwen4-27b/README.md`](./qwen4-27b/README.md) (Dec 09 PR #9 lead) | Watch · rumored codename |
 
@@ -26,6 +26,7 @@
 
 | Time | News | Grade | Source |
 |---|---|:---:|---|
+| **Dec 20** | At the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that the **full Qwen4 family launches next week** (27B said to arrive alongside); Qoder teased "a new friend next week"; community spotted a `qwen4-omni-120b-think` pre-embedded config in qwen-code. On-stage relay / community dig only, no official announcement yet | 🟡 | WeChat Channels 「算力炼丹炉」 event relay |
 | **Dec 18** | When asked about `qwen4-air`, leaker shaun said he has information on **Flash** but is unsure about Air; separately said 27B is still training and teased a 300–400B coding-specialized model. No official word; the Air↔Flash relation remains unresolved | 🟡 | [Zhixing/Xiang via NetEase](https://www.163.com/dy/article/LEEI00LJ0556KHRQ.html) |
 | **Dec 12** | Model Studio list re-checked: still no `qwen4-flash` / `qwen4-air` / `qwen4-27b`; HF @Qwen has no matching weights either (401 control test is uninformative) | 🟢 | [Model list](https://www.alibabacloud.com/help/tc/model-studio/vision-model) |
 | **Dec 9** | Unannounced model `qwen4-air` appeared in QwenLM/open-computer-use PR #9 (0.30.0, merged): OPCBench macOS 57/100 paired, R2 score 80.47; already used internally since 0.29.0. **Whether it is Flash's codename is community speculation only** — no official announcement | 🟢 | [PR #9](https://github.com/QwenLM/open-computer-use/pull/9) |
