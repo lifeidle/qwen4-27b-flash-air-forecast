@@ -1,0 +1,102 @@
+# Qwen4-27B Forecast
+
+> 追踪 Qwen4-27B 的最新公开线索与预期表现 · 权重发布后切换为实测
+> 当前阶段：**观察期** · 更新：2026-12-21 · [English](./README.md) · [上一代实测档案](./archive/docs/qwen3.8-benchmark-archive.md)
+
+---
+
+## 🔴 最新消息（倒序 · 最新在最上）
+
+![最新消息网格 · 浅色](./archive/assets/qwen4-news-grid.svg#gh-light-mode-only)
+![最新消息网格 · 深色](./archive/assets/qwen4-news-grid-dark.svg#gh-dark-mode-only)
+
+> 图中蓝色卡片 = 替代与对照（Muse Glimmer 1.5-30B 落在 12-18 为 27B 同级替代；Mistral 5 Nano 95B 落在 12-17 为 Flash 档对照；按发布日插入时间线；官方自报分只判方向，不是 27B 预测，详见[同档参照专页](../alternatives.zh.md)）。
+
+**当前判断（12-21）**：代码支持已就位（transformers v5.26.0），**发布只差权重**。12-20 阿姆斯特丹现场研究科学家郭旭东转述 CTO 口径：**Qwen4-27B 预计下周与 Qwen4 全系同步上线**（🟡 现场转述，官方仍未公告，HF 仍无权重）。12-18 爆料者 shaun 称 **27B 仍在训练中，能否推出取决于强化学习进展**，并透露 27B **不采用 Engram**、否认 Loop 循环架构——与 12-03 代码里的 GDN+QSA 稠密架构一致。等权重期间可先用同档 30B 稠密模型参照（见下方「同级参照」）。12-21 复查：HF @Qwen 最新仍为 `Qwen4-35B-A3B` / FP8，Ollama `qwen4` 仍为 35B-A3B，均无 `qwen4-27b`。
+
+<details><summary>逐条消息与来源链接（点击展开）</summary>
+
+| 时间 | 消息 | 等级 | 来源 |
+|---|---|:---:|---|
+| **12-21** | 复查：HF @Qwen 最新仍为 `Qwen4-35B-A3B` / FP8（12-08 更新）；Ollama `qwen4` 库仍为 35B-A3B；仍无 `qwen4-27b` 官方权重 / 词条 | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) · [Ollama](https://ollama.com/library/qwen4) |
+| **12-20** | 阿姆斯特丹活动现场，千问团队研究科学家郭旭东转述 CTO 口径：**Qwen4-27B 预计下周与 Qwen4 全系同步上线**；官方仍未公告，HF 仍无权重 | 🟡 | 视频号「算力炼丹炉」现场转述 |
+| **12-20** | 第三方代码层梳理（Low VRAM Lab，非官方）：transformers / llama.cpp / SGLang 已有 Qwen4 稠密 27B 支持；已删除的 Intel PR（10-23 合并）曾在双 Arc Pro B70 上用真实 FP8/INT4 权重验证 4-draft MTP 与 QSA 内核（无 QSA 权重）；20 题 GSM8K 旧候选小样本 13/20 FP8、14/20 INT4（对比 Flash-Next 18–19），作者明示样本太小不代表最终质量；另提醒 HF 上 `Qwen4-27B-A3B-*` 仓库实为 35B 剪枝或空壳 | 🟡 | [dev.to](https://dev.to/lowvramlab_official/qwen-4-27b-before-release-read-from-the-code-3bo8) |
+| **12-18** | 爆料者 shaun：Qwen4-27B **仍在训练中**，是否推出取决于强化学习阶段进展；另发帖称 27B **不采用 Engram**、否认 Loop 循环架构；同期爆料 3000–4000 亿参数编程专用模型（可能即 `qwen4-coder-plus`，Qwen Code 仓 10-28 代码线索）——非官方声明，架构口径与 12-03 transformers 代码一致，日期未定 | 🟡 | [智猩猩/网易](https://www.163.com/dy/article/LEEI00LJ0556KHRQ.html) |
+| **12-09** | QwenLM/open-computer-use PR #9（0.30.0 release，已合并）首次出现 `qwen4-air`：OPCBench macOS 100 任务、57/100 paired、R2 得分 80.47（gpt-6.1-sol 84.74 / deepseek-v4.1-flash 71.72 同场对照）；0.29.0 已用 air 内测，内部至少用了两个 release 周期；HF 无权重、无参数、无公告；后续 PR #10/#11（0.31.0/0.32.0）不再提及 | 🟢 | [PR #9](https://github.com/QwenLM/open-computer-use/pull/9) · [diff 原文](https://github.com/QwenLM/open-computer-use/pull/9/files) |
+| **12-10** | r/LocalLLaMA 线程发酵（405+ upvotes）；社区推测 Air 定位 Flash 以下 / 内部代号，**均无官方依据**，不做数字外推 | 🟡 | [MindPattern 汇总](https://mindpattern.ai/f/38225) |
+| **12-04 13:30** | 35B-A3B 规格披露：256 专家 / 智能指数 25 / 单任务成本 1/6 / 18GB 可跑；明确首开的是 35B | 🟢 | [智东西](https://news.qq.com/rain/a/20261204A0925T00) |
+| **12-04** | HF 官博《Welcome Qwen 4》主打端侧，未提 27B / 参数 / license / 日期 | 🟢 | [HF Blog](https://huggingface.co/blog/qwen4) |
+| **12-04** | Transformers v5.26.0 发布，Qwen4 stable，示例 `Qwen/Qwen4-27B` | 🟢 | [Releases](https://github.com/huggingface/transformers/releases) |
+| **12-03** | PR #51678 合并，+6977 行，新增两个模型类 | 🟢 | [PR](https://github.com/huggingface/transformers/pull/51678) |
+| **12-01** | 三档型号现于 OpenVINO/SGLang/ROCm；27B INT4 测于 Arc Pro B70 | 🟡 | [AlexTech](https://www.alextech.ai/en/news/qwen4-spotted-in-three-variants-across-openvino-sglang-and-rocm) |
+| **11-29** | X 称 27B 用 Loop Transformer，事实核查否证 | 🔴 | [BestHub](https://besthub.dev/articles/qwen4-27b-loop-transformer-claim-fact-checking-the-viral-tweet-against-inkling-2-mini-7774071e017e) |
+| **11-26** | HF 瑞克摇恶搞页，52 个抢注仓库零权重 | 🔴 | [今日头条](https://www.toutiao.com/article/7712380299459494410) |
+| **11-16** | Qwen4-Max 发布，2.4T/71B，仅 API 闭源 | 🟢 | 官方 |
+| **10-26** | Intel 内核 PR #22 泄露架构线索，后删 | 🟡 | [虎嗅](https://www.huxiu.com/article/4900440.html) |
+| **09-22** | 云栖大会官宣，27B 列为开源档 | 🟢 | 官方 |
+
+</details>
+
+---
+
+## 📊 规格预期：上代 vs Qwen4-27B
+
+![规格对比 · 浅色](./archive/assets/qwen4-spec-compare.svg#gh-light-mode-only)
+![规格对比 · 深色](./archive/assets/qwen4-spec-compare-dark.svg#gh-dark-mode-only)
+
+🟢 多模态来自 transformers v5.26.0 官方文档；🟡 架构线索来自 Intel PR #22（注：PR 原文明确无 QSA 权重、未端到端验证）；🔴 上下文与 license 为同代外推。
+
+---
+
+## 📈 发布进度
+
+![进度时间线 · 浅色](./archive/assets/qwen4-timeline-bar.svg#gh-light-mode-only)
+![进度时间线 · 深色](./archive/assets/qwen4-timeline-bar-dark.svg#gh-dark-mode-only)
+
+---
+
+## 💾 显存需求
+
+![显存柱状图 · 浅色](./archive/assets/qwen4-vram-bars.svg#gh-light-mode-only)
+![显存柱状图 · 深色](./archive/assets/qwen4-vram-bars-dark.svg#gh-dark-mode-only)
+
+**性能线索**（Intel PR #22，8×B70，32K 输入）：TP2 FP8 首 token 延迟 37.41s → 21.84s（-42%）。这是内核优化数据，**非模型质量评测**。
+
+---
+
+## 🧩 同级参照：Muse Glimmer 1.5-30B（30B 稠密本地档）
+
+> 2026-12-18 Meta 开源，Apache-2.0；与 Qwen4-27B 同处 ~30B 稠密本地多模态档。完整规格 / 量化 / 硬件数据见 [同档参照专页](../alternatives.zh.md)（[English](../alternatives.md)），逐条实测矩阵见 [muse-glimmer-1.5-30b-benchmarks](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks)。
+
+- **为什么和 27B 相关**：~29.6B 稠密（含 ~1.8B 视觉编码器）+ Perception Encoder，1M+ 上下文，文本 / 图像 / 视频输入——是 27B 权重落地前最接近的本地替代，也是同级分数的参照上限。
+- **官方分（Meta 官方同协议 5 模型表，xhigh，🟢 厂商自报）**：AA v5.0.2 **34**；DeepSWE v1.1 74.1；Terminal-Bench 4.1 34.9；FrontierCode 26.2；AutomationBench 65.0；AA-Briefcase 1547 Elo；HLE 24.7；输出 66.2K token/任务（比 Qwen4-35B-A3B 少 68%）；同表 17 项中 15 项最优（未独立复现）。
+- **本地门槛**：官方 INT4 QAT 权重 + 1M KV ≈22.1 GiB（另需 2.5–3.5 GiB 计算缓冲）→ 24GB 卡可跑 512K，1M 需把视觉编码器卸载 CPU；32GB 可 NVFP4 满 1M；官方 GGUF Q4_K 17.4GB；Unsloth UD 13 档 10.74–29.61GB，24GB 内最优 UD-Q5_K_XL 21.78GB（Top-1 97.49%）。
+- **上手通道（12-20）**：Ollama 已上架 `ollama run muse-glimmer-1.5`，默认 19GB（4-bit）、1M 上下文、文本 / 图像；官方页标明 24GB GPU / 32GB Mac 可跑，支持工具调用与 low / medium / high / xhigh 推理档。
+- **速度代表（各自条件）**：RTX 4090 llama.cpp Q4_K + DFlash-2 code 190–222 tok/s；RTX 5090 32GB vLLM NVFP4 满 1M reasoning 341–376 tok/s；M5 Max muse-inference 55.6 tok/s @128（官方）。
+- ⚠ **不是 Qwen4-27B**：官方分不是对 27B 的预测；Flash 侧的大 MoE 参照（Mistral 5 Nano 95B / Mistral 5 Flash 422B / INTELLECT-4 / Cascade-3）见[根页同档参照专页](../alternatives.zh.md)。
+
+---
+
+## 🎯 观测源（真权重只会从这些地方出）
+
+| 优先级 | 源 | 地址 | 看什么 |
+|:---:|---|---|---|
+| 1️⃣ | Hugging Face @Qwen | `huggingface.co/Qwen` | 模型卡、权重、license |
+| 2️⃣ | 魔搭社区 | `modelscope.cn/organization/Qwen` | 国内镜像、首发 |
+| 3️⃣ | GitHub transformers | `github.com/huggingface/transformers` | 新 PR、release |
+| 4️⃣ | Qwen 博客 | `qwenlm.github.io/blog` | 官方公告 |
+| 5️⃣ | r/LocalLLaMA | — | 社区线索（需验证） |
+
+⚠️ **避坑**：HF 上 52 个 `Qwen4-27B` 仓库全是抢注，零真实权重；「Qwen4-27B-Preview」是瑞克摇恶搞页（跑分清一色 99.9）。12-20 还出现 `Qwen4-27B-A3B-*` 等仓库（如 DRYGLYPH、ManniX-ITA、Nitrals-Quants），代码层梳理其为 35B-A3B 剪枝或空壳，**都不是官方 27B**；官方只会从 `huggingface.co/Qwen` 发布。
+
+---
+
+## 📚 文档
+
+- [证据日志](./archive/docs/qwen4-evidence-log.md) · [规格推导](./archive/docs/qwen4-spec-expectations.md)
+- [同档参照：Muse Glimmer 1.5-30B（30B 稠密）与 Mistral 5 Nano 95B（Flash 档参照）](../alternatives.zh.md)（[English](../alternatives.md)）
+- [Qwen3.8-27B 实测档案](./archive/docs/qwen3.8-benchmark-archive.md)（原仓库 338 行记录）· [English](./archive/docs/qwen3.8-benchmark-archive.en.md)
+
+---
+
+> **免责声明**：聚合公开信息，不对未发布模型做确定性承诺。所有「预期」均标注证据等级，官方发布前请勿据此采购。
