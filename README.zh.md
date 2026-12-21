@@ -7,9 +7,9 @@
 
 | 型号 | 位置 | 状态 |
 |---|---|---|
-| **Qwen4-27B** | [`qwen4-27b/README.md`](./qwen4-27b/README.md)（[English](./qwen4-27b/README.md)） | 观察期 · 权重未发布 |
+| **Qwen4-27B** | [`qwen4-27b/README.md`](./archive/qwen4-27b/README.md)（[English](./archive/qwen4-27b/README.md)） | 观察期 · 权重未发布 |
 | **Qwen4 Flash** | 本页（下方最新消息 / 规格 / 家族线路图 / 部署账本） | 观察期 · 无独立 model ID |
-| **Qwen4 Air** | 本页 + [`qwen4-27b/README.md`](./qwen4-27b/README.md)（12-09 PR #9 线索） | 观察期 · 疑似代号，未证实 |
+| **Qwen4 Air** | 本页 + [`qwen4-27b/README.md`](./archive/qwen4-27b/README.md)（12-09 PR #9 线索） | 观察期 · 疑似代号，未证实 |
 
 > 两仓原有 `archive/` 档案均完整保留：Flash / Air 的档案在本仓根目录 `archive/`，27B 的档案在 `qwen4-27b/archive/`。消息按证据分级（🟢 一手 / 🟡 线索 / 🔴 传闻 / ⚫ 空白），未发布型号不做数字外推。
 
@@ -20,7 +20,7 @@
 ![最新消息网格 · 浅色](./archive/assets/qwen4-news-grid.svg#gh-light-mode-only)
 ![最新消息网格 · 深色](./archive/assets/qwen4-news-grid-dark.svg#gh-dark-mode-only)
 
-> 图顶部蓝色区 = 非千问系同档替代（Muse Glimmer 1.5-30B / Mistral 5 Nano 95B；官方自报分只判方向，不是 Qwen4 预测）；下方为 Qwen4 消息卡。详情见[同档参照专页](./alternatives.zh.md)。
+> 图中蓝色卡片 = 非千问系同档替代（Muse Glimmer 1.5-30B 落在 12-18、Mistral 5 Nano 95B 落在 12-17，按各自发布日插入时间线）；官方自报分只判方向，不是 Qwen4 预测。详情见[同档参照专页](./archive/alternatives.zh.md)。
 
 **当前判断（12-21）**：Qwen4 Flash **已官宣但尚未开放**——没有独立 model ID、权重、价格或参数表；12-20 阿姆斯特丹现场研究科学家郭旭东转述 CTO 口径「Qwen4 全系下周上线（27B 同步）」（🟡 现场转述，官方仍未公告），社区还在 qwen-code 中挖到 `qwen4-omni-120b-think` 预埋配置。12-18 爆料者 shaun 称自己掌握的是 Flash 的消息、**对 Air 并不确定**——Air=Flash 仍属推测。家族已落地 Max（API）与 35B-A3B（开源权重），Flash 是下周窗口的头号观察对象。12-21 复查：HF @Qwen 最新仍为 `Qwen4-35B-A3B` / FP8，Ollama `qwen4` 库仍为 35B-A3B；`qwen4-27b` / `qwen4-flash` / `qwen4-air` 仍无权重。
 
@@ -71,7 +71,7 @@
 
 ## 🧩 同档开放模型参照：Qwen4 还没到，先用谁对照？
 
-> 2026-12-17～18 开源的两款模型正好落在 27B 与 Flash 的参照位；完整规格 / 量化 / 硬件 / 来源见 **[同档参照专页](./alternatives.zh.md)**（[English](./alternatives.md)）。
+> 2026-12-17～18 开源的两款模型正好落在 27B 与 Flash 的参照位；完整规格 / 量化 / 硬件 / 来源见 **[同档参照专页](./archive/alternatives.zh.md)**（[English](./archive/alternatives.md)）。
 
 | 参照位 | 模型 | 一句话规格 | 官方关键分（各自口径，🟢 官方自报） | 本地门槛 | 与 Qwen4 的关系 |
 |---|---|---|---|---|---|
@@ -79,7 +79,7 @@
 | **Flash / 大 MoE 稀疏档** | **Mistral 5 Nano 95B-A7B**（Mistral × NVIDIA，12-17，基于改版 MIT 的生态许可，非 Apache） | 95.2B 总参 / 6.7B 激活 MoE，1M，图文 | AA v5.0.2 35.7（Ollama 文案 35.6）；AutomationBench 70.2；TB 4.1 32.8；FrontierCode 28.2 | 全驻留 ~55.4 GiB（96GB 卡 266.3 tok/s）；24GB 需专家缓存 + 系统内存（3090 108.2 / 4090 112.2）；Ollama 53–54GB | **像 Qwen4 Flash 的路线参照**：大总参小激活 + 1M 上下文；但单卡 24GB 不是「装下即用」 |
 
 - **已可一键试**：Ollama 已上架 `ollama run muse-glimmer-1.5`（19GB · 1M · 图文，12-20）与 `ollama run mistral-5-nano`（53–54GB · 1M，12-21）；同门 `mistral-5-flash`（232–234GB）一并上架。
-- 同期更大的 **Mistral 5 Flash 422B-A24B**（422.1B / 24.1B 激活，AA 40.4，1M）与 **INTELLECT-4**（284B-A13B，MIT，1M，基于 DeepSeek-V4-Flash）、**NVIDIA Cascade-3-30B-A3B** 也在[专页](./alternatives.zh.md)收录，作为 Flash / 30B 档观察对象。
+- 同期更大的 **Mistral 5 Flash 422B-A24B**（422.1B / 24.1B 激活，AA 40.4，1M）与 **INTELLECT-4**（284B-A13B，MIT，1M，基于 DeepSeek-V4-Flash）、**NVIDIA Cascade-3-30B-A3B** 也在[专页](./archive/alternatives.zh.md)收录，作为 Flash / 30B 档观察对象。
 - ⚠ 以上均为跨发布方、各自 harness 的官方自报分；**不能当 Qwen4-27B / Flash 的预测，也不要拼成绝对总榜**。量化 × 硬件 × 引擎实测矩阵见各自的姊妹基准仓（专页附链接）。
 
 ---
@@ -135,7 +135,7 @@
 - [项目总结](./archive/docs/project-summary.md) · [AI 交接文档](./archive/docs/ai-handoff.md)
 - [证据日志](./archive/docs/qwen4-evidence-log.md) · [规格推导](./archive/docs/qwen4-spec-expectations.md)
 - [Qwen3.8-Flash-Next 实测档案](./archive/docs/qwen3.8-flash-next-benchmark-archive.md)（原仓库 5090 实测全文，数据原样保留）· [English](./archive/docs/qwen3.8-flash-next-benchmark-archive.en.md)
-- [同档参照：Muse Glimmer 1.5-30B / Mistral 5 Nano 95B / 同期开放模型](./alternatives.zh.md)（[English](./alternatives.md)）
+- [同档参照：Muse Glimmer 1.5-30B / Mistral 5 Nano 95B / 同期开放模型](./archive/alternatives.zh.md)（[English](./archive/alternatives.md)）
 - [完整迭代史（2026-09 → 11）](./archive/docs/history-legacy.md) · [原始结果数据](./archive/results/README.md)
 
 ---
