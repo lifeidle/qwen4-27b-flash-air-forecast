@@ -7,9 +7,9 @@
 
 | Tier | Location | Status |
 |---|---|---|
-| **Qwen4-27B** | [`qwen4-27b/README.md`](./qwen4-27b/README.md) ([中文](./qwen4-27b/README.zh.md)) | Watch · no weights |
+| **Qwen4-27B** | [`qwen4-27b/README.md`](./archive/qwen4-27b/README.md) ([中文](./archive/qwen4-27b/README.zh.md)) | Watch · no weights |
 | **Qwen4 Flash** | This page (news / specs / family lineup / deployment ledger below) | Watch · no model ID |
-| **Qwen4 Air** | This page + [`qwen4-27b/README.md`](./qwen4-27b/README.md) (Dec 09 PR #9 lead) | Watch · rumored codename |
+| **Qwen4 Air** | This page + [`qwen4-27b/README.md`](./archive/qwen4-27b/README.md) (Dec 09 PR #9 lead) | Watch · rumored codename |
 
 > Both repos' `archive/` trees are preserved: Flash / Air at the repo root, 27B under `qwen4-27b/archive/`. Evidence grading applies (🟢 first-party / 🟡 lead / 🔴 rumor / ⚫ blank); no numeric extrapolation for unreleased tiers.
 
@@ -20,7 +20,7 @@
 ![News grid light](./archive/assets/qwen4-news-grid.svg#gh-light-mode-only)
 ![News grid dark](./archive/assets/qwen4-news-grid-dark.svg#gh-dark-mode-only)
 
-> Top blue strip = non-Qwen same-tier alternatives (Muse Glimmer 1.5-30B / Mistral 5 Nano 95B; vendor-reported scores, direction only, not Qwen4 predictions); cards below are Qwen4 news. Details in the [peers page](./alternatives.md).
+> The two blue cards are non-Qwen same-tier alternatives (Muse Glimmer 1.5-30B on 12-18, Mistral 5 Nano 95B on 12-17), slotted into the timeline on their release dates; vendor-reported scores, direction only, not Qwen4 predictions. Details in the [peers page](./archive/alternatives.md).
 
 **Current assessment (Dec 21)**: Qwen4 Flash is **announced but not available** — no model ID, weights, pricing or spec sheet. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that the **full Qwen4 family launches next week** (27B alongside; 🟡 on-stage relay, still no official announcement), and the community spotted a `qwen4-omni-120b-think` pre-embedded config in qwen-code. On Dec 18 leaker shaun said he has information on **Flash** but is **unsure about Air** — Air=Flash remains speculation. The family has shipped Max (API-only) and 35B-A3B (open weights); Flash is the top watch item for next week. Dec 21 recheck: HF @Qwen still shows only `Qwen4-35B-A3B` / FP8, and the Ollama `qwen4` library is still 35B-A3B; `qwen4-27b` / `qwen4-flash` / `qwen4-air` still have no weights.
 
@@ -71,7 +71,7 @@
 
 ## 🧩 Open-model peers: who to compare against before Qwen4 lands
 
-> Two models open-weighted on Dec 17–18 fill the 27B and Flash reference slots. Full specs / quantization / hardware / sources in the **[peers page](./alternatives.md)** ([简体中文](./alternatives.zh.md)).
+> Two models open-weighted on Dec 17–18 fill the 27B and Flash reference slots. Full specs / quantization / hardware / sources in the **[peers page](./archive/alternatives.md)** ([简体中文](./archive/alternatives.zh.md)).
 
 | Slot | Model | One-line spec | Official key scores (own protocols, 🟢 vendor-reported) | Local bar | Relation to Qwen4 |
 |---|---|---|---|---|---|
@@ -79,7 +79,7 @@
 | **Flash / large sparse MoE** | **Mistral 5 Nano 95B-A7B** (Mistral × NVIDIA, Dec 17, modified-MIT ecosystem license, non-Apache) | 95.2B total / 6.7B active MoE, 1M, text + image | AA v5.0.2 35.7 (Ollama copy says 35.6); AutomationBench 70.2; TB 4.1 32.8; FrontierCode 28.2 | Full residency ~55.4 GiB (96GB card 266.3 tok/s); 24GB needs expert cache + RAM (3090 108.2 / 4090 112.2); Ollama 53–54GB | **A route reference for Qwen4 Flash**: large total / small active + 1M context; but not plug-and-play in a single 24GB card |
 
 - **Try in one command**: Ollama now hosts `ollama run muse-glimmer-1.5` (19GB, 1M, text+image; Dec 20) and `ollama run mistral-5-nano` (53–54GB, 1M; Dec 21); sibling `mistral-5-flash` (232–234GB) is listed too.
-- Larger peers **Mistral 5 Flash 422B-A24B** (422.1B / 24.1B active, AA 40.4, 1M), **INTELLECT-4** (284B-A13B, MIT, 1M, based on DeepSeek-V4-Flash) and **NVIDIA Cascade-3-30B-A3B** are also covered in the [peers page](./alternatives.md).
+- Larger peers **Mistral 5 Flash 422B-A24B** (422.1B / 24.1B active, AA 40.4, 1M), **INTELLECT-4** (284B-A13B, MIT, 1M, based on DeepSeek-V4-Flash) and **NVIDIA Cascade-3-30B-A3B** are also covered in the [peers page](./archive/alternatives.md).
 - ⚠ All numbers are cross-publisher, own-harness vendor reports — **not predictions for Qwen4-27B / Flash and not an absolute leaderboard**. Full quant × hardware × engine matrices live in the sister benchmark repos (links in the peers page).
 
 ---
@@ -135,7 +135,7 @@ Vendor-reported results: 35B-A3B beats the 125B / 6B-active Flash-Next on 6 of 1
 - [Project summary](./archive/docs/project-summary.md) · [AI handoff guide](./archive/docs/ai-handoff.md)
 - [Evidence log](./archive/docs/qwen4-evidence-log.md) · [Spec derivation](./archive/docs/qwen4-spec-expectations.md)
 - [Qwen3.8-Flash-Next benchmark archive](./archive/docs/qwen3.8-flash-next-benchmark-archive.en.md) (full original 5090 measurements) · [中文](./archive/docs/qwen3.8-flash-next-benchmark-archive.md)
-- [Peers: Muse Glimmer 1.5-30B / Mistral 5 Nano 95B / other new open models](./alternatives.md) ([简体中文](./alternatives.zh.md))
+- [Peers: Muse Glimmer 1.5-30B / Mistral 5 Nano 95B / other new open models](./archive/alternatives.md) ([简体中文](./archive/alternatives.zh.md))
 - [Full iteration history (Sep–Nov 2026)](./archive/docs/history-legacy.md) · [Raw results](./archive/results/README.md)
 
 ---
