@@ -1,7 +1,7 @@
 # Qwen4-27B Forecast
 
 > Tracking the latest public clues and expected performance of Qwen4-27B · switching to benchmarks once weights drop
-> Stage: **watching** · Updated 2026-12-20 · [简体中文](./README.zh.md) · [Previous-gen archive](./archive/docs/qwen3.8-benchmark-archive.en.md)
+> Stage: **watching** · Updated 2026-12-21 · [简体中文](./README.zh.md) · [Previous-gen archive](./archive/docs/qwen3.8-benchmark-archive.en.md)
 
 ---
 
@@ -10,12 +10,15 @@
 ![News grid light](./archive/assets/qwen4-news-grid.svg#gh-light-mode-only)
 ![News grid dark](./archive/assets/qwen4-news-grid-dark.svg#gh-dark-mode-only)
 
-**Current assessment (Dec 20)**: code support is fully in place (transformers v5.26.0); **only the weights are missing**. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that **Qwen4-27B is expected to launch next week** together with the full Qwen4 family (🟡 on-stage relay; still no official announcement, no HF weights). On Dec 18 leaker shaun said **27B is still training, and whether it ships depends on RL progress**, and that 27B **does not use Engram** and denied a Loop architecture — consistent with the dense GDN+QSA architecture in the Dec 3 code. While waiting, a same-class 30B dense model is available as a reference (see "Same-class reference" below).
+> Top blue strip = alternatives / cross-reference (Muse Glimmer 1.5-30B as the same-class 27B stand-in; Mistral 5 Nano as a Flash-tier reference; vendor-reported scores, direction only, not 27B predictions — details in the [peers page](../alternatives.md)); cards below are 27B news.
+
+**Current assessment (Dec 21)**: code support is fully in place (transformers v5.26.0); **only the weights are missing**. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that **Qwen4-27B is expected to launch next week** together with the full Qwen4 family (🟡 on-stage relay; still no official announcement, no HF weights). On Dec 18 leaker shaun said **27B is still training, and whether it ships depends on RL progress**, and that 27B **does not use Engram** and denied a Loop architecture — consistent with the dense GDN+QSA architecture in the Dec 3 code. While waiting, a same-class 30B dense model is available as a reference (see "Same-class reference" below). Dec 21 recheck: HF @Qwen latest is still `Qwen4-35B-A3B` / FP8 and Ollama `qwen4` is still 35B-A3B; neither has `qwen4-27b`.
 
 <details><summary>Full news list with source links (click to expand)</summary>
 
 | Time | News | Grade | Source |
 |---|---|:---:|---|
+| **Dec 21** | Recheck: HF @Qwen latest is still `Qwen4-35B-A3B` / FP8 (updated Dec 08); Ollama `qwen4` is still 35B-A3B; still no `qwen4-27b` weights or entry | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) · [Ollama](https://ollama.com/library/qwen4) |
 | **Dec 20** | At the Amsterdam event, Qwen research scientist Guo Xudong relayed that **Qwen4-27B is expected to launch next week** together with the rest of the Qwen4 family; official channels remain silent and HF still has no weights | 🟡 | WeChat Channels 「算力炼丹炉」 event relay |
 | **Dec 20** | Independent code-level review (Low VRAM Lab, unofficial): dense Qwen4 27B support already in transformers / llama.cpp / SGLang; a removed Intel PR (merged Oct 23) ran real FP8/INT4 weights on 2× Arc Pro B70 with 4-draft MTP and wrote QSA kernels (no QSA weights); a tiny 20-question GSM8K check on an old candidate scored 13/20 FP8, 14/20 INT4 (vs 18–19 Flash-Next) — author warns the sample says nothing about final quality; also warns HF `Qwen4-27B-A3B-*` repos are pruned 35B models or placeholders | 🟡 | [dev.to](https://dev.to/lowvramlab_official/qwen-4-27b-before-release-read-from-the-code-3bo8) |
 | **Dec 18** | Leaker shaun: Qwen4-27B **still in training**, release depends on reinforcement-learning progress; separately said 27B **does not use Engram** and denied Loop architecture; also teased a 300–400B coding-specialized open model (possibly `qwen4-coder-plus`, hinted in Qwen Code repo Oct 28) — not an official statement; architecture aligns with Dec 3 transformers code, no date | 🟡 | [Zhixing/Xiang calls via NetEase](https://www.163.com/dy/article/LEEI00LJ0556KHRQ.html) |
@@ -68,6 +71,7 @@
 - **Why it matters for 27B**: ~29.6B dense (incl. ~1.8B vision encoder) + Perception Encoder, 1M+ context, text / image / video input — the closest local stand-in before Qwen4-27B weights land, and a same-class score reference ceiling.
 - **Official scores (Meta official same-protocol 5-model table, xhigh, 🟢 vendor-reported)**: AA v5.0.2 **34**; DeepSWE v1.1 74.1; Terminal-Bench 4.1 34.9; FrontierCode 26.2; AutomationBench 65.0; AA-Briefcase 1547 Elo; HLE 24.7; output 66.2K tokens/task (68% fewer than Qwen4-35B-A3B); best on 15 of 17 table items (not independently reproduced).
 - **Local bar**: official INT4 QAT weights + 1M KV ≈22.1 GiB (plus 2.5–3.5 GiB compute buffers) → a 24GB card runs 512K, 1M needs the vision encoder offloaded to CPU; 32GB runs full-1M NVFP4; official GGUF Q4_K 17.4GB; Unsloth UD 13 tiers 10.74–29.61GB, best within 24GB is UD-Q5_K_XL 21.78GB (Top-1 97.49%).
+- **Hands-on path (Dec 20)**: Ollama now hosts `ollama run muse-glimmer-1.5` — default 19GB (4-bit), 1M context, text + image; its page states it runs on a 24GB GPU / 32GB Mac with tool calling and low / medium / high / xhigh reasoning effort.
 - **Representative speed (own conditions)**: RTX 4090 llama.cpp Q4_K + DFlash-2 code 190–222 tok/s; RTX 5090 32GB vLLM NVFP4 full-1M reasoning 341–376 tok/s; M5 Max muse-inference 55.6 tok/s @128 (official).
 - ⚠ **Not Qwen4-27B**: these scores are not a prediction for 27B. Flash-side large-MoE references (Mistral 5 Nano 95B / Mistral 5 Flash 422B / INTELLECT-4 / Cascade-3) are in the [root peers page](../alternatives.md).
 
