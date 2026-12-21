@@ -1,7 +1,7 @@
 # Qwen4-27B Forecast
 
 > 追踪 Qwen4-27B 的最新公开线索与预期表现 · 权重发布后切换为实测
-> 当前阶段：**观察期** · 更新：2026-12-20 · [English](./README.md) · [上一代实测档案](./archive/docs/qwen3.8-benchmark-archive.md)
+> 当前阶段：**观察期** · 更新：2026-12-21 · [English](./README.md) · [上一代实测档案](./archive/docs/qwen3.8-benchmark-archive.md)
 
 ---
 
@@ -10,12 +10,15 @@
 ![最新消息网格 · 浅色](./archive/assets/qwen4-news-grid.svg#gh-light-mode-only)
 ![最新消息网格 · 深色](./archive/assets/qwen4-news-grid-dark.svg#gh-dark-mode-only)
 
-**当前判断（12-20）**：代码支持已就位（transformers v5.26.0），**发布只差权重**。12-20 阿姆斯特丹现场研究科学家郭旭东转述 CTO 口径：**Qwen4-27B 预计下周与 Qwen4 全系同步上线**（🟡 现场转述，官方仍未公告，HF 仍无权重）。12-18 爆料者 shaun 称 **27B 仍在训练中，能否推出取决于强化学习进展**，并透露 27B **不采用 Engram**、否认 Loop 循环架构——与 12-03 代码里的 GDN+QSA 稠密架构一致。等权重期间可先用同档 30B 稠密模型参照（见下方「同级参照」）。
+> 图顶部蓝色区 = 替代与对照（Muse Glimmer 1.5-30B 为 27B 同级替代；Mistral 5 Nano 为 Flash 档对照；官方自报分只判方向，不是 27B 预测，详见[同档参照专页](../alternatives.zh.md)）；下方为 27B 消息卡。
+
+**当前判断（12-21）**：代码支持已就位（transformers v5.26.0），**发布只差权重**。12-20 阿姆斯特丹现场研究科学家郭旭东转述 CTO 口径：**Qwen4-27B 预计下周与 Qwen4 全系同步上线**（🟡 现场转述，官方仍未公告，HF 仍无权重）。12-18 爆料者 shaun 称 **27B 仍在训练中，能否推出取决于强化学习进展**，并透露 27B **不采用 Engram**、否认 Loop 循环架构——与 12-03 代码里的 GDN+QSA 稠密架构一致。等权重期间可先用同档 30B 稠密模型参照（见下方「同级参照」）。12-21 复查：HF @Qwen 最新仍为 `Qwen4-35B-A3B` / FP8，Ollama `qwen4` 仍为 35B-A3B，均无 `qwen4-27b`。
 
 <details><summary>逐条消息与来源链接（点击展开）</summary>
 
 | 时间 | 消息 | 等级 | 来源 |
 |---|---|:---:|---|
+| **12-21** | 复查：HF @Qwen 最新仍为 `Qwen4-35B-A3B` / FP8（12-08 更新）；Ollama `qwen4` 库仍为 35B-A3B；仍无 `qwen4-27b` 官方权重 / 词条 | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) · [Ollama](https://ollama.com/library/qwen4) |
 | **12-20** | 阿姆斯特丹活动现场，千问团队研究科学家郭旭东转述 CTO 口径：**Qwen4-27B 预计下周与 Qwen4 全系同步上线**；官方仍未公告，HF 仍无权重 | 🟡 | 视频号「算力炼丹炉」现场转述 |
 | **12-20** | 第三方代码层梳理（Low VRAM Lab，非官方）：transformers / llama.cpp / SGLang 已有 Qwen4 稠密 27B 支持；已删除的 Intel PR（10-23 合并）曾在双 Arc Pro B70 上用真实 FP8/INT4 权重验证 4-draft MTP 与 QSA 内核（无 QSA 权重）；20 题 GSM8K 旧候选小样本 13/20 FP8、14/20 INT4（对比 Flash-Next 18–19），作者明示样本太小不代表最终质量；另提醒 HF 上 `Qwen4-27B-A3B-*` 仓库实为 35B 剪枝或空壳 | 🟡 | [dev.to](https://dev.to/lowvramlab_official/qwen-4-27b-before-release-read-from-the-code-3bo8) |
 | **12-18** | 爆料者 shaun：Qwen4-27B **仍在训练中**，是否推出取决于强化学习阶段进展；另发帖称 27B **不采用 Engram**、否认 Loop 循环架构；同期爆料 3000–4000 亿参数编程专用模型（可能即 `qwen4-coder-plus`，Qwen Code 仓 10-28 代码线索）——非官方声明，架构口径与 12-03 transformers 代码一致，日期未定 | 🟡 | [智猩猩/网易](https://www.163.com/dy/article/LEEI00LJ0556KHRQ.html) |
@@ -68,6 +71,7 @@
 - **为什么和 27B 相关**：~29.6B 稠密（含 ~1.8B 视觉编码器）+ Perception Encoder，1M+ 上下文，文本 / 图像 / 视频输入——是 27B 权重落地前最接近的本地替代，也是同级分数的参照上限。
 - **官方分（Meta 官方同协议 5 模型表，xhigh，🟢 厂商自报）**：AA v5.0.2 **34**；DeepSWE v1.1 74.1；Terminal-Bench 4.1 34.9；FrontierCode 26.2；AutomationBench 65.0；AA-Briefcase 1547 Elo；HLE 24.7；输出 66.2K token/任务（比 Qwen4-35B-A3B 少 68%）；同表 17 项中 15 项最优（未独立复现）。
 - **本地门槛**：官方 INT4 QAT 权重 + 1M KV ≈22.1 GiB（另需 2.5–3.5 GiB 计算缓冲）→ 24GB 卡可跑 512K，1M 需把视觉编码器卸载 CPU；32GB 可 NVFP4 满 1M；官方 GGUF Q4_K 17.4GB；Unsloth UD 13 档 10.74–29.61GB，24GB 内最优 UD-Q5_K_XL 21.78GB（Top-1 97.49%）。
+- **上手通道（12-20）**：Ollama 已上架 `ollama run muse-glimmer-1.5`，默认 19GB（4-bit）、1M 上下文、文本 / 图像；官方页标明 24GB GPU / 32GB Mac 可跑，支持工具调用与 low / medium / high / xhigh 推理档。
 - **速度代表（各自条件）**：RTX 4090 llama.cpp Q4_K + DFlash-2 code 190–222 tok/s；RTX 5090 32GB vLLM NVFP4 满 1M reasoning 341–376 tok/s；M5 Max muse-inference 55.6 tok/s @128（官方）。
 - ⚠ **不是 Qwen4-27B**：官方分不是对 27B 的预测；Flash 侧的大 MoE 参照（Mistral 5 Nano 95B / Mistral 5 Flash 422B / INTELLECT-4 / Cascade-3）见[根页同档参照专页](../alternatives.zh.md)。
 
