@@ -15,7 +15,7 @@
 <rect x="24" y="48" width="310" height="131" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.7"/>
 <rect x="24" y="48" width="310" height="28" rx="8" fill="#1D9E75"/>
 <rect x="24" y="66" width="310" height="10" fill="#1D9E75"/>
-<text x="36" y="68" font-size="14" font-weight="700" fill="#fff">12-21</text>
+<text x="36" y="68" font-size="14" font-weight="700" fill="#fff">12-22</text>
 <text x="36" y="98" font-size="15" font-weight="700" fill="#2C2C2A">复查：HF 仍无 27B 权重</text>
 <text x="36" y="122" font-size="12" fill="#56564F">HF @Qwen 最新仍为 35B-A3B / FP8</text>
 <text x="36" y="143" font-size="12" fill="#56564F">Ollama qwen4 库也无 27B</text>
@@ -23,87 +23,95 @@
 <rect x="350" y="48" width="310" height="131" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.7"/>
 <rect x="350" y="48" width="310" height="28" rx="8" fill="#BA7517"/>
 <rect x="350" y="66" width="310" height="10" fill="#BA7517"/>
-<text x="362" y="68" font-size="14" font-weight="700" fill="#fff">12-20</text>
-<text x="362" y="98" font-size="15" font-weight="700" fill="#2C2C2A">阿姆斯特丹：27B 下周上线</text>
-<text x="362" y="122" font-size="12" fill="#56564F">郭旭东转述 CTO 口径：全系下周上线</text>
-<text x="362" y="143" font-size="12" fill="#56564F">27B 预计同步 · 官方仍未公告</text>
-<text x="362" y="165" font-size="11" fill="#6B6B66">现场转述 · 线索</text>
+<text x="362" y="68" font-size="14" font-weight="700" fill="#fff">12-21</text>
+<text x="362" y="98" font-size="15" font-weight="700" fill="#2C2C2A">Coder 版 27B-A3B 实为剪枝</text>
+<text x="362" y="122" font-size="12" fill="#56564F">Qwen4-27B-A3B-Coder 剪掉 64/256 专家</text>
+<text x="362" y="143" font-size="12" fill="#56564F">非官方 27B · 衍生自 35B-A3B</text>
+<text x="362" y="165" font-size="11" fill="#6B6B66">HF 模型卡 · 一手</text>
 <rect x="676" y="48" width="310" height="131" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.7"/>
 <rect x="676" y="48" width="310" height="28" rx="8" fill="#BA7517"/>
 <rect x="676" y="66" width="310" height="10" fill="#BA7517"/>
 <text x="688" y="68" font-size="14" font-weight="700" fill="#fff">12-20</text>
-<text x="688" y="98" font-size="15" font-weight="700" fill="#2C2C2A">代码层梳理：27B 稠密线索</text>
-<text x="688" y="122" font-size="12" fill="#56564F">Intel 旧 PR 真权重验 4-draft MTP</text>
-<text x="688" y="143" font-size="12" fill="#56564F">HF Qwen4-27B-A3B-* 实为 35B 剪枝</text>
-<text x="688" y="165" font-size="11" fill="#6B6B66">第三方梳理 · 线索</text>
+<text x="688" y="98" font-size="15" font-weight="700" fill="#2C2C2A">阿姆斯特丹：27B 下周上线</text>
+<text x="688" y="122" font-size="12" fill="#56564F">郭旭东转述 CTO 口径：全系下周上线</text>
+<text x="688" y="143" font-size="12" fill="#56564F">27B 预计同步 · 官方仍未公告</text>
+<text x="688" y="165" font-size="11" fill="#6B6B66">现场转述 · 线索</text>
 <rect x="24" y="187" width="310" height="131" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.7"/>
 <rect x="24" y="187" width="310" height="28" rx="8" fill="#BA7517"/>
 <rect x="24" y="205" width="310" height="10" fill="#BA7517"/>
-<text x="36" y="207" font-size="14" font-weight="700" fill="#fff">12-18</text>
-<text x="36" y="237" font-size="15" font-weight="700" fill="#2C2C2A">仍在训练：取决于 RL 进展</text>
-<text x="36" y="261" font-size="12" fill="#56564F">shaun：27B 不采用 Engram</text>
-<text x="36" y="282" font-size="12" fill="#56564F">否认 Loop 架构 · 日期未定</text>
-<text x="36" y="304" font-size="11" fill="#6B6B66">爆料 · 线索</text>
-<rect x="350" y="187" width="310" height="131" rx="8" fill="#EEF4FF" stroke="#2563EB" stroke-width="0.7"/>
-<rect x="350" y="187" width="310" height="28" rx="8" fill="#2563EB"/>
-<rect x="350" y="205" width="310" height="10" fill="#2563EB"/>
+<text x="36" y="207" font-size="14" font-weight="700" fill="#fff">12-20</text>
+<text x="36" y="237" font-size="15" font-weight="700" fill="#2C2C2A">代码层梳理：27B 稠密线索</text>
+<text x="36" y="261" font-size="12" fill="#56564F">Intel 旧 PR 真权重验 4-draft MTP</text>
+<text x="36" y="282" font-size="12" fill="#56564F">HF Qwen4-27B-A3B-* 实为 35B 剪枝</text>
+<text x="36" y="304" font-size="11" fill="#6B6B66">第三方梳理 · 线索</text>
+<rect x="350" y="187" width="310" height="131" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.7"/>
+<rect x="350" y="187" width="310" height="28" rx="8" fill="#BA7517"/>
+<rect x="350" y="205" width="310" height="10" fill="#BA7517"/>
 <text x="362" y="207" font-size="14" font-weight="700" fill="#fff">12-18</text>
-<rect x="596" y="192" width="52" height="18" rx="9" fill="#fff" fill-opacity="0.22"/>
-<text x="622" y="205" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">替代</text>
-<text x="362" y="237" font-size="15" font-weight="700" fill="#1D4ED8">Muse Glimmer 1.5-30B</text>
-<text x="362" y="261" font-size="12" fill="#3D4A5C">27B 同级替代 · Meta Apache-2.0</text>
-<text x="362" y="282" font-size="12" fill="#3D4A5C">AA 34 · DeepSWE 74.1 · TB 34.9 · Auto 65</text>
-<text x="362" y="304" font-size="11" fill="#1D4ED8">30B 稠密 · 1M · 24GB 可跑 · Ollama 19GB</text>
+<text x="362" y="237" font-size="15" font-weight="700" fill="#2C2C2A">仍在训练：取决于 RL 进展</text>
+<text x="362" y="261" font-size="12" fill="#56564F">shaun：27B 不采用 Engram</text>
+<text x="362" y="282" font-size="12" fill="#56564F">否认 Loop 架构 · 日期未定</text>
+<text x="362" y="304" font-size="11" fill="#6B6B66">爆料 · 线索</text>
 <rect x="676" y="187" width="310" height="131" rx="8" fill="#EEF4FF" stroke="#2563EB" stroke-width="0.7"/>
 <rect x="676" y="187" width="310" height="28" rx="8" fill="#2563EB"/>
 <rect x="676" y="205" width="310" height="10" fill="#2563EB"/>
-<text x="688" y="207" font-size="14" font-weight="700" fill="#fff">12-17</text>
+<text x="688" y="207" font-size="14" font-weight="700" fill="#fff">12-18</text>
 <rect x="922" y="192" width="52" height="18" rx="9" fill="#fff" fill-opacity="0.22"/>
 <text x="948" y="205" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">替代</text>
-<text x="688" y="237" font-size="15" font-weight="700" fill="#1D4ED8">Mistral 5 Nano 95B-A7B</text>
-<text x="688" y="261" font-size="12" fill="#3D4A5C">Flash 路线参照 · 非 Apache 许可</text>
-<text x="688" y="282" font-size="12" fill="#3D4A5C">AA 35.6–35.7 · Auto 70.2 · TB 32.8 · FC 28.2</text>
-<text x="688" y="304" font-size="11" fill="#1D4ED8">95B-A7B MoE · 1M · 全驻留≈55GiB</text>
-<rect x="24" y="326" width="310" height="131" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.7"/>
-<rect x="24" y="326" width="310" height="28" rx="8" fill="#1D9E75"/>
-<rect x="24" y="344" width="310" height="10" fill="#1D9E75"/>
-<text x="36" y="346" font-size="14" font-weight="700" fill="#fff">12-09</text>
-<text x="36" y="376" font-size="15" font-weight="700" fill="#2C2C2A">qwen4-air 泄露</text>
-<text x="36" y="400" font-size="12" fill="#56564F">open-computer-use PR #9</text>
-<text x="36" y="421" font-size="12" fill="#56564F">OPCBench 57/100 · R2 80.47</text>
-<text x="36" y="443" font-size="11" fill="#6B6B66">GitHub · 一手</text>
+<text x="688" y="237" font-size="15" font-weight="700" fill="#1D4ED8">Muse Glimmer 1.5-30B</text>
+<text x="688" y="261" font-size="12" fill="#3D4A5C">27B 同级替代 · Meta Apache-2.0</text>
+<text x="688" y="282" font-size="12" fill="#3D4A5C">AA 34 · DeepSWE 74.1 · TB 34.9 · Auto 65</text>
+<text x="688" y="304" font-size="11" fill="#1D4ED8">30B 稠密 · 1M · 24GB 可跑 · Ollama 19GB</text>
+<rect x="24" y="326" width="310" height="131" rx="8" fill="#EEF4FF" stroke="#2563EB" stroke-width="0.7"/>
+<rect x="24" y="326" width="310" height="28" rx="8" fill="#2563EB"/>
+<rect x="24" y="344" width="310" height="10" fill="#2563EB"/>
+<text x="36" y="346" font-size="14" font-weight="700" fill="#fff">12-17</text>
+<rect x="270" y="331" width="52" height="18" rx="9" fill="#fff" fill-opacity="0.22"/>
+<text x="296" y="344" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">替代</text>
+<text x="36" y="376" font-size="15" font-weight="700" fill="#1D4ED8">Mistral 5 Nano 95B-A7B</text>
+<text x="36" y="400" font-size="12" fill="#3D4A5C">Flash 路线参照 · 非 Apache 许可</text>
+<text x="36" y="421" font-size="12" fill="#3D4A5C">AA 35.6–35.7 · Auto 70.2 · TB 32.8 · FC 28.2</text>
+<text x="36" y="443" font-size="11" fill="#1D4ED8">95B-A7B MoE · 1M · 全驻留≈55GiB</text>
 <rect x="350" y="326" width="310" height="131" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.7"/>
 <rect x="350" y="326" width="310" height="28" rx="8" fill="#1D9E75"/>
 <rect x="350" y="344" width="310" height="10" fill="#1D9E75"/>
-<text x="362" y="346" font-size="14" font-weight="700" fill="#fff">12-04</text>
-<text x="362" y="376" font-size="15" font-weight="700" fill="#2C2C2A">代码支持就位</text>
-<text x="362" y="400" font-size="12" fill="#56564F">transformers v5.26.0 · Qwen4 stable</text>
-<text x="362" y="421" font-size="12" fill="#56564F">示例 Qwen/Qwen4-27B</text>
-<text x="362" y="443" font-size="11" fill="#6B6B66">HF / GitHub · 一手</text>
+<text x="362" y="346" font-size="14" font-weight="700" fill="#fff">12-09</text>
+<text x="362" y="376" font-size="15" font-weight="700" fill="#2C2C2A">qwen4-air 泄露</text>
+<text x="362" y="400" font-size="12" fill="#56564F">open-computer-use PR #9</text>
+<text x="362" y="421" font-size="12" fill="#56564F">OPCBench 57/100 · R2 80.47</text>
+<text x="362" y="443" font-size="11" fill="#6B6B66">GitHub · 一手</text>
 <rect x="676" y="326" width="310" height="131" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.7"/>
 <rect x="676" y="326" width="310" height="28" rx="8" fill="#1D9E75"/>
 <rect x="676" y="344" width="310" height="10" fill="#1D9E75"/>
-<text x="688" y="346" font-size="14" font-weight="700" fill="#fff">12-03</text>
-<text x="688" y="376" font-size="15" font-weight="700" fill="#2C2C2A">PR #51678 合并</text>
-<text x="688" y="400" font-size="12" fill="#56564F">+6977 行 · 新增 qwen4 模型类</text>
-<text x="688" y="421" font-size="12" fill="#56564F">稠密 27B 代码级线索</text>
-<text x="688" y="443" font-size="11" fill="#6B6B66">GitHub · 一手</text>
-<rect x="24" y="465" width="310" height="131" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.7"/>
-<rect x="24" y="465" width="310" height="28" rx="8" fill="#BA7517"/>
-<rect x="24" y="483" width="310" height="10" fill="#BA7517"/>
-<text x="36" y="485" font-size="14" font-weight="700" fill="#fff">12-01</text>
-<text x="36" y="515" font-size="15" font-weight="700" fill="#2C2C2A">三档点名 27B</text>
-<text x="36" y="539" font-size="12" fill="#56564F">4B / 27B dense / 35B-A3B</text>
-<text x="36" y="560" font-size="12" fill="#56564F">27B INT4 测于 Arc Pro B70</text>
-<text x="36" y="582" font-size="11" fill="#6B6B66">OpenVINO · 线索</text>
-<rect x="350" y="465" width="310" height="131" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.7"/>
-<rect x="350" y="465" width="310" height="28" rx="8" fill="#1D9E75"/>
-<rect x="350" y="483" width="310" height="10" fill="#1D9E75"/>
-<text x="362" y="485" font-size="14" font-weight="700" fill="#fff">09-22</text>
-<text x="362" y="515" font-size="15" font-weight="700" fill="#2C2C2A">云栖大会官宣</text>
-<text x="362" y="539" font-size="12" fill="#56564F">Qwen4 系列规划</text>
-<text x="362" y="560" font-size="12" fill="#56564F">27B 列为开源权重档</text>
-<text x="362" y="582" font-size="11" fill="#6B6B66">官方 · 一手</text>
+<text x="688" y="346" font-size="14" font-weight="700" fill="#fff">12-04</text>
+<text x="688" y="376" font-size="15" font-weight="700" fill="#2C2C2A">代码支持就位</text>
+<text x="688" y="400" font-size="12" fill="#56564F">transformers v5.26.0 · Qwen4 stable</text>
+<text x="688" y="421" font-size="12" fill="#56564F">示例 Qwen/Qwen4-27B</text>
+<text x="688" y="443" font-size="11" fill="#6B6B66">HF / GitHub · 一手</text>
+<rect x="24" y="465" width="310" height="131" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.7"/>
+<rect x="24" y="465" width="310" height="28" rx="8" fill="#1D9E75"/>
+<rect x="24" y="483" width="310" height="10" fill="#1D9E75"/>
+<text x="36" y="485" font-size="14" font-weight="700" fill="#fff">12-03</text>
+<text x="36" y="515" font-size="15" font-weight="700" fill="#2C2C2A">PR #51678 合并</text>
+<text x="36" y="539" font-size="12" fill="#56564F">+6977 行 · 新增 qwen4 模型类</text>
+<text x="36" y="560" font-size="12" fill="#56564F">稠密 27B 代码级线索</text>
+<text x="36" y="582" font-size="11" fill="#6B6B66">GitHub · 一手</text>
+<rect x="350" y="465" width="310" height="131" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.7"/>
+<rect x="350" y="465" width="310" height="28" rx="8" fill="#BA7517"/>
+<rect x="350" y="483" width="310" height="10" fill="#BA7517"/>
+<text x="362" y="485" font-size="14" font-weight="700" fill="#fff">12-01</text>
+<text x="362" y="515" font-size="15" font-weight="700" fill="#2C2C2A">三档点名 27B</text>
+<text x="362" y="539" font-size="12" fill="#56564F">4B / 27B dense / 35B-A3B</text>
+<text x="362" y="560" font-size="12" fill="#56564F">27B INT4 测于 Arc Pro B70</text>
+<text x="362" y="582" font-size="11" fill="#6B6B66">OpenVINO · 线索</text>
+<rect x="676" y="465" width="310" height="131" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.7"/>
+<rect x="676" y="465" width="310" height="28" rx="8" fill="#1D9E75"/>
+<rect x="676" y="483" width="310" height="10" fill="#1D9E75"/>
+<text x="688" y="485" font-size="14" font-weight="700" fill="#fff">09-22</text>
+<text x="688" y="515" font-size="15" font-weight="700" fill="#2C2C2A">云栖大会官宣</text>
+<text x="688" y="539" font-size="12" fill="#56564F">Qwen4 系列规划</text>
+<text x="688" y="560" font-size="12" fill="#56564F">27B 列为开源权重档</text>
+<text x="688" y="582" font-size="11" fill="#6B6B66">官方 · 一手</text>
 <text x="24" y="666" font-size="10" fill="#6B6B66">详见 ../alternatives.zh.md · 实测矩阵见各姊妹基准仓</text>
 <text x="984" y="666" font-size="10" fill="#6B6B66" text-anchor="end">github.com/lifeidle/qwen4-27b-flash-air-forecast · qwen4-27b</text>
 </svg>
