@@ -45,10 +45,14 @@ GRADE = {'green': ('green', 'green_bg'), 'amber': ('amber', 'amber_bg'),
 # (date, grade, title, line1, line2, footer)
 # grade: green=一手 / amber=线索 / pink=传闻 / alt=非千问系替代（蓝色，按发布日插入）
 HUB_NEWS = [
-    ('12-21', 'green', '复查：HF 仍无 27B / Flash',
+    ('12-22', 'green', '复查：HF 仍无 27B / Flash',
      'HF @Qwen 最新仍是 35B-A3B / FP8',
      'Ollama qwen4 库仍为 35B-A3B',
      '官方复查 · 一手'),
+    ('12-21', 'amber', 'Coder 版 27B-A3B 实为剪枝',
+     'Qwen4-27B-A3B-Coder 剪掉 64/256 专家',
+     '非官方 27B · 衍生自 35B-A3B',
+     'HF 模型卡 · 一手'),
     ('12-20', 'amber', '阿姆斯特丹：全系下周上线',
      'CTO 口径（郭旭东转述）：全系 + 27B',
      '同步登场 · omni-120b 预埋配置',
@@ -92,10 +96,14 @@ HUB_NEWS = [
 ]
 
 Q27_NEWS = [
-    ('12-21', 'green', '复查：HF 仍无 27B 权重',
+    ('12-22', 'green', '复查：HF 仍无 27B 权重',
      'HF @Qwen 最新仍为 35B-A3B / FP8',
      'Ollama qwen4 库也无 27B',
      '官方复查 · 一手'),
+    ('12-21', 'amber', 'Coder 版 27B-A3B 实为剪枝',
+     'Qwen4-27B-A3B-Coder 剪掉 64/256 专家',
+     '非官方 27B · 衍生自 35B-A3B',
+     'HF 模型卡 · 一手'),
     ('12-20', 'amber', '阿姆斯特丹：27B 下周上线',
      '郭旭东转述 CTO 口径：全系下周上线',
      '27B 预计同步 · 官方仍未公告',
