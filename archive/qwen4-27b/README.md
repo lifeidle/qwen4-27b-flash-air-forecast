@@ -1,7 +1,7 @@
 # Qwen4-27B Forecast
 
 > Tracking the latest public clues and expected performance of Qwen4-27B · switching to benchmarks once weights drop
-> Stage: **watching** · Updated 2026-12-21 · [简体中文](./README.zh.md) · [Previous-gen archive](./archive/docs/qwen3.8-benchmark-archive.en.md)
+> Stage: **watching** · Updated 2026-12-22 · [简体中文](./README.zh.md) · [Previous-gen archive](./archive/docs/qwen3.8-benchmark-archive.en.md)
 
 ---
 
@@ -12,13 +12,14 @@
 
 > The two blue cards are alternatives / cross-reference (Muse Glimmer 1.5-30B on 12-18 as the same-class 27B stand-in; Mistral 5 Nano 95B on 12-17 as a Flash-tier reference), slotted into the timeline on their release dates; vendor-reported scores, direction only, not 27B predictions — details in the [peers page](../alternatives.md).
 
-**Current assessment (Dec 21)**: code support is fully in place (transformers v5.26.0); **only the weights are missing**. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that **Qwen4-27B is expected to launch next week** together with the full Qwen4 family (🟡 on-stage relay; still no official announcement, no HF weights). On Dec 18 leaker shaun said **27B is still training, and whether it ships depends on RL progress**, and that 27B **does not use Engram** and denied a Loop architecture — consistent with the dense GDN+QSA architecture in the Dec 3 code. While waiting, a same-class 30B dense model is available as a reference (see "Same-class reference" below). Dec 21 recheck: HF @Qwen latest is still `Qwen4-35B-A3B` / FP8 and Ollama `qwen4` is still 35B-A3B; neither has `qwen4-27b`.
+**Current assessment (Dec 22)**: code support is fully in place (transformers v5.26.0); **only the weights are missing**. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that **Qwen4-27B is expected to launch next week** together with the full Qwen4 family (🟡 on-stage relay; still no official announcement, no HF weights). On Dec 18 leaker shaun said **27B is still training, and whether it ships depends on RL progress**, and that 27B **does not use Engram** and denied a Loop architecture — consistent with the dense GDN+QSA architecture in the Dec 3 code. While waiting, a same-class 30B dense model is available as a reference (see "Same-class reference" below). Dec 22 recheck: HF @Qwen latest is still `Qwen4-35B-A3B` / FP8 and Ollama `qwen4` is still 35B-A3B; neither has `qwen4-27b`.
 
 <details><summary>Full news list with source links (click to expand)</summary>
 
 | Time | News | Grade | Source |
 |---|---|:---:|---|
-| **Dec 21** | Recheck: HF @Qwen latest is still `Qwen4-35B-A3B` / FP8 (updated Dec 08); Ollama `qwen4` is still 35B-A3B; still no `qwen4-27b` weights or entry | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) · [Ollama](https://ollama.com/library/qwen4) |
+| **Dec 22** | Recheck: HF @Qwen latest is still `Qwen4-35B-A3B` / FP8 (updated Dec 08); Ollama `qwen4` is still 35B-A3B; still no `qwen4-27b` weights or entry | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) · [Ollama](https://ollama.com/library/qwen4) |
+| **Dec 21** | `Qwen4-27B-A3B-Coder`: 35B-A3B with 64/256 experts pruned, not the official 27B; new Dec 21 GGUFs are in the same pruned lineage | 🟡 | [HF model card](https://huggingface.co/ManniX-ITA/Qwen4-27B-A3B-Coder) |
 | **Dec 20** | At the Amsterdam event, Qwen research scientist Guo Xudong relayed that **Qwen4-27B is expected to launch next week** together with the rest of the Qwen4 family; official channels remain silent and HF still has no weights | 🟡 | WeChat Channels 「算力炼丹炉」 event relay |
 | **Dec 20** | Independent code-level review (Low VRAM Lab, unofficial): dense Qwen4 27B support already in transformers / llama.cpp / SGLang; a removed Intel PR (merged Oct 23) ran real FP8/INT4 weights on 2× Arc Pro B70 with 4-draft MTP and wrote QSA kernels (no QSA weights); a tiny 20-question GSM8K check on an old candidate scored 13/20 FP8, 14/20 INT4 (vs 18–19 Flash-Next) — author warns the sample says nothing about final quality; also warns HF `Qwen4-27B-A3B-*` repos are pruned 35B models or placeholders | 🟡 | [dev.to](https://dev.to/lowvramlab_official/qwen-4-27b-before-release-read-from-the-code-3bo8) |
 | **Dec 18** | Leaker shaun: Qwen4-27B **still in training**, release depends on reinforcement-learning progress; separately said 27B **does not use Engram** and denied Loop architecture; also teased a 300–400B coding-specialized open model (possibly `qwen4-coder-plus`, hinted in Qwen Code repo Oct 28) — not an official statement; architecture aligns with Dec 3 transformers code, no date | 🟡 | [Zhixing/Xiang calls via NetEase](https://www.163.com/dy/article/LEEI00LJ0556KHRQ.html) |
@@ -87,7 +88,7 @@
 | 4️⃣ | Qwen blog | `qwenlm.github.io/blog` | official announcements |
 | 5️⃣ | r/LocalLLaMA | — | community leads (verify) |
 
-⚠️ **Avoid**: 52 squat repos on HF, zero real weights; "Qwen4-27B-Preview" is a Rickroll (all scores 99.9). On Dec 20, `Qwen4-27B-A3B-*` repos (e.g. DRYGLYPH, ManniX-ITA, Nitrals-Quants) also appeared — a code-level review identifies them as pruned 35B-A3B models or placeholders, **not the official 27B**; official weights will only come from `huggingface.co/Qwen`.
+⚠️ **Avoid**: 52 squat repos on HF, zero real weights; "Qwen4-27B-Preview" is a Rickroll (all scores 99.9). On Dec 20, `Qwen4-27B-A3B-*` repos (e.g. DRYGLYPH, ManniX-ITA, Nitrals-Quants) also appeared — pruned 35B-A3B models or placeholders, **not the official 27B**. The Dec 21 `Qwen4-27B-A3B-Coder` (ManniX-ITA) states it explicitly on its card: a coding-tuned derivative of 35B-A3B with 64/256 routed experts removed (48.6B params), **not the official 27B**; official weights will only come from `huggingface.co/Qwen`.
 
 ---
 
