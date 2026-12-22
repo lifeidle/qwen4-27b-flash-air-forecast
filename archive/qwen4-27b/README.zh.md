@@ -1,7 +1,7 @@
 # Qwen4-27B Forecast
 
 > 追踪 Qwen4-27B 的最新公开线索与预期表现 · 权重发布后切换为实测
-> 当前阶段：**观察期** · 更新：2026-12-21 · [English](./README.md) · [上一代实测档案](./archive/docs/qwen3.8-benchmark-archive.md)
+> 当前阶段：**观察期** · 更新：2026-12-22 · [English](./README.md) · [上一代实测档案](./archive/docs/qwen3.8-benchmark-archive.md)
 
 ---
 
@@ -12,13 +12,14 @@
 
 > 图中蓝色卡片 = 替代与对照（Muse Glimmer 1.5-30B 落在 12-18 为 27B 同级替代；Mistral 5 Nano 95B 落在 12-17 为 Flash 档对照；按发布日插入时间线；官方自报分只判方向，不是 27B 预测，详见[同档参照专页](../alternatives.zh.md)）。
 
-**当前判断（12-21）**：代码支持已就位（transformers v5.26.0），**发布只差权重**。12-20 阿姆斯特丹现场研究科学家郭旭东转述 CTO 口径：**Qwen4-27B 预计下周与 Qwen4 全系同步上线**（🟡 现场转述，官方仍未公告，HF 仍无权重）。12-18 爆料者 shaun 称 **27B 仍在训练中，能否推出取决于强化学习进展**，并透露 27B **不采用 Engram**、否认 Loop 循环架构——与 12-03 代码里的 GDN+QSA 稠密架构一致。等权重期间可先用同档 30B 稠密模型参照（见下方「同级参照」）。12-21 复查：HF @Qwen 最新仍为 `Qwen4-35B-A3B` / FP8，Ollama `qwen4` 仍为 35B-A3B，均无 `qwen4-27b`。
+**当前判断（12-22）**：代码支持已就位（transformers v5.26.0），**发布只差权重**。12-20 阿姆斯特丹现场研究科学家郭旭东转述 CTO 口径：**Qwen4-27B 预计下周与 Qwen4 全系同步上线**（🟡 现场转述，官方仍未公告，HF 仍无权重）。12-18 爆料者 shaun 称 **27B 仍在训练中，能否推出取决于强化学习进展**，并透露 27B **不采用 Engram**、否认 Loop 循环架构——与 12-03 代码里的 GDN+QSA 稠密架构一致。等权重期间可先用同档 30B 稠密模型参照（见下方「同级参照」）。12-22 复查：HF @Qwen 最新仍为 `Qwen4-35B-A3B` / FP8，Ollama `qwen4` 仍为 35B-A3B，均无 `qwen4-27b`。
 
 <details><summary>逐条消息与来源链接（点击展开）</summary>
 
 | 时间 | 消息 | 等级 | 来源 |
 |---|---|:---:|---|
-| **12-21** | 复查：HF @Qwen 最新仍为 `Qwen4-35B-A3B` / FP8（12-08 更新）；Ollama `qwen4` 库仍为 35B-A3B；仍无 `qwen4-27b` 官方权重 / 词条 | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) · [Ollama](https://ollama.com/library/qwen4) |
+| **12-22** | 复查：HF @Qwen 最新仍为 `Qwen4-35B-A3B` / FP8（12-08 更新）；Ollama `qwen4` 库仍为 35B-A3B；仍无 `qwen4-27b` 官方权重 / 词条 | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) · [Ollama](https://ollama.com/library/qwen4) |
+| **12-21** | `Qwen4-27B-A3B-Coder`：35B-A3B 剪掉 64/256 专家的衍生版，非官方 27B；12-21 新 GGUF 属同一剪枝谱系 | 🟡 | [HF 模型卡](https://huggingface.co/ManniX-ITA/Qwen4-27B-A3B-Coder) |
 | **12-20** | 阿姆斯特丹活动现场，千问团队研究科学家郭旭东转述 CTO 口径：**Qwen4-27B 预计下周与 Qwen4 全系同步上线**；官方仍未公告，HF 仍无权重 | 🟡 | 视频号「算力炼丹炉」现场转述 |
 | **12-20** | 第三方代码层梳理（Low VRAM Lab，非官方）：transformers / llama.cpp / SGLang 已有 Qwen4 稠密 27B 支持；已删除的 Intel PR（10-23 合并）曾在双 Arc Pro B70 上用真实 FP8/INT4 权重验证 4-draft MTP 与 QSA 内核（无 QSA 权重）；20 题 GSM8K 旧候选小样本 13/20 FP8、14/20 INT4（对比 Flash-Next 18–19），作者明示样本太小不代表最终质量；另提醒 HF 上 `Qwen4-27B-A3B-*` 仓库实为 35B 剪枝或空壳 | 🟡 | [dev.to](https://dev.to/lowvramlab_official/qwen-4-27b-before-release-read-from-the-code-3bo8) |
 | **12-18** | 爆料者 shaun：Qwen4-27B **仍在训练中**，是否推出取决于强化学习阶段进展；另发帖称 27B **不采用 Engram**、否认 Loop 循环架构；同期爆料 3000–4000 亿参数编程专用模型（可能即 `qwen4-coder-plus`，Qwen Code 仓 10-28 代码线索）——非官方声明，架构口径与 12-03 transformers 代码一致，日期未定 | 🟡 | [智猩猩/网易](https://www.163.com/dy/article/LEEI00LJ0556KHRQ.html) |
@@ -87,7 +88,7 @@
 | 4️⃣ | Qwen 博客 | `qwenlm.github.io/blog` | 官方公告 |
 | 5️⃣ | r/LocalLLaMA | — | 社区线索（需验证） |
 
-⚠️ **避坑**：HF 上 52 个 `Qwen4-27B` 仓库全是抢注，零真实权重；「Qwen4-27B-Preview」是瑞克摇恶搞页（跑分清一色 99.9）。12-20 还出现 `Qwen4-27B-A3B-*` 等仓库（如 DRYGLYPH、ManniX-ITA、Nitrals-Quants），代码层梳理其为 35B-A3B 剪枝或空壳，**都不是官方 27B**；官方只会从 `huggingface.co/Qwen` 发布。
+⚠️ **避坑**：HF 上 52 个 `Qwen4-27B` 仓库全是抢注，零真实权重；「Qwen4-27B-Preview」是瑞克摇恶搞页（跑分清一色 99.9）。12-20 还出现 `Qwen4-27B-A3B-*` 等仓库（如 DRYGLYPH、ManniX-ITA、Nitrals-Quants），代码层梳理其为 35B-A3B 剪枝或空壳，**都不是官方 27B**。12-21 的 `Qwen4-27B-A3B-Coder`（ManniX-ITA）已由模型卡明确：35B-A3B 剪掉 64/256 路由专家的衍生版（48.6B 参数），带 coding 微调，**不是官方 27B**；官方只会从 `huggingface.co/Qwen` 发布。
 
 ---
 
