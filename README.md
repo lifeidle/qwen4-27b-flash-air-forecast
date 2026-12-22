@@ -1,7 +1,7 @@
 # Qwen4 27B / Flash / Air Forecast
 
 > Tracking the latest public leads on the unreleased **Qwen4-27B / Flash / Air** tiers · switches to measured results once weights land
-> Status: **watch** · Updated 2026-12-21 · [简体中文](./README.zh.md) · Merged from `qwen4-27b-forecast` + `qwen4-flash-air-forecast`
+> Status: **watch** · Updated 2026-12-22 · [简体中文](./README.zh.md) · Merged from `qwen4-27b-forecast` + `qwen4-flash-air-forecast`
 
 ## 🗂️ Scope
 
@@ -22,7 +22,7 @@
 
 > The two blue cards are non-Qwen same-tier alternatives (Muse Glimmer 1.5-30B on 12-18, Mistral 5 Nano 95B on 12-17), slotted into the timeline on their release dates; vendor-reported scores, direction only, not Qwen4 predictions. Details in the [peers page](./archive/alternatives.md).
 
-**Current assessment (Dec 21)**: Qwen4 Flash is **announced but not available** — no model ID, weights, pricing or spec sheet. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that the **full Qwen4 family launches next week** (27B alongside; 🟡 on-stage relay, still no official announcement), and the community spotted a `qwen4-omni-120b-think` pre-embedded config in qwen-code. On Dec 18 leaker shaun said he has information on **Flash** but is **unsure about Air** — Air=Flash remains speculation. The family has shipped Max (API-only) and 35B-A3B (open weights); Flash is the top watch item for next week. Dec 21 recheck: HF @Qwen still shows only `Qwen4-35B-A3B` / FP8, and the Ollama `qwen4` library is still 35B-A3B; `qwen4-27b` / `qwen4-flash` / `qwen4-air` still have no weights.
+**Current assessment (Dec 22)**: Qwen4 Flash is **announced but not available** — no model ID, weights, pricing or spec sheet. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that the **full Qwen4 family launches next week** (27B alongside; 🟡 on-stage relay, still no official announcement), and the community spotted a `qwen4-omni-120b-think` pre-embedded config in qwen-code. On Dec 18 leaker shaun said he has information on **Flash** but is **unsure about Air** — Air=Flash remains speculation. The family has shipped Max (API-only) and 35B-A3B (open weights); Flash is the top watch item for next week. Dec 22 recheck: HF @Qwen still shows only `Qwen4-35B-A3B` / FP8, and the Ollama `qwen4` library is still 35B-A3B; `qwen4-27b` / `qwen4-flash` / `qwen4-air` still have no weights.
 
 > Want a runnable stand-in while waiting? See "Open-model peers" below (Muse Glimmer 1.5-30B / Mistral 5 Nano 95B).
 
@@ -30,7 +30,8 @@
 
 | Time | News | Grade | Source |
 |---|---|:---:|---|
-| **Dec 21** | Recheck: HF @Qwen latest is still `Qwen4-35B-A3B` / FP8 (updated Dec 08); Ollama `qwen4` is still 35B-A3B; still no official weights for `qwen4-27b` / `qwen4-flash` / `qwen4-air` | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) · [Ollama](https://ollama.com/library/qwen4) |
+| **Dec 22** | Recheck: HF @Qwen latest is still `Qwen4-35B-A3B` / FP8 (updated Dec 08); Ollama `qwen4` is still 35B-A3B; still no official weights for `qwen4-27b` / `qwen4-flash` / `qwen4-air` | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) · [Ollama](https://ollama.com/library/qwen4) |
+| **Dec 21** | `Qwen4-27B-A3B-Coder` (ManniX-ITA, Dec 16) is **Qwen4-35B-A3B with 64/256 routed experts pruned**, not the official 27B; GGUF by mradermacher et al. (IQ4_XS 27.2GB / IQ2_XXS 20.6GB). More same-name GGUFs updated Dec 21, all in the pruned lineage | 🟡 | [HF model card](https://huggingface.co/ManniX-ITA/Qwen4-27B-A3B-Coder) |
 | **Dec 20** | At the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that the **full Qwen4 family launches next week** (27B said to arrive alongside); Qoder teased "a new friend next week"; community spotted a `qwen4-omni-120b-think` pre-embedded config in qwen-code. On-stage relay / community dig only, no official announcement yet | 🟡 | WeChat Channels 「算力炼丹炉」 event relay |
 | **Dec 20** | Independent code-level review (Low VRAM Lab): dense Qwen4 27B support already in transformers / llama.cpp / SGLang; a removed Intel PR (merged Oct 23) ran real FP8/INT4 weights on 2× Arc Pro B70 with 4-draft MTP and wrote QSA kernels but had no QSA weights; a tiny 20-question GSM8K check on an old candidate scored 13/20 FP8, 14/20 INT4 (vs 18–19 Flash-Next) — author warns the sample says nothing about final quality; also notes HF `Qwen4-27B-A3B-*` repos are pruned 35B models or placeholders | 🟡 | [dev.to](https://dev.to/lowvramlab_official/qwen-4-27b-before-release-read-from-the-code-3bo8) |
 | **Dec 18** | When asked about `qwen4-air`, leaker shaun said he has information on **Flash** but is unsure about Air; separately said 27B is still training and teased a 300–400B coding-specialized model. No official word; the Air↔Flash relation remains unresolved | 🟡 | [Zhixing/Xiang via NetEase](https://www.163.com/dy/article/LEEI00LJ0556KHRQ.html) |
