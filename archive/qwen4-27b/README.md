@@ -1,7 +1,7 @@
 # Qwen4-27B Forecast
 
 > Tracking the latest public clues and expected performance of Qwen4-27B · switching to benchmarks once weights drop
-> Stage: **watching** · Updated 2026-12-22 · [简体中文](./README.zh.md) · [Previous-gen archive](./archive/docs/qwen3.8-benchmark-archive.en.md)
+> Stage: **watching** · Updated 2026-12-23 · [简体中文](./README.zh.md) · [Previous-gen archive](./archive/docs/qwen3.8-benchmark-archive.en.md)
 
 ---
 
@@ -10,14 +10,16 @@
 ![News grid light](./archive/assets/qwen4-news-grid.svg#gh-light-mode-only)
 ![News grid dark](./archive/assets/qwen4-news-grid-dark.svg#gh-dark-mode-only)
 
-> The two blue cards are alternatives / cross-reference (Muse Glimmer 1.5-30B on 12-18 as the same-class 27B stand-in; Mistral 5 Nano 95B on 12-17 as a Flash-tier reference), slotted into the timeline on their release dates; vendor-reported scores, direction only, not 27B predictions — details in the [peers page](../alternatives.md).
+> Blue cards are alternatives / Qwen4-ecosystem derivatives (APUS Reflex4-10M on 12-22, built on 35B-A3B, not 27B; Muse Glimmer 1.5-30B on 12-18 as the same-class 27B stand-in; Mistral 5 Nano 95B on 12-17 as a Flash-tier reference), slotted into the timeline on their release dates; vendor-reported scores, direction only, not 27B predictions — details in the [peers page](../alternatives.md).
 
-**Current assessment (Dec 22)**: code support is fully in place (transformers v5.26.0); **only the weights are missing**. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that **Qwen4-27B is expected to launch next week** together with the full Qwen4 family (🟡 on-stage relay; still no official announcement, no HF weights). On Dec 18 leaker shaun said **27B is still training, and whether it ships depends on RL progress**, and that 27B **does not use Engram** and denied a Loop architecture — consistent with the dense GDN+QSA architecture in the Dec 3 code. While waiting, a same-class 30B dense model is available as a reference (see "Same-class reference" below). Dec 22 recheck: HF @Qwen latest is still `Qwen4-35B-A3B` / FP8 and Ollama `qwen4` is still 35B-A3B; neither has `qwen4-27b`.
+**Current assessment (Dec 23)**: code support is fully in place (transformers v5.26.0); **only the weights are missing**. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that **Qwen4-27B is expected to launch next week** together with the full Qwen4 family (🟡 on-stage relay; still no official announcement, no HF weights). On Dec 18 leaker shaun said **27B is still training, and whether it ships depends on RL progress**, and that 27B **does not use Engram** and denied a Loop architecture — consistent with the dense GDN+QSA architecture in the Dec 3 code. While waiting, a same-class 30B dense model is available as a reference (see "Same-class reference" below). Dec 23 recheck: Bailian pricing still lists only `qwen4-max` / `qwen4-35b-a3b`, and HF @Qwen and Ollama `qwen4` still only 35B-A3B; none has `qwen4-27b`. Dec 22's Reflex4-10M derives from Qwen4-35B-A3B (not 27B) — see the [peers page](../alternatives.md).
 
 <details><summary>Full news list with source links (click to expand)</summary>
 
 | Time | News | Grade | Source |
 |---|---|:---:|---|
+| **Dec 23** | Recheck: Bailian pricing still lists only `qwen4-max` / `qwen4-35b-a3b`; HF @Qwen and Ollama `qwen4` still only 35B-A3B; still no `qwen4-27b` weights or entry | 🟢 | [Yotta Labs Dec 22 check](https://www.yottalabs.ai/post/qwen-4-flash-release-date-what-is-confirmed) · [HF @Qwen](https://huggingface.co/Qwen) |
+| **Dec 22** | APUS Reflex4-10M open-weighted (built on Qwen4-35B-A3B, **not 27B**): 35B-A3B · 10M context · 69.9% #1 on 6 long-context benchmarks · Apache-2.0 | 🟢 | [HF model card](https://huggingface.co/apus-ailab/APUS-Reflex4-10M) · [peers page](../alternatives.md) |
 | **Dec 22** | Recheck: HF @Qwen latest is still `Qwen4-35B-A3B` / FP8 (updated Dec 08); Ollama `qwen4` is still 35B-A3B; still no `qwen4-27b` weights or entry | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) · [Ollama](https://ollama.com/library/qwen4) |
 | **Dec 21** | `Qwen4-27B-A3B-Coder`: 35B-A3B with 64/256 experts pruned, not the official 27B; new Dec 21 GGUFs are in the same pruned lineage | 🟡 | [HF model card](https://huggingface.co/ManniX-ITA/Qwen4-27B-A3B-Coder) |
 | **Dec 20** | At the Amsterdam event, Qwen research scientist Guo Xudong relayed that **Qwen4-27B is expected to launch next week** together with the rest of the Qwen4 family; official channels remain silent and HF still has no weights | 🟡 | WeChat Channels 「算力炼丹炉」 event relay |
