@@ -15,7 +15,7 @@ Outputs:
 import io, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-W, H = 1000, 682
+W, H = 1000, 821
 
 
 def esc(s):
@@ -43,8 +43,16 @@ GRADE = {'green': ('green', 'green_bg'), 'amber': ('amber', 'amber_bg'),
          'pink': ('pink', 'pink_bg'), 'alt': ('alt_bar', 'alt_bg')}
 
 # (date, grade, title, line1, line2, footer)
-# grade: green=一手 / amber=线索 / pink=传闻 / alt=非千问系替代（蓝色，按发布日插入）
+# grade: green=一手 / amber=线索 / pink=传闻 / alt=本地替代与 Qwen4 生态衍生（蓝色，按发布日插入）
 HUB_NEWS = [
+    ('12-23', 'green', '复查：百炼仍只有两款 Qwen4',
+     '定价页仅 qwen4-max / qwen4-35b-a3b',
+     'HF @Qwen 仍无 27B / Flash / Air',
+     '官方复查 · 一手'),
+    ('12-22', 'alt', 'APUS Reflex4-10M 开源',
+     '基于 Qwen4-35B-A3B · Apache-2.0',
+     '35B-A3B · 10M · 6 榜 69.9% 第一',
+     '96GB+ 完整版 / GGUF 37.5GB'),
     ('12-22', 'green', '复查：HF 仍无 27B / Flash',
      'HF @Qwen 最新仍是 35B-A3B / FP8',
      'Ollama qwen4 库仍为 35B-A3B',
@@ -96,6 +104,14 @@ HUB_NEWS = [
 ]
 
 Q27_NEWS = [
+    ('12-23', 'green', '复查：百炼仍只有两款 Qwen4',
+     '定价页仅 qwen4-max / qwen4-35b-a3b',
+     'HF @Qwen 仍无 27B / Flash / Air',
+     '官方复查 · 一手'),
+    ('12-22', 'alt', 'APUS Reflex4-10M 开源',
+     '基于 Qwen4-35B-A3B · Apache-2.0',
+     '35B-A3B · 10M · 6 榜 69.9% 第一',
+     '96GB+ 完整版 / GGUF 37.5GB'),
     ('12-22', 'green', '复查：HF 仍无 27B 权重',
      'HF @Qwen 最新仍为 35B-A3B / FP8',
      'Ollama qwen4 库也无 27B',
