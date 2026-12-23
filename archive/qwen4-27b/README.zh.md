@@ -1,7 +1,7 @@
 # Qwen4-27B Forecast
 
 > 追踪 Qwen4-27B 的最新公开线索与预期表现 · 权重发布后切换为实测
-> 当前阶段：**观察期** · 更新：2026-12-22 · [English](./README.md) · [上一代实测档案](./archive/docs/qwen3.8-benchmark-archive.md)
+> 当前阶段：**观察期** · 更新：2026-12-23 · [English](./README.md) · [上一代实测档案](./archive/docs/qwen3.8-benchmark-archive.md)
 
 ---
 
@@ -10,14 +10,16 @@
 ![最新消息网格 · 浅色](./archive/assets/qwen4-news-grid.svg#gh-light-mode-only)
 ![最新消息网格 · 深色](./archive/assets/qwen4-news-grid-dark.svg#gh-dark-mode-only)
 
-> 图中蓝色卡片 = 替代与对照（Muse Glimmer 1.5-30B 落在 12-18 为 27B 同级替代；Mistral 5 Nano 95B 落在 12-17 为 Flash 档对照；按发布日插入时间线；官方自报分只判方向，不是 27B 预测，详见[同档参照专页](../alternatives.zh.md)）。
+> 图中蓝色卡片 = 替代与 Qwen4 生态衍生（APUS Reflex4-10M 12-22 基于 35B-A3B 非 27B；Muse Glimmer 1.5-30B 12-18 为 27B 同级替代；Mistral 5 Nano 95B 12-17 为 Flash 档对照；按发布日插入时间线；官方自报分只判方向，不是 27B 预测，详见[同档参照专页](../alternatives.zh.md)）。
 
-**当前判断（12-22）**：代码支持已就位（transformers v5.26.0），**发布只差权重**。12-20 阿姆斯特丹现场研究科学家郭旭东转述 CTO 口径：**Qwen4-27B 预计下周与 Qwen4 全系同步上线**（🟡 现场转述，官方仍未公告，HF 仍无权重）。12-18 爆料者 shaun 称 **27B 仍在训练中，能否推出取决于强化学习进展**，并透露 27B **不采用 Engram**、否认 Loop 循环架构——与 12-03 代码里的 GDN+QSA 稠密架构一致。等权重期间可先用同档 30B 稠密模型参照（见下方「同级参照」）。12-22 复查：HF @Qwen 最新仍为 `Qwen4-35B-A3B` / FP8，Ollama `qwen4` 仍为 35B-A3B，均无 `qwen4-27b`。
+**当前判断（12-23）**：代码支持已就位（transformers v5.26.0），**发布只差权重**。12-20 阿姆斯特丹现场研究科学家郭旭东转述 CTO 口径：**Qwen4-27B 预计下周与 Qwen4 全系同步上线**（🟡 现场转述，官方仍未公告，HF 仍无权重）。12-18 爆料者 shaun 称 **27B 仍在训练中，能否推出取决于强化学习进展**，并透露 27B **不采用 Engram**、否认 Loop 循环架构——与 12-03 代码里的 GDN+QSA 稠密架构一致。等权重期间可先用同档 30B 稠密模型参照（见下方「同级参照」）。12-23 复查：百炼定价页仍只有 `qwen4-max` / `qwen4-35b-a3b`，HF @Qwen 与 Ollama `qwen4` 仍只有 35B-A3B，均无 `qwen4-27b`。12-22 出现的 Reflex4-10M 基于 Qwen4-35B-A3B（非 27B），见[同档参照专页](../alternatives.zh.md)。
 
 <details><summary>逐条消息与来源链接（点击展开）</summary>
 
 | 时间 | 消息 | 等级 | 来源 |
 |---|---|:---:|---|
+| **12-23** | 复查：百炼定价页仍只有 `qwen4-max` / `qwen4-35b-a3b`；HF @Qwen 与 Ollama `qwen4` 仍只有 35B-A3B；仍无 `qwen4-27b` 官方权重 / 词条 | 🟢 | [Yotta Labs 12-22 核查](https://www.yottalabs.ai/post/qwen-4-flash-release-date-what-is-confirmed) · [HF @Qwen](https://huggingface.co/Qwen) |
+| **12-22** | APUS Reflex4-10M 开源（基于 Qwen4-35B-A3B，非 27B）：35B-A3B · 10M 上下文 · 6 榜 69.9% 第一 · Apache-2.0 | 🟢 | [HF 模型卡](https://huggingface.co/apus-ailab/APUS-Reflex4-10M) · [专页](../alternatives.zh.md) |
 | **12-22** | 复查：HF @Qwen 最新仍为 `Qwen4-35B-A3B` / FP8（12-08 更新）；Ollama `qwen4` 库仍为 35B-A3B；仍无 `qwen4-27b` 官方权重 / 词条 | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) · [Ollama](https://ollama.com/library/qwen4) |
 | **12-21** | `Qwen4-27B-A3B-Coder`：35B-A3B 剪掉 64/256 专家的衍生版，非官方 27B；12-21 新 GGUF 属同一剪枝谱系 | 🟡 | [HF 模型卡](https://huggingface.co/ManniX-ITA/Qwen4-27B-A3B-Coder) |
 | **12-20** | 阿姆斯特丹活动现场，千问团队研究科学家郭旭东转述 CTO 口径：**Qwen4-27B 预计下周与 Qwen4 全系同步上线**；官方仍未公告，HF 仍无权重 | 🟡 | 视频号「算力炼丹炉」现场转述 |
