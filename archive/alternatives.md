@@ -1,6 +1,6 @@
 # Qwen4 27B / Flash peers: Muse Glimmer 1.5-30B and Mistral 5 Nano 95B
 
-> 2026-12-21 · Related: [Flash / Air tracker](../README.md) · [Qwen4-27B tracker](./qwen4-27b/README.md) · [简体中文](./alternatives.zh.md)
+> 2026-12-23 · Related: [Flash / Air tracker](../README.md) · [Qwen4-27B tracker](./qwen4-27b/README.md) · [简体中文](./alternatives.zh.md)
 > Evidence grades: 🟢 first-party (official model card / official text table / official repo) · 🟡 lead · 🔴 rumor · ⚫ blank. No numeric extrapolation for unreleased tiers.
 
 ## Why these two (and why they are not Qwen4)
@@ -104,17 +104,31 @@ Same "large total + small active" sparse-MoE + 1M-context route; Nano 95B-A7B is
 
 > These are for reference only — not in Qwen4 estimate lines, and not for absolute cross-ranking with Muse / Nano.
 
-## 5. How to use — and what not to do
+## 5. First major Qwen4-ecosystem derivative: APUS Reflex4-10M (Dec 22, 🟢 HF model card)
+
+> The **first second-party open-weight model explicitly built on Qwen4 weights**. It is not Qwen4-27B / Flash itself, but shows the Qwen4 ecosystem is already growing — and is a practical option while waiting.
+
+- **Identity**: APUS AI, Dec 21–22, [`apus-ailab/APUS-Reflex4-10M`](https://huggingface.co/apus-ailab/APUS-Reflex4-10M), **`base_model: Qwen/Qwen4-35B-A3B`**, Apache-2.0; 35B-A3B sparse MoE (57.24B safetensors), text + image, built for local generalist agents.
+- **Architecture**: layer-targeted optimization on top of Qwen4-35B-A3B (not full retraining), adding a 64M decision head, six-slot latent loop (T1/T2/T3, zero CoT), and APUS-HASA sparse attention + APUS-FlashKV tiered RAM/NVMe KV offload to extend the native 1M window to **10M tokens**.
+- **Official evaluation (APUS self-reported, same comparison table, 🟢 vendor-reported)**: 6 long-context benchmarks (AA-LCR / MRCR v2 / LongBench-Pro / RULER-13 / LongMemEval / BEAM-1M, 631 locked questions) equal-weight macro **69.9% #1**, above base Qwen4-35B-A3B 69.5% and Qwen3.8-27B 68.3%; AA-LCR 81.0 (vs 77.0 / 80.0), MRCR v2 63.6 (vs 62.1 / 58.9), GPQA-Diamond 87.4; AutomationBench 1.5 task pass 90.0% vs base 80.0% (+10pp).
+- **Local bar**: full `unified` mode needs Linux x86-64 + 96GB+ NVIDIA GPU (validated on H200 141GB), ~115GB weights; full 10M also recommends 256GB+ host RAM and ~245GiB NVMe (preflight: 202GiB scratch for document generation / 242GiB for long decisions). Official [`APUS-Reflex4-GGUF-Q4_K_M`](https://huggingface.co/apus-ailab/APUS-Reflex4-GGUF-Q4_K_M) (~37.5GB) and [`APUS-Reflex4-MLX-4bit`](https://huggingface.co/apus-ailab/APUS-Reflex4-MLX-4bit) (~33.2GB) are available; 16GB Mac can run everyday tasks.
+- **Capability boundary (important)**: `vllm` / `sglang` only activate ≤1M APUS-HASA sparse attention (chat and tool calling); the 64M decision head, six-slot latent loop and 1M–10M FlashKV NVMe offload require `unified`. Quantized builds default to a 4096-token window; long-document mode is experimental, and 1M/10M contexts are not yet end-to-end validated.
+- **Relation to Qwen4**: neither 27B nor Flash — an agentic long-context derivative of Qwen4-35B-A3B. For "Qwen4 ecosystem + huge memory + local decisions" it is the only open-weight option today; for a general 30B dense stand-in closest to Qwen4-27B, still see Muse Glimmer 1.5-30B.
+
+## 6. How to use — and what not to do
 
 - Need a **30B-class, 24GB-runnable, 1M-context, multimodal** local model now → **Muse Glimmer 1.5-30B** (Apache-2.0, simplest commercial terms); for smooth full 1M, look at the 32GB 5090 NVFP4 setup.
 - Want to rehearse a **sparse-MoE + 1M-context + agentic workflow** with 64GB+ RAM / a 96GB card → **Mistral 5 Nano 95B-A7B**; mind the modified-MIT ecosystem license (non-Apache) and Preview status.
-- **Don't**: treat Muse / Nano vendor scores as predictions for Qwen4-27B / Flash; splice scores across publishers / reasoning efforts / harnesses into a leaderboard; equate 24GB offload speed with full-residency speed.
+- Want to rehearse the **Qwen4 ecosystem + huge memory + local agent decisions** → **APUS Reflex4-10M** (built on Qwen4-35B-A3B, Apache-2.0, 10M context; full mode 96GB+, quantized MLX 33.2GB / GGUF 37.5GB); note quantized builds have not validated 1M/10M end-to-end.
+- **Don't**: treat Muse / Nano / Reflex4 vendor scores as predictions for Qwen4-27B / Flash; splice scores across publishers / reasoning efforts / harnesses into a leaderboard; equate 24GB offload speed with full-residency speed.
 - After Qwen4 weights land, this repo and the sister repos will add measurements under the same "quant × hardware × engine" method and switch the main pages.
 
-## 6. Sources and further reading
+## 7. Sources and further reading
 
 - Muse: [HF model card](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) · [Meta blog](https://research.meta.ai/blog/muse-glimmer-1-5) · [Ollama](https://ollama.com/library/muse-glimmer-1.5) · [Unsloth GGUF](https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF) · benchmark matrix: [muse-glimmer-1.5-30b-benchmarks](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks)
 - Nano: [HF model card](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) · [Ollama](https://ollama.com/library/mistral-5-nano) · [Magnitude GGUF](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF) · benchmark matrix: [mistral-5-nano-nemochonk-95b-benchmarks](https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks)
+- APUS Reflex4-10M: [HF model card](https://huggingface.co/apus-ailab/APUS-Reflex4-10M) · [deployment guide](https://huggingface.co/apus-ailab/APUS-Reflex4-10M/blob/main/docs/GUIDE.md) · [GGUF Q4_K_M](https://huggingface.co/apus-ailab/APUS-Reflex4-GGUF-Q4_K_M) · [MLX 4bit](https://huggingface.co/apus-ailab/APUS-Reflex4-MLX-4bit)
+- Dec 22 third-party check (Bailian pricing lists only two Qwen4 IDs): [Yotta Labs](https://www.yottalabs.ai/post/qwen-4-flash-release-date-what-is-confirmed)
 - Unified estimates and open-model panorama: [llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks)
 - Flash 422B: [HF](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview) · [Ollama](https://ollama.com/library/mistral-5-flash) · INTELLECT-4: [HF](https://huggingface.co/PrimeIntellect/INTELLECT-4) · Cascade-3: [HF](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B)
 - Ollama library pages (listed Dec 20/21): [muse-glimmer-1.5](https://ollama.com/library/muse-glimmer-1.5) · [mistral-5-nano](https://ollama.com/library/mistral-5-nano) · [mistral-5-flash](https://ollama.com/library/mistral-5-flash)
