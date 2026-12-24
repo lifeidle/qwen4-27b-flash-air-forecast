@@ -1,7 +1,7 @@
 # Qwen4 27B / Flash / Air Forecast
 
 > Tracking the latest public leads on the unreleased **Qwen4-27B / Flash / Air** tiers · switches to measured results once weights land
-> Status: **watch** · Updated 2026-12-23 · [简体中文](./README.zh.md) · Merged from `qwen4-27b-forecast` + `qwen4-flash-air-forecast`
+> Status: **watch** · Updated 2026-12-24 · [简体中文](./README.zh.md) · Merged from `qwen4-27b-forecast` + `qwen4-flash-air-forecast`
 
 ## 🗂️ Scope
 
@@ -22,7 +22,7 @@
 
 > Blue cards are local alternatives and Qwen4-ecosystem derivatives (APUS Reflex4-10M on 12-22, Muse Glimmer 1.5-30B on 12-18, Mistral 5 Nano 95B on 12-17), slotted into the timeline on their release dates; vendor-reported scores, direction only, not Qwen4 predictions. Details in the [peers page](./archive/alternatives.md).
 
-**Current assessment (Dec 23)**: Qwen4 Flash is **announced but not available** — no model ID, weights, pricing or spec sheet. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that the **full Qwen4 family launches next week** (27B alongside; 🟡 on-stage relay, still no official announcement), and the community spotted a `qwen4-omni-120b-think` pre-embedded config in qwen-code. On Dec 18 leaker shaun said he has information on **Flash** but is **unsure about Air** — Air=Flash remains speculation. The family has shipped Max (API-only) and 35B-A3B (open weights); Flash is the top watch item for next week. Dec 23 recheck: Alibaba Cloud's Bailian pricing page still lists only `qwen4-max` and `qwen4-35b-a3b`; HF @Qwen and Ollama `qwen4` also still show only 35B-A3B, with no `qwen4-27b` / `qwen4-flash` / `qwen4-air` weights. On Dec 22 APUS AI open-weighted **Reflex4-10M**, the first second-party derivative of Qwen4-35B-A3B (see the [peers page](./archive/alternatives.md)).
+**Current assessment (Dec 24)**: Qwen4 Flash is **announced but not available** — no model ID, weights, pricing or spec sheet. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that the **full Qwen4 family launches next week** (27B alongside; 🟡 on-stage relay, still no official announcement), and the community spotted a `qwen4-omni-120b-think` pre-embedded config in qwen-code. On Dec 18 leaker shaun said he has information on **Flash** but is **unsure about Air** — Air=Flash remains speculation. The family has shipped Max (API-only) and 35B-A3B (open weights); Flash is the top watch item for next week. Dec 23 recheck: Alibaba Cloud's Bailian pricing page still lists only `qwen4-max` and `qwen4-35b-a3b`; HF @Qwen and Ollama `qwen4` also still show only 35B-A3B, with no `qwen4-27b` / `qwen4-flash` / `qwen4-air` weights. On Dec 22 APUS AI open-weighted **Reflex4-10M**, the first second-party derivative of Qwen4-35B-A3B (see the [peers page](./archive/alternatives.md)). Dec 24 recheck: the "next week" window relayed on Dec 20 (Dec 21–27) is already more than half over, with HF @Qwen still showing only 35B-A3B / FP8 and Ollama's newest listing still Dec 21 — no official action.
 
 > Want a runnable stand-in while waiting? See "Open-model peers" below (Muse Glimmer 1.5-30B / Mistral 5 Nano 95B).
 
@@ -30,6 +30,7 @@
 
 | Time | News | Grade | Source |
 |---|---|:---:|---|
+| **Dec 24** | Recheck: the "next week" window relayed on Dec 20 (Dec 21–27) is more than half over; HF @Qwen still shows only `Qwen4-35B-A3B` / FP8, all five candidate model IDs 404; Ollama's newest listings are still Dec 21's `mistral-5-flash` / `mistral-5-nano`; still no 27B / Flash / Air weights | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) · [Ollama library list](https://zglg.work/ai/benchmarks/local) |
 | **Dec 23** | Recheck: Bailian pricing page still lists only `qwen4-max` / `qwen4-35b-a3b`; HF @Qwen and Ollama `qwen4` still only 35B-A3B; no `qwen4-27b` / `qwen4-flash` / `qwen4-air` weights | 🟢 | [Yotta Labs Dec 22 check](https://www.yottalabs.ai/post/qwen-4-flash-release-date-what-is-confirmed) · [HF @Qwen](https://huggingface.co/Qwen) |
 | **Dec 22** | **APUS Reflex4-10M open-weighted**: first second-party model built on `Qwen4-35B-A3B` (Apache-2.0), 35B-A3B, native 1M→10M context; 69.9% #1 macro mean on 6 long-context benchmarks (base 69.5%), AutomationBench 1.5 90.0% (+10pp); full mode 96GB+, GGUF ~37.5GB / MLX ~33.2GB | 🟢 | [HF model card](https://huggingface.co/apus-ailab/APUS-Reflex4-10M) · [peers page](./archive/alternatives.md) |
 | **Dec 22** | Recheck: HF @Qwen latest is still `Qwen4-35B-A3B` / FP8 (updated Dec 08); Ollama `qwen4` is still 35B-A3B; still no official weights for `qwen4-27b` / `qwen4-flash` / `qwen4-air` | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) · [Ollama](https://ollama.com/library/qwen4) |
