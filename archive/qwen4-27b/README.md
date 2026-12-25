@@ -1,7 +1,7 @@
 # Qwen4-27B Forecast
 
 > Tracking the latest public clues and expected performance of Qwen4-27B · switching to benchmarks once weights drop
-> Stage: **watching** · Updated 2026-12-24 · [简体中文](./README.zh.md) · [Previous-gen archive](./archive/docs/qwen3.8-benchmark-archive.en.md)
+> Stage: **watching** · Updated 2026-12-25 · [简体中文](./README.zh.md) · [Previous-gen archive](./archive/docs/qwen3.8-benchmark-archive.en.md)
 
 ---
 
@@ -10,14 +10,16 @@
 ![News grid light](./archive/assets/qwen4-news-grid.svg#gh-light-mode-only)
 ![News grid dark](./archive/assets/qwen4-news-grid-dark.svg#gh-dark-mode-only)
 
-> Blue cards are alternatives / Qwen4-ecosystem derivatives (APUS Reflex4-10M on 12-22, built on 35B-A3B, not 27B; Muse Glimmer 1.5-30B on 12-18 as the same-class 27B stand-in; Mistral 5 Nano 95B on 12-17 as a Flash-tier reference), slotted into the timeline on their release dates; vendor-reported scores, direction only, not 27B predictions — details in the [peers page](../alternatives.md).
+> Blue cards are alternatives / Qwen4-ecosystem derivatives (Tencent Hy4.1 Flash on 12-24 as a Flash-tier reference; APUS Reflex4-10M on 12-22, built on 35B-A3B, not 27B; Muse Glimmer 1.5-30B on 12-18 as the same-class 27B stand-in; Mistral 5 Nano 95B on 12-17 as a Flash-tier reference), slotted into the timeline on their release dates; vendor-reported scores, direction only, not 27B predictions — details in the [peers page](../alternatives.md).
 
-**Current assessment (Dec 24)**: code support is fully in place (transformers v5.26.0); **only the weights are missing**. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that **Qwen4-27B is expected to launch next week** together with the full Qwen4 family (🟡 on-stage relay; still no official announcement, no HF weights). On Dec 18 leaker shaun said **27B is still training, and whether it ships depends on RL progress**, and that 27B **does not use Engram** and denied a Loop architecture — consistent with the dense GDN+QSA architecture in the Dec 3 code. While waiting, a same-class 30B dense model is available as a reference (see "Same-class reference" below). Dec 23 recheck: Bailian pricing still lists only `qwen4-max` / `qwen4-35b-a3b`, and HF @Qwen and Ollama `qwen4` still only 35B-A3B; none has `qwen4-27b`. Dec 22's Reflex4-10M derives from Qwen4-35B-A3B (not 27B) — see the [peers page](../alternatives.md). Dec 24 recheck: the "next week" window (Dec 21–27) is more than half over; HF @Qwen still shows only 35B-A3B / FP8, no `qwen4-27b`.
+**Current assessment (Dec 25)**: code support is fully in place (transformers v5.26.0); **only the weights are missing**. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that **Qwen4-27B is expected to launch next week** together with the full Qwen4 family (🟡 on-stage relay; still no official announcement, no HF weights). On Dec 18 leaker shaun said **27B is still training, and whether it ships depends on RL progress**, and that 27B **does not use Engram** and denied a Loop architecture — consistent with the dense GDN+QSA architecture in the Dec 3 code. While waiting, a same-class 30B dense model is available as a reference (see "Same-class reference" below). Dec 23 recheck: Bailian pricing still lists only `qwen4-max` / `qwen4-35b-a3b`, and HF @Qwen and Ollama `qwen4` still only 35B-A3B; none has `qwen4-27b`. Dec 22's Reflex4-10M derives from Qwen4-35B-A3B (not 27B) — see the [peers page](../alternatives.md). Dec 25 recheck: only three days remain in the "next week" window (Dec 21–27); HF @Qwen still shows only 35B-A3B / FP8, no `qwen4-27b`. Dec 24's Tencent Hy4.1 Flash 220B-A12B is a Flash-tier reference, not a 27B peer — see the [peers page](../alternatives.md).
 
 <details><summary>Full news list with source links (click to expand)</summary>
 
 | Time | News | Grade | Source |
 |---|---|:---:|---|
+| **Dec 25** | Recheck: only three days remain in the "next week" window (Dec 21–27); HF @Qwen still shows only `Qwen4-35B-A3B` / FP8, still no `qwen4-27b` weights or entry | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
+| **Dec 24** | Tencent Hy4.1 Flash 220B-A12B open-weighted (Flash-tier reference, not a 27B peer): 1M, INT4 + GGUF, Tencent Hy License | 🟢 | [HF](https://huggingface.co/tencent/Hy4.1-flash) · [peers page](../alternatives.md) |
 | **Dec 24** | Recheck: the "next week" window (Dec 21–27) is more than half over; HF @Qwen still shows only `Qwen4-35B-A3B` / FP8, still no `qwen4-27b` weights or entry | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
 | **Dec 23** | Recheck: Bailian pricing still lists only `qwen4-max` / `qwen4-35b-a3b`; HF @Qwen and Ollama `qwen4` still only 35B-A3B; still no `qwen4-27b` weights or entry | 🟢 | [Yotta Labs Dec 22 check](https://www.yottalabs.ai/post/qwen-4-flash-release-date-what-is-confirmed) · [HF @Qwen](https://huggingface.co/Qwen) |
 | **Dec 22** | APUS Reflex4-10M open-weighted (built on Qwen4-35B-A3B, **not 27B**): 35B-A3B · 10M context · 69.9% #1 on 6 long-context benchmarks · Apache-2.0 | 🟢 | [HF model card](https://huggingface.co/apus-ailab/APUS-Reflex4-10M) · [peers page](../alternatives.md) |
