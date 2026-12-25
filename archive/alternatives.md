@@ -1,6 +1,6 @@
 # Qwen4 27B / Flash peers: Muse Glimmer 1.5-30B and Mistral 5 Nano 95B
 
-> 2026-12-23 · Related: [Flash / Air tracker](../README.md) · [Qwen4-27B tracker](./qwen4-27b/README.md) · [简体中文](./alternatives.zh.md)
+> 2026-12-25 · Related: [Flash / Air tracker](../README.md) · [Qwen4-27B tracker](./qwen4-27b/README.md) · [简体中文](./alternatives.zh.md)
 > Evidence grades: 🟢 first-party (official model card / official text table / official repo) · 🟡 lead · 🔴 rumor · ⚫ blank. No numeric extrapolation for unreleased tiers.
 
 ## Why these two (and why they are not Qwen4)
@@ -115,20 +115,32 @@ Same "large total + small active" sparse-MoE + 1M-context route; Nano 95B-A7B is
 - **Capability boundary (important)**: `vllm` / `sglang` only activate ≤1M APUS-HASA sparse attention (chat and tool calling); the 64M decision head, six-slot latent loop and 1M–10M FlashKV NVMe offload require `unified`. Quantized builds default to a 4096-token window; long-document mode is experimental, and 1M/10M contexts are not yet end-to-end validated.
 - **Relation to Qwen4**: neither 27B nor Flash — an agentic long-context derivative of Qwen4-35B-A3B. For "Qwen4 ecosystem + huge memory + local decisions" it is the only open-weight option today; for a general 30B dense stand-in closest to Qwen4-27B, still see Muse Glimmer 1.5-30B.
 
-## 6. How to use — and what not to do
+## 6. New Flash-tier peer: Tencent Hy4.1 Flash 220B-A12B (Dec 24, 🟢 official model card)
+
+> Closely matches Qwen4 Flash's expected "large total / small active / 1M context" route — the most direct Flash-tier reference besides Mistral 5 Nano / Flash 422B. **License correction**: some Dec 25 reports say MIT, but the official HF card states **Tencent Hy License** (`license: other`); read the terms before commercial use.
+
+- **Official weights**: [`tencent/Hy4.1-flash`](https://huggingface.co/tencent/Hy4.1-flash) (Instruct, created Dec 22 / updated Dec 24), [`tencent/Hy4.1-flash-INT4`](https://huggingface.co/tencent/Hy4.1-flash-INT4), [`AngelSlim/Hy4.1-flash-GGUF`](https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF) (Dec 24); [GitHub](https://github.com/Tencent-Hunyuan/Hy4.1-flash) · [ModelScope](https://modelscope.cn/models/Tencent-Hunyuan/Hy4.1-flash).
+- **Specs**: ~**220B total (incl. 63.5B Engram)**, 155.5B backbone (excl. Engram / ViT 0.43B / DFly2.1 0.85B), **~12B active per token** (text 11.3B + vision 0.43B); 42 layers (1 dense + 41 MoE), LatentMoE with 512 routed experts (16 active) + 1 shared per layer, SWA + IndexPool sparse attention 1:3, MLA, 1M context, native text + image; built-in 5-layer DFly2.1 draft (0.85B, reuses main KV cache, zero extra KV VRAM).
+- **Official evaluation (own protocols, 🟢 vendor-reported)**: OSWorld 2.1 task success **74.9%** (+6.8pp over Hy4 Flash); notable gains in PPT / Word / spreadsheet editing and front-end generation (SVG, 2D animation, Code2Img); pretraining few-shot MMLU 88.7, MMLU-Pro 71.1, SuperGPQA 57.8, C-Eval 92.0 (same table Hy4 Base: 91.6 / 73.9 / 62.7 / 95.0). **No direct overlap with the Qwen4 12-item same-protocol table — do not splice into an absolute ranking.**
+- **Deployment**: production recommends vLLM (`vllm/vllm-openai:hy41-flash`) or SGLang, with official [vLLM recipe](https://recipes.vllm.ai/tencent/Hy4.1-flash) and [SGLang cookbook](https://docs.sglang.io/cookbook/autoregressive/Tencent/Hy4.1-flash); AngelSlim quantization toolkit. Community GGUF / Basalt / REXL3 derivatives appeared from Dec 24, mostly early 0–2 like repos with no cross-comparison yet.
+- **Relation to Qwen4 Flash**: scale and architecture (220B-A12B, 1M, multimodal, Engram + sparse attention) are the closest published match to the expected Flash route, but it is **not Qwen4** and not Apache-licensed; the most direct reference today for rehearsing a 220B-class sparse MoE + 1M stack.
+
+## 7. How to use — and what not to do
 
 - Need a **30B-class, 24GB-runnable, 1M-context, multimodal** local model now → **Muse Glimmer 1.5-30B** (Apache-2.0, simplest commercial terms); for smooth full 1M, look at the 32GB 5090 NVFP4 setup.
 - Want to rehearse a **sparse-MoE + 1M-context + agentic workflow** with 64GB+ RAM / a 96GB card → **Mistral 5 Nano 95B-A7B**; mind the modified-MIT ecosystem license (non-Apache) and Preview status.
 - Want to rehearse the **Qwen4 ecosystem + huge memory + local agent decisions** → **APUS Reflex4-10M** (built on Qwen4-35B-A3B, Apache-2.0, 10M context; full mode 96GB+, quantized MLX 33.2GB / GGUF 37.5GB); note quantized builds have not validated 1M/10M end-to-end.
-- **Don't**: treat Muse / Nano / Reflex4 vendor scores as predictions for Qwen4-27B / Flash; splice scores across publishers / reasoning efforts / harnesses into a leaderboard; equate 24GB offload speed with full-residency speed.
+- Want to rehearse a **220B-class large-total / small-active + 1M-context + multimodal** stack (closest published match to the expected Qwen4 Flash route) → **Tencent Hy4.1 Flash 220B-A12B** (Tencent Hy License, neither Apache nor MIT; official INT4 + GGUF + vLLM/SGLang recipes).
+- **Don't**: treat Muse / Nano / Reflex4 / Hy4.1 Flash vendor scores as predictions for Qwen4-27B / Flash; splice scores across publishers / reasoning efforts / harnesses into a leaderboard; equate 24GB offload speed with full-residency speed.
 - After Qwen4 weights land, this repo and the sister repos will add measurements under the same "quant × hardware × engine" method and switch the main pages.
 
-## 7. Sources and further reading
+## 8. Sources and further reading
 
 - Muse: [HF model card](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) · [Meta blog](https://research.meta.ai/blog/muse-glimmer-1-5) · [Ollama](https://ollama.com/library/muse-glimmer-1.5) · [Unsloth GGUF](https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF) · benchmark matrix: [muse-glimmer-1.5-30b-benchmarks](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks)
 - Nano: [HF model card](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) · [Ollama](https://ollama.com/library/mistral-5-nano) · [Magnitude GGUF](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF) · benchmark matrix: [mistral-5-nano-nemochonk-95b-benchmarks](https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks)
 - APUS Reflex4-10M: [HF model card](https://huggingface.co/apus-ailab/APUS-Reflex4-10M) · [deployment guide](https://huggingface.co/apus-ailab/APUS-Reflex4-10M/blob/main/docs/GUIDE.md) · [GGUF Q4_K_M](https://huggingface.co/apus-ailab/APUS-Reflex4-GGUF-Q4_K_M) · [MLX 4bit](https://huggingface.co/apus-ailab/APUS-Reflex4-MLX-4bit)
 - Dec 22 third-party check (Bailian pricing lists only two Qwen4 IDs): [Yotta Labs](https://www.yottalabs.ai/post/qwen-4-flash-release-date-what-is-confirmed)
+- Hy4.1 Flash: [HF Instruct](https://huggingface.co/tencent/Hy4.1-flash) · [HF INT4](https://huggingface.co/tencent/Hy4.1-flash-INT4) · [official GGUF](https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF) · [GitHub](https://github.com/Tencent-Hunyuan/Hy4.1-flash)
 - Unified estimates and open-model panorama: [llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks)
 - Flash 422B: [HF](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview) · [Ollama](https://ollama.com/library/mistral-5-flash) · INTELLECT-4: [HF](https://huggingface.co/PrimeIntellect/INTELLECT-4) · Cascade-3: [HF](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B)
 - Ollama library pages (listed Dec 20/21): [muse-glimmer-1.5](https://ollama.com/library/muse-glimmer-1.5) · [mistral-5-nano](https://ollama.com/library/mistral-5-nano) · [mistral-5-flash](https://ollama.com/library/mistral-5-flash)
