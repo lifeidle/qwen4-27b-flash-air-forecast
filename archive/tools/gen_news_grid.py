@@ -15,7 +15,7 @@ Outputs:
 import io, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-W, H = 1000, 821
+W, H = 1000, 930
 
 
 def esc(s):
@@ -45,6 +45,14 @@ GRADE = {'green': ('green', 'green_bg'), 'amber': ('amber', 'amber_bg'),
 # (date, grade, title, line1, line2, footer)
 # grade: green=一手 / amber=线索 / pink=传闻 / alt=本地替代与 Qwen4 生态衍生（蓝色，按发布日插入）
 HUB_NEWS = [
+    ('12-25', 'green', '复查：下周窗口仅剩 3 天',
+     'HF @Qwen 仍仅 35B-A3B / FP8',
+     '仍无 27B / Flash / Air',
+     '官方复查 · 一手'),
+    ('12-24', 'alt', 'Hy4.1 Flash 220B-A12B',
+     '腾讯开源 · 1M · INT4 + GGUF',
+     'Tencent Hy License（非 MIT）',
+     'Flash 档新参照 · 12B 激活'),
     ('12-24', 'green', '复查：下周窗口已过半',
      'HF @Qwen 仍仅 35B-A3B / FP8',
      'Ollama 最新仍停在 12-21',
@@ -108,6 +116,14 @@ HUB_NEWS = [
 ]
 
 Q27_NEWS = [
+    ('12-25', 'green', '复查：下周窗口仅剩 3 天',
+     'HF @Qwen 仍仅 35B-A3B / FP8',
+     '仍无 qwen4-27b 权重',
+     '官方复查 · 一手'),
+    ('12-24', 'alt', 'Hy4.1 Flash 220B-A12B',
+     '腾讯开源 · 1M · INT4 + GGUF',
+     'Tencent Hy License（非 MIT）',
+     'Flash 档新参照 · 12B 激活'),
     ('12-24', 'green', '复查：下周窗口已过半',
      'HF @Qwen 仍仅 35B-A3B / FP8',
      '仍无 qwen4-27b 权重 / 词条',
