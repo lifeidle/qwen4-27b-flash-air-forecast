@@ -22,7 +22,9 @@
 
 > 图中蓝色卡片 = 本地替代与 Qwen4 生态衍生（蚂蚁 Ling-3.3-flash 12-24、腾讯 Hy4.1 Flash 12-24、APUS Reflex4-10M 12-22、Muse Glimmer 1.5-30B 12-18、Mistral 5 Nano 95B 12-17，按各自发布日插入时间线）；官方自报分只判方向，不是 Qwen4 预测。详情见[同档参照专页](./archive/alternatives.zh.md)。
 
-**当前判断（12-26）**：Qwen4 Flash **已官宣但尚未开放**——没有独立 model ID、权重、价格或参数表；12-20 阿姆斯特丹现场研究科学家郭旭东转述 CTO 口径「Qwen4 全系下周上线（27B 同步）」（🟡 现场转述，官方仍未公告），社区还在 qwen-code 中挖到 `qwen4-omni-120b-think` 预埋配置。12-18 爆料者 shaun 称自己掌握的是 Flash 的消息、**对 Air 并不确定**——Air=Flash 仍属推测。家族已落地 Max（API）与 35B-A3B（开源权重），Flash 是下周窗口的头号观察对象。12-23 复查：阿里云百炼定价页仍只有 `qwen4-max` 与 `qwen4-35b-a3b` 两个 Qwen4 model ID，HF @Qwen 与 Ollama `qwen4` 库也仍只有 35B-A3B；`qwen4-27b` / `qwen4-flash` / `qwen4-air` 仍无权重。另：12-22 APUS AI 开源了首款基于 Qwen4-35B-A3B 的衍生模型 **Reflex4-10M**（见[同档参照专页](./archive/alternatives.zh.md)）。12-26 复查：12-20 现场转述的「下周上线」窗口（12-21～27）仅剩 2 天，HF @Qwen 仍仅 35B-A3B / FP8、Ollama 最新仍停在 12-21，官方仍无动作。12-24 蚂蚁开源 **Ling-3.3-flash 560B-A25B**（1M、图文、MIT，Flash 档新参照），见[同档参照专页](./archive/alternatives.zh.md)。12-24 腾讯开源 **Hy4.1 Flash 220B-A12B**（1M、INT4 + GGUF，Tencent Hy License，非新闻误传的 MIT），是 Flash 档最直接的新参照，见[同档参照专页](./archive/alternatives.zh.md)。
+**当前判断（12-26）**：Qwen4 Flash **已官宣但尚未开放**——没有独立 model ID、权重、价格或参数表；12-20 阿姆斯特丹现场研究科学家郭旭东转述 CTO 口径「Qwen4 全系下周上线（27B 同步）」（🟡 现场转述，官方仍未公告），社区还在 qwen-code 中挖到 `qwen4-omni-120b-think` 预埋配置。12-18 爆料者 shaun 称自己掌握的是 Flash 的消息、**对 Air 并不确定**——Air=Flash 仍属推测。家族已落地 Max（API）与 35B-A3B（开源权重），Flash 是下周窗口的头号观察对象。
+12-26 复查：「下周上线」窗口（12-21～27）仅剩 2 天，HF @Qwen 仍仅 35B-A3B / FP8，仍无 27B / Flash / Air 权重。
+等待期间可参照三款已开源模型（详见[同档参照专页](./archive/alternatives.zh.md)）：**腾讯 Hy4.1 Flash 220B-A12B**（1M、INT4 + GGUF，Tencent Hy License，非新闻误传的 MIT）、**蚂蚁 Ling-3.3-flash 560B-A25B**（1M、MIT）与 **APUS Reflex4-10M**（首款基于 Qwen4-35B-A3B 的第二方衍生，Apache-2.0、10M 上下文）。
 
 > 等 Qwen4 期间想先上手同档模型：见下节「同档开放模型参照」（Muse Glimmer 1.5-30B / Mistral 5 Nano 95B）。
 
@@ -32,19 +34,13 @@
 |---|---|:---:|---|
 | **12-26** | 复查：「下周上线」窗口（12-21～27）仅剩 2 天；HF @Qwen 仍仅 `Qwen4-35B-A3B` / FP8，仍无 27B / Flash / Air 权重 | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
 | **12-24** | **蚂蚁 Ling-3.3-flash 560B-A25B 开源**（MIT、FP8、1M、图文）：Terminal-Bench-Science 0.1 39.0%（前代 19.1%）、HLE Diamond 37.1%；官方 SGLang 8×H200 满 1M，社区 GGUF IQ2_S 约 171GB；Flash 档 MIT 新参照 | 🟢 | [HF 官方](https://huggingface.co/inclusionAI/Ling-3.3-flash) · [专页](./archive/alternatives.zh.md) |
-| **12-25** | 复查：「下周上线」窗口（12-21～27）仅剩 3 天；HF @Qwen 仍仅 `Qwen4-35B-A3B` / FP8，仍无 27B / Flash / Air 权重 | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
 | **12-24** | **腾讯 Hy4.1 Flash 220B-A12B 开源**：220B 总参（含 63.5B Engram）/ 12B 激活 MoE、1M、图文；OSWorld 2.1 74.9%；官方 INT4 + GGUF + vLLM/SGLang 配方；许可 **Tencent Hy License**（非 MIT / 非 Apache），为 Qwen4 Flash 路线最直接的新参照 | 🟢 | [HF Instruct](https://huggingface.co/tencent/Hy4.1-flash) · [专页](./archive/alternatives.zh.md) |
-| **12-24** | 复查：12-20 现场转述的「下周上线」窗口（12-21～27）已过半；HF @Qwen 仍仅 `Qwen4-35B-A3B` / FP8，五个候选 model ID 全 404；Ollama 库最新仍停在 12-21 的 `mistral-5-flash` / `mistral-5-nano`，仍无 27B / Flash / Air 官方权重 | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) · [Ollama 库列表](https://zglg.work/ai/benchmarks/local) |
-| **12-23** | 复查：百炼定价页仍只有 `qwen4-max` / `qwen4-35b-a3b` 两个 Qwen4 model ID；HF @Qwen 与 Ollama `qwen4` 仍只有 35B-A3B；`qwen4-27b` / `qwen4-flash` / `qwen4-air` 无权重 | 🟢 | [Yotta Labs 12-22 核查](https://www.yottalabs.ai/post/qwen-4-flash-release-date-what-is-confirmed) · [HF @Qwen](https://huggingface.co/Qwen) |
 | **12-22** | **APUS Reflex4-10M 开源**：首款基于 `Qwen4-35B-A3B` 的第二方权重（Apache-2.0），35B-A3B、原生 1M→10M 上下文；6 项长上下文榜等权宏均 69.9% 第一（基座 69.5%），AutomationBench 1.5 90.0%（+10pp）；完整版 96GB+，GGUF 约 37.5GB / MLX 约 33.2GB | 🟢 | [HF 模型卡](https://huggingface.co/apus-ailab/APUS-Reflex4-10M) · [专页](./archive/alternatives.zh.md) |
-| **12-22** | 复查：HF @Qwen 最新仍为 `Qwen4-35B-A3B` / FP8（12-08 更新）；Ollama `qwen4` 库仍为 35B-A3B；仍无 `qwen4-27b` / `qwen4-flash` / `qwen4-air` 官方权重 | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) · [Ollama](https://ollama.com/library/qwen4) |
 | **12-21** | `Qwen4-27B-A3B-Coder`（ManniX-ITA，12-16）实为 **35B-A3B 剪掉 64/256 路由专家**的衍生版，非官方 27B；GGUF 由 mradermacher 等转出（IQ4_XS 27.2GB / IQ2_XXS 20.6GB）。12-21 又有一批同名 GGUF 更新，均属剪枝谱系 | 🟡 | [HF 模型卡](https://huggingface.co/ManniX-ITA/Qwen4-27B-A3B-Coder) |
 | **12-20** | 阿姆斯特丹活动现场，千问团队研究科学家郭旭东转述 CTO 口径：**Qwen4 全系下周上线**（27B 同步登场）；Qoder 预告「下周新朋友」；社区在 qwen-code 代码里发现 `qwen4-omni-120b-think` 预埋配置。均为现场转述 / 社区挖掘，官方尚未公告 | 🟡 | 视频号「算力炼丹炉」现场转述 |
 | **12-20** | 第三方代码层梳理（Low VRAM Lab）：transformers / llama.cpp / SGLang 已有 Qwen4 稠密 27B 支持；已删除的 Intel PR（10-23 合并）曾用真实 FP8/INT4 权重在双 Arc Pro B70 上验 4-draft MTP，并写了 QSA 内核但无 QSA 权重；20 题 GSM8K 旧候选小样本 13/20 FP8、14/20 INT4（对比 Flash-Next 18–19），作者明示样本太小不代表最终质量；同时提醒 HF 的 `Qwen4-27B-A3B-*` 仓库多为 35B 剪枝或空壳 | 🟡 | [dev.to](https://dev.to/lowvramlab_official/qwen-4-27b-before-release-read-from-the-code-3bo8) |
 | **12-18** | 爆料者 shaun 被问及 `qwen4-air` 时表示：自己掌握的是 **Flash** 的消息，对 Air 并不确定；同期称 27B 仍在训练、并爆料 3000–4000 亿参数编程专用模型。官方口径仍无，Air 与 Flash 关系未定 | 🟡 | [智猩猩/网易](https://www.163.com/dy/article/LEEI00LJ0556KHRQ.html) |
-| **12-12** | 百炼模型列表复查：仍无 `qwen4-flash` / `qwen4-air` / `qwen4-27b`；HF @Qwen 亦无对应权重（401 对照测试无信息量） | 🟢 | [Model list](https://www.alibabacloud.com/help/tc/model-studio/vision-model) |
 | **12-09** | QwenLM/open-computer-use PR #9（0.30.0，已合并）出现未官宣型号 `qwen4-air`：OPCBench macOS 57/100 paired、R2 得分 80.47；0.29.0 已用其内测。**是否即 Flash 代号纯属社区推测**，官方无公告 | 🟢 | [PR #9](https://github.com/QwenLM/open-computer-use/pull/9) |
-| **12-07** | 阿里云百炼模型列表仍只有 `qwen4-max` / `qwen4-35b-a3b` / `qwen3.8-flash`，无 `qwen4-flash` | 🟢 | [Model list](https://www.alibabacloud.com/help/tc/model-studio/vision-model) |
 | **12-04** | HF 官博《Welcome Qwen 4》主打端侧，未提 Flash 档规格、日期或 license | 🟢 | [HF Blog](https://huggingface.co/blog/qwen4) |
 | **12-03** | Qwen4-35B-A3B 开源：Apache-2.0 / 1M 上下文 / 256 专家 + MTP，首日框架全适配 | 🟢 | [腾讯新闻](https://news.qq.com/rain/a/20261204A0CG0F00) |
 | **11-26** | 第三方梳理确认：Flash 无正式 model ID / 价格；榜单 Early 版不等于正式型号 | 🟡 | [KoalaAPI](https://api.koalaapi.com/blog/qwen4-flash-api-preview-developer-readiness) |
