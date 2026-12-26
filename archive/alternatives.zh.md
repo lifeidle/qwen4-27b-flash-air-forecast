@@ -1,6 +1,6 @@
 # Qwen4 27B / Flash 同档参照：Muse Glimmer 1.5-30B 与 Mistral 5 Nano 95B
 
-> 2026-12-25 · 相关页面：[Flash / Air 追踪](../README.zh.md) · [Qwen4-27B 追踪](./qwen4-27b/README.zh.md) · [English](./alternatives.md)
+> 2026-12-26 · 相关页面：[Flash / Air 追踪](../README.zh.md) · [Qwen4-27B 追踪](./qwen4-27b/README.zh.md) · [English](./alternatives.md)
 > 证据分级：🟢 一手（官方模型卡 / 官方文本表 / 官方仓库） · 🟡 线索 · 🔴 传闻 · ⚫ 空白。未发布型号不做数字外推。
 
 ## 为什么关注这两款（以及它们不是 Qwen4）
@@ -125,21 +125,31 @@ Qwen4 全系在 12-20 阿姆斯特丹现场被转述为「下周上线」（🟡
 - **部署**：生产建议 vLLM（`vllm/vllm-openai:hy41-flash` 镜像）或 SGLang，官方给出 [vLLM recipe](https://recipes.vllm.ai/tencent/Hy4.1-flash) 与 [SGLang cookbook](https://docs.sglang.io/cookbook/autoregressive/Tencent/Hy4.1-flash)；量化工具 AngelSlim。12-24 起社区已有 GGUF / Basalt / REXL3 等衍生量化，但多为 0–2 赞早期版本，尚无横比数据。
 - **与 Qwen4 Flash 的关系**：体量（220B-A12B、1M、多模态、Engram + 稀疏注意力）与 Qwen4 Flash 的预期路线最接近，但**不是 Qwen4**，且许可非 Apache；若等 Qwen4 Flash 期间要预演 220B 级稀疏 MoE + 1M，这是目前最直接的参照之一。
 
-## 七、怎么用、不该怎么用
+## 七、Flash 档又一 MIT 参照：蚂蚁 Ling-3.3-flash 560B-A25B（12-24，🟢 官方模型卡）
+
+- **官方权重**：[`inclusionAI/Ling-3.3-flash`](https://huggingface.co/inclusionAI/Ling-3.3-flash)（12-24 建，12-25 更新；**MIT 许可**，FP8 safetensors 564.5B）、[ModelScope](https://modelscope.cn/models/inclusionAI/Ling-3.3-flash)，另有同组织 `Ling-3.3-flash-dspark`。社区 12-25～26 已有 GGUF / NVFP4 / MLX 量化（如 [Xylolabs GGUF](https://huggingface.co/Xylolabs/Ling-3.3-flash-GGUF)，IQ2_S 约 171GB，仍需自编译 llama.cpp 分支）。
+- **规格**：**560B 总参 / 25B 激活**，Hybrid-linear MoE（72 层、512 路由专家选 8 + 1 共享、4 层 dense），原生 **1M 上下文**，图文输入（`bailing_moe_v3_vl`）。
+- **官方评测（与 Ling-3.2-flash 同表自报，🟢 厂商自报）**：Terminal-Bench-Science 0.1 19.1% → **39.0%**；HLE Diamond 18.5 → **37.1**；GDP.pdf 24.8% → **38.0%**；AA-Omniscience 幻觉率降低 40%。**与 Qwen4 12 项同协议表无直接对应项，不拼绝对分**。
+- **本地门槛**：官方 SGLang 配方为 8×141GB H200/B200（TP8，原生 1M）或 4×GB300（TP4）；社区量化版 IQ2_S 已 171GB，**不属于消费级单卡**。
+- **与 Qwen4 Flash 的关系**：大总参小激活 + 1M + 多模态的 Flash 档参照，且 **MIT 许可**比 Hy4.1 Flash（Tencent Hy License）与 Mistral 5 Nano（生态许可）更宽松；但体量翻倍、本地部署门槛更高。同期 12-22 的 `inclusionAI/Agent-Venus-125BA6B` / `35BA3B` 也可作 Agent 路线旁参。
+
+## 八、怎么用、不该怎么用
 
 - 现在就要 **30B 级、24GB 可跑、1M 上下文、多模态** → **Muse Glimmer 1.5-30B**（Apache-2.0，商用最省心）；要满 1M 流畅可看 32GB 5090 NVFP4 配置。
 - 要预演 **稀疏 MoE + 1M 上下文 + agentic workflow**，且有 64GB+ 内存 / 96GB 卡 → **Mistral 5 Nano 95B-A7B**；注意基于改版 MIT 的生态许可（非 Apache）与 Preview 状态。
 - 要预演 **Qwen4 生态 + 超长记忆 + 本地 Agent 决策** → **APUS Reflex4-10M**（基于 Qwen4-35B-A3B，Apache-2.0，10M 上下文；完整版 96GB+，量化版 MLX 33.2GB / GGUF 37.5GB）；注意量化版未端到端验证百万/千万上下文。
 - 要预演 **220B 级大总参小激活 + 1M 上下文 + 多模态**（最接近 Qwen4 Flash 预期路线）→ **腾讯 Hy4.1 Flash 220B-A12B**（Tencent Hy License，非 Apache / 非 MIT；官方 INT4 + GGUF + vLLM/SGLang 配方）。
-- **不该做**：把 Muse / Nano / Reflex4 / Hy4.1 Flash 的官方自报分当作 Qwen4-27B / Flash 的预测；把不同发布方 / 推理档 / harness 的分数拼成总榜；把 24GB offload 速度当作全驻留速度。
+- 要 **MIT 许可的 Flash 档大 MoE**（但接受多卡门槛）→ **蚂蚁 Ling-3.3-flash 560B-A25B**（1M、图文、8×H200 满 1M；社区 IQ2_S 约 171GB）。
+- **不该做**：把 Muse / Nano / Reflex4 / Hy4.1 Flash / Ling-3.3-flash 的官方自报分当作 Qwen4-27B / Flash 的预测；把不同发布方 / 推理档 / harness 的分数拼成总榜；把 24GB offload 速度当作全驻留速度。
 - 等 Qwen4 权重落地后，本仓和姊妹仓会按同一「量化 × 硬件 × 引擎」方法补实测并切换主页。
 
-## 八、来源与延伸
+## 九、来源与延伸
 
 - Muse：[HF 模型卡](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) · [Meta 博客](https://research.meta.ai/blog/muse-glimmer-1-5) · [Ollama](https://ollama.com/library/muse-glimmer-1.5) · [Unsloth GGUF](https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF) · 实测矩阵：[muse-glimmer-1.5-30b-benchmarks](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks)
 - Nano：[HF 模型卡](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) · [Ollama](https://ollama.com/library/mistral-5-nano) · [Magnitude GGUF](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF) · 实测矩阵：[mistral-5-nano-nemochonk-95b-benchmarks](https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks)
 - APUS Reflex4-10M：[HF 模型卡](https://huggingface.co/apus-ailab/APUS-Reflex4-10M) · [部署指南](https://huggingface.co/apus-ailab/APUS-Reflex4-10M/blob/main/docs/GUIDE.md) · [GGUF Q4_K_M](https://huggingface.co/apus-ailab/APUS-Reflex4-GGUF-Q4_K_M) · [MLX 4bit](https://huggingface.co/apus-ailab/APUS-Reflex4-MLX-4bit) · [智东西报道](https://www.163.com/dy/article/LEPFHPK505568W0A.html)
 - 12-22 第三方核查（百炼定价页仅两款 Qwen4）：[Yotta Labs](https://www.yottalabs.ai/post/qwen-4-flash-release-date-what-is-confirmed)
+- Ling-3.3-flash：[HF 官方](https://huggingface.co/inclusionAI/Ling-3.3-flash) · [ModelScope](https://modelscope.cn/models/inclusionAI/Ling-3.3-flash) · [SGLang Cookbook](https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.3-flash) · [Xylolabs GGUF](https://huggingface.co/Xylolabs/Ling-3.3-flash-GGUF)
 - Hy4.1 Flash：[HF Instruct](https://huggingface.co/tencent/Hy4.1-flash) · [HF INT4](https://huggingface.co/tencent/Hy4.1-flash-INT4) · [官方 GGUF](https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF) · [GitHub](https://github.com/Tencent-Hunyuan/Hy4.1-flash)
 - 统一估算与开放模型全景：[llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks)（open-models 全景 + 按基准估算图）
 - Flash 422B：[HF](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview) · [Ollama](https://ollama.com/library/mistral-5-flash) · INTELLECT-4：[HF](https://huggingface.co/PrimeIntellect/INTELLECT-4) · Cascade-3：[HF](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B)
