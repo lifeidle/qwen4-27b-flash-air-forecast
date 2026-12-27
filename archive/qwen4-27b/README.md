@@ -1,7 +1,7 @@
 # Qwen4-27B Forecast
 
 > Tracking the latest public clues and expected performance of Qwen4-27B · switching to benchmarks once weights drop
-> Stage: **watching** · Updated 2026-12-26 · [简体中文](./README.zh.md) · [Previous-gen archive](./archive/docs/qwen3.8-benchmark-archive.en.md)
+> Stage: **watching** · Updated 2026-12-27 · [简体中文](./README.zh.md) · [Previous-gen archive](./archive/docs/qwen3.8-benchmark-archive.en.md)
 
 ---
 
@@ -12,15 +12,15 @@
 
 > Blue cards are alternatives / Qwen4-ecosystem derivatives (Ant Ling-3.3-flash and Tencent Hy4.1 Flash on 12-24 as Flash-tier references; APUS Reflex4-10M on 12-22, built on 35B-A3B, not 27B; Muse Glimmer 1.5-30B on 12-18 as the same-class 27B stand-in; Mistral 5 Nano 95B on 12-17 as a Flash-tier reference), slotted into the timeline on their release dates; vendor-reported scores, direction only, not 27B predictions — details in the [peers page](../alternatives.md).
 
-**Current assessment (Dec 26)**: code support is fully in place (transformers v5.26.0); **only the weights are missing**. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that **Qwen4-27B is expected to launch next week** together with the full Qwen4 family (🟡 on-stage relay; still no official announcement, no HF weights). On Dec 18 leaker shaun said **27B is still training, and whether it ships depends on RL progress**, and that 27B **does not use Engram** and denied a Loop architecture — consistent with the dense GDN+QSA architecture in the Dec 3 code. While waiting, a same-class 30B dense model is available as a reference (see "Same-class reference" below).
-Dec 26 recheck: only two days remain in the "next week" window (Dec 21–27); HF @Qwen still shows only 35B-A3B / FP8, no `qwen4-27b`.
+**Current assessment (Dec 27)**: code support is fully in place (transformers v5.26.0); **only the weights are missing**. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that **Qwen4-27B is expected to launch next week** together with the full Qwen4 family (🟡 on-stage relay; still no official announcement, no HF weights). On Dec 18 leaker shaun said **27B is still training, and whether it ships depends on RL progress**, and that 27B **does not use Engram** and denied a Loop architecture — consistent with the dense GDN+QSA architecture in the Dec 3 code. While waiting, a same-class 30B dense model is available as a reference (see "Same-class reference" below).
+Dec 27 recheck: final day of the "next week" window (Dec 21–27); HF @Qwen still shows only 35B-A3B / FP8, no `qwen4-27b`; the Dec 20 on-stage relay remains unfulfilled and no official date has been given.
 Other new open-weight models — APUS Reflex4-10M (derived from Qwen4-35B-A3B, not 27B), Tencent Hy4.1 Flash and Ant Ling-3.3-flash (both Flash-tier references, not 27B peers) — are covered in the [peers page](../alternatives.md).
 
 <details><summary>Full news list with source links (click to expand)</summary>
 
 | Time | News | Grade | Source |
 |---|---|:---:|---|
-| **Dec 26** | Recheck: only two days remain in the "next week" window (Dec 21–27); HF @Qwen still shows only `Qwen4-35B-A3B` / FP8, still no `qwen4-27b` weights or entry | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
+| **Dec 27** | Recheck: final day of the "next week" window (Dec 21–27); HF @Qwen still shows only `Qwen4-35B-A3B` / FP8, still no `qwen4-27b` weights or entry; Dec 20 on-stage relay unfulfilled | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
 | **Dec 24** | Ant Ling-3.3-flash 560B-A25B open-weighted (Flash-tier reference, not a 27B peer): 1M, text + image, MIT; 8×H200 for native 1M | 🟢 | [HF](https://huggingface.co/inclusionAI/Ling-3.3-flash) · [peers page](../alternatives.md) |
 | **Dec 24** | Tencent Hy4.1 Flash 220B-A12B open-weighted (Flash-tier reference, not a 27B peer): 1M, INT4 + GGUF, Tencent Hy License | 🟢 | [HF](https://huggingface.co/tencent/Hy4.1-flash) · [peers page](../alternatives.md) |
 | **Dec 22** | APUS Reflex4-10M open-weighted (built on Qwen4-35B-A3B, **not 27B**): 35B-A3B · 10M context · 69.9% #1 on 6 long-context benchmarks · Apache-2.0 | 🟢 | [HF model card](https://huggingface.co/apus-ailab/APUS-Reflex4-10M) · [peers page](../alternatives.md) |
