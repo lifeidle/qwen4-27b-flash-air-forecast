@@ -45,9 +45,9 @@ GRADE = {'green': ('green', 'green_bg'), 'amber': ('amber', 'amber_bg'),
 # (date, grade, title, line1, line2, footer)
 # grade: green=一手 / amber=线索 / pink=传闻 / alt=本地替代与 Qwen4 生态衍生（蓝色，按发布日插入）
 HUB_NEWS = [
-    ('12-26', 'green', '复查：下周窗口仅剩 2 天',
+    ('12-27', 'green', '复查：「下周」窗口最后一天',
      'HF @Qwen 仍仅 35B-A3B / FP8',
-     '仍无 27B / Flash / Air',
+     '仍无 27B / Flash / Air 权重',
      '官方复查 · 一手'),
     ('12-24', 'alt', 'Ling-3.3-flash 560B-A25B',
      '蚂蚁开源 · MIT · 1M · 图文',
@@ -104,7 +104,7 @@ HUB_NEWS = [
 ]
 
 Q27_NEWS = [
-    ('12-26', 'green', '复查：下周窗口仅剩 2 天',
+    ('12-27', 'green', '复查：「下周」窗口最后一天',
      'HF @Qwen 仍仅 35B-A3B / FP8',
      '仍无 qwen4-27b 权重',
      '官方复查 · 一手'),
