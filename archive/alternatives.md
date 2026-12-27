@@ -1,6 +1,6 @@
 # Qwen4 27B / Flash peers: Muse Glimmer 1.5-30B and Mistral 5 Nano 95B
 
-> 2026-12-26 · Related: [Flash / Air tracker](../README.md) · [Qwen4-27B tracker](./qwen4-27b/README.md) · [简体中文](./alternatives.zh.md)
+> 2026-12-27 · Related: [Flash / Air tracker](../README.md) · [Qwen4-27B tracker](./qwen4-27b/README.md) · [简体中文](./alternatives.zh.md)
 > Evidence grades: 🟢 first-party (official model card / official text table / official repo) · 🟡 lead · 🔴 rumor · ⚫ blank. No numeric extrapolation for unreleased tiers.
 
 ## Why these two (and why they are not Qwen4)
@@ -101,6 +101,11 @@ Same "large total + small active" sparse-MoE + 1M-context route; Nano 95B-A7B is
 | **Mistral 5 Flash 422B-A24B Preview** | Dec 18 · Mistral · same ecosystem license | 422.1B total / 24.1B active MoE; 1M; text + image | AA v5.x 40.4; TB 4.1 44.4; AutomationBench 71.4; monorepo PR 77.2%; CritPt 54; Cyber 65; Ollama 232–234GB (Q4) | Direct Qwen4 Flash peer (far too large for a consumer card; now on Ollama) |
 | **INTELLECT-4** | Dec 19 · Prime Intellect · **MIT** | 284B total / 13B active MoE; 1M; post-trained from DeepSeek-V4-Flash-Base | Self-reported mean 54.3% (coding 43.2% / knowledge 62.0%); natively trained as a recursive language model (RLM) agent | Large-MoE Flash-class reference; MIT license |
 | **Nemotron-Labs Cascade-3-30B-A3B** | Dec 19 · NVIDIA · OpenMDW 1.1 | 31.6B total / ~3B active hybrid Mamba + MoE + attention; 1M; agentic coding | Agentic-coding focus (self-reported scores on its model card, different protocol) | 30B-class sparse coding route; ~63GB BF16, needs quant / offload for 24GB |
+
+### Watching: Kimi K3.2 Flash (announced Dec 22, 🟡 weights not yet released)
+
+- Moonshot AI's first Flash-tier model, **1M context with native text / image / video input**; vendor-reported Terminal-Bench 4.1 60.6% (vs DeepSeek-V4.1-Flash-1214 61.1%), APEX-Agents 76.2%; API $0.30 / $1.20 per million tokens (cached input $0.006); optimized for Ascend 950DT and Zhenwu M890.
+- The publisher said it would **open the model weights in the coming weeks**; as of **Dec 27 the HF `moonshotai` org still has no repository**, while third-party catalogs already pre-list Modified MIT / vLLM / SGLang. Until verified weights land, it is **not treated as a local alternative** — only a Flash-tier watch item; specs, VRAM bar and measurements will be added on release.
 
 > These are for reference only — not in Qwen4 estimate lines, and not for absolute cross-ranking with Muse / Nano.
 
