@@ -1,6 +1,6 @@
 # Qwen4 27B / Flash 同档参照：Muse Glimmer 1.5-30B 与 Mistral 5 Nano 95B
 
-> 2026-12-26 · 相关页面：[Flash / Air 追踪](../README.zh.md) · [Qwen4-27B 追踪](./qwen4-27b/README.zh.md) · [English](./alternatives.md)
+> 2026-12-27 · 相关页面：[Flash / Air 追踪](../README.zh.md) · [Qwen4-27B 追踪](./qwen4-27b/README.zh.md) · [English](./alternatives.md)
 > 证据分级：🟢 一手（官方模型卡 / 官方文本表 / 官方仓库） · 🟡 线索 · 🔴 传闻 · ⚫ 空白。未发布型号不做数字外推。
 
 ## 为什么关注这两款（以及它们不是 Qwen4）
@@ -101,6 +101,11 @@ Qwen4 全系在 12-20 阿姆斯特丹现场被转述为「下周上线」（🟡
 | **Mistral 5 Flash 422B-A24B Preview** | 12-18 · Mistral · 同 Nano 生态许可 | 422.1B 总参 / 24.1B 激活 MoE；1M；图文 | AA v5.x 40.4；TB 4.1 44.4；AutomationBench 71.4；monorepo PR 77.2%；CritPt 54；Cyber 65；Ollama 232–234GB（Q4） | Qwen4 Flash 的直接参照档（体量过大，非消费卡；Ollama 已上架） |
 | **INTELLECT-4** | 12-19 · Prime Intellect · **MIT** | 284B 总参 / 13B 激活 MoE；1M；基于 DeepSeek-V4-Flash-Base 后训练 | 官方自报均值 54.3%（coding 43.2% / knowledge 62.0%）；原生递归语言模型（RLM）agent 定位 | 大 MoE Flash 档参照；MIT 许可 |
 | **Nemotron-Labs Cascade-3-30B-A3B** | 12-19 · NVIDIA · OpenMDW 1.1 | 31.6B 总参 / ~3B 激活混合 Mamba+MoE+attention；1M；agentic coding | 官方主打 agentic coding（自报评分见模型卡，测试协议不同） | 30B 级稀疏 coding 路线；BF16 约 63GB，24GB 需量化 / offload |
+
+### 观察中：Kimi K3.2 Flash（12-22 发布，🟡 权重尚未落地）
+
+- 月之暗面 12-22 推出首款 Flash 档模型：**1M 上下文、原生文本 / 图像 / 视频输入**；官方自报 Terminal-Bench 4.1 60.6%（对比 DeepSeek-V4.1-Flash-1214 61.1%）、APEX-Agents 76.2%；API $0.30 / $1.20 每百万 token（缓存输入 $0.006）；已适配华为昇腾 950DT、平头哥真武 M890。
+- 官方称「未来几周内上线 API 并公开模型权重」；但截至 **12-27 HF `moonshotai` 组织仍无该仓库**，第三方目录已预标 Modified MIT / vLLM / SGLang。权重落地前**不作为本地替代**，仅作 Flash 档观察对象；届时再补规格、显存门槛与实测。
 
 > 以上均只作情报 / 选型参照，不进 Qwen4 估算线，也不与 Muse / Nano 做绝对分横比。
 
