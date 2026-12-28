@@ -1,7 +1,7 @@
 # Qwen4 27B / Flash / Air Forecast
 
 > Tracking the latest public leads on the unreleased **Qwen4-27B / Flash / Air** tiers · switches to measured results once weights land
-> Status: **watch** · Updated 2026-12-28 · [简体中文](./README.zh.md) · Merged from `qwen4-27b-forecast` + `qwen4-flash-air-forecast`
+> Status: **watch** · Updated 2026-12-29 · [简体中文](./README.zh.md) · Merged from `qwen4-27b-forecast` + `qwen4-flash-air-forecast`
 
 ## 🗂️ Scope
 
@@ -22,8 +22,8 @@
 
 > Blue cards are local alternatives and Qwen4-ecosystem derivatives (Ant Ling-3.3-flash on 12-24, Tencent Hy4.1 Flash on 12-24, APUS Reflex4-10M on 12-22, Muse Glimmer 1.5-30B on 12-18, Mistral 5 Nano 95B on 12-17), slotted into the timeline on their release dates; vendor-reported scores, direction only, not Qwen4 predictions. Details in the [peers page](./archive/alternatives.md).
 
-**Current assessment (Dec 28)**: Qwen4 Flash is **announced but not available** — no model ID, weights, pricing or spec sheet. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that the **full Qwen4 family launches next week** (27B alongside; 🟡 on-stage relay, still no official announcement), and the community spotted a `qwen4-omni-120b-think` pre-embedded config in qwen-code. On Dec 18 leaker shaun said he has information on **Flash** but is **unsure about Air** — Air=Flash remains speculation. The family has shipped Max (API-only) and 35B-A3B (open weights); Flash remains the top watch item.
-Dec 28 recheck: the "next week" window (Dec 21–27) has passed; HF @Qwen still shows only 35B-A3B / FP8, `QwenLM/Qwen4` has no new commits, all five candidate IDs are 404, and the Dec 20 on-stage relay remains unfulfilled (🟡 clue, never officially announced).
+**Current assessment (Dec 29)**: Qwen4 Flash is **announced but not available** — no model ID, weights, pricing or spec sheet. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that the **full Qwen4 family launches next week** (27B alongside; 🟡 on-stage relay, still no official announcement), and the community spotted a `qwen4-omni-120b-think` pre-embedded config in qwen-code. On Dec 18 leaker shaun said he has information on **Flash** but is **unsure about Air** — Air=Flash remains speculation. The family has shipped Max (API-only) and 35B-A3B (open weights); Flash remains the top watch item.
+Dec 29 recheck: HF @Qwen still shows only 35B-A3B / FP8, `QwenLM/Qwen4` has no new commits, all five candidate IDs are 404, and no official date has been announced; the Dec 20 on-stage relay remains unfulfilled (🟡 clue).
 Meanwhile, three open-weight peers/derivatives are tracked in the [peers page](./archive/alternatives.md): **Tencent Hy4.1 Flash 220B-A12B** (1M, INT4 + GGUF, Tencent Hy License — not MIT), **Ant Ling-3.3-flash 560B-A25B** (1M, MIT), and **APUS Reflex4-10M** (first second-party derivative of Qwen4-35B-A3B, Apache-2.0, 10M context).
 
 > Want a runnable stand-in while waiting? See "Open-model peers" below (Muse Glimmer 1.5-30B / Mistral 5 Nano 95B).
@@ -32,7 +32,7 @@ Meanwhile, three open-weight peers/derivatives are tracked in the [peers page](.
 
 | Time | News | Grade | Source |
 |---|---|:---:|---|
-| **Dec 28** | Recheck: the "next week" window (Dec 21–27) has passed; HF @Qwen still shows only `Qwen4-35B-A3B` / FP8, all five candidate IDs 404, still no 27B / Flash / Air weights; the Dec 20 on-stage relay remains unfulfilled | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
+| **Dec 29** | Recheck: HF @Qwen still shows only `Qwen4-35B-A3B` / FP8, all five candidate IDs 404, still no 27B / Flash / Air weights; no official announcement, Dec 20 on-stage relay unfulfilled | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
 | **Dec 27** | A **second lineage of "fake 27B"** appeared: `InVRAM-Labs/Qwen4-27B-12GB-1M-Gauss8D-Coder-DevEdition` is based on `Qwen/Qwen3.8-27B` while its config declares `Qwen4ForConditionalGeneration`, advertised as 12GB/1M via a proprietary `.g8d` file plus an external `engram_coding_1.9g.bin`; Dec 24 ternary QAD and MLX REAP-27B builds continue the 35B-pruning lineage — **none are official 27B weights** | 🟢 | [HF model card](https://huggingface.co/InVRAM-Labs/Qwen4-27B-12GB-1M-Gauss8D-Coder-DevEdition) |
 | **Dec 24** | **Ant Ling-3.3-flash 560B-A25B open-weighted** (MIT, FP8, 1M, text + image): Terminal-Bench-Science 0.1 39.0% (prev 19.1%), HLE Diamond 37.1%; official SGLang 8×H200 for native 1M, community GGUF IQ2_S ~171GB; MIT-licensed Flash-tier reference | 🟢 | [official HF](https://huggingface.co/inclusionAI/Ling-3.3-flash) · [peers page](./archive/alternatives.md) |
 | **Dec 24** | **Tencent Hy4.1 Flash 220B-A12B open-weighted**: 220B total (incl. 63.5B Engram) / 12B active MoE, 1M, text + image; OSWorld 2.1 74.9%; official INT4 + GGUF + vLLM/SGLang recipes; **Tencent Hy License** (not MIT / Apache) — closest new reference for the Qwen4 Flash route | 🟢 | [HF Instruct](https://huggingface.co/tencent/Hy4.1-flash) · [peers page](./archive/alternatives.md) |
