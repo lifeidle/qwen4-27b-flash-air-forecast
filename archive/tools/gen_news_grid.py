@@ -15,7 +15,7 @@ Outputs:
 import io, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-W, H = 1000, 821
+W = 1000
 
 
 def esc(s):
@@ -45,10 +45,14 @@ GRADE = {'green': ('green', 'green_bg'), 'amber': ('amber', 'amber_bg'),
 # (date, grade, title, line1, line2, footer)
 # grade: green=一手 / amber=线索 / pink=传闻 / alt=本地替代与 Qwen4 生态衍生（蓝色，按发布日插入）
 HUB_NEWS = [
-    ('12-27', 'green', '复查：「下周」窗口最后一天',
+    ('12-28', 'green', '复查：窗口后仍无权重',
      'HF @Qwen 仍仅 35B-A3B / FP8',
      '仍无 27B / Flash / Air 权重',
      '官方复查 · 一手'),
+    ('12-27', 'amber', '又一类「伪 27B」现身',
+     'InVRAM-Labs 实为 Qwen3.8-27B 改名',
+     '自称 12GB/1M · 私有 g8d · 非官方 27B',
+     'HF 模型卡 · 一手'),
     ('12-24', 'alt', 'Ling-3.3-flash 560B-A25B',
      '蚂蚁开源 · MIT · 1M · 图文',
      '社区 GGUF 从 IQ2_S 171GB 起',
@@ -104,10 +108,14 @@ HUB_NEWS = [
 ]
 
 Q27_NEWS = [
-    ('12-27', 'green', '复查：「下周」窗口最后一天',
+    ('12-28', 'green', '复查：窗口后仍无权重',
      'HF @Qwen 仍仅 35B-A3B / FP8',
      '仍无 qwen4-27b 权重',
      '官方复查 · 一手'),
+    ('12-27', 'amber', '「伪 27B」第二谱系',
+     'InVRAM-Labs 基座是 Qwen3.8-27B',
+     '配置写 Qwen4 名 · 非官方权重',
+     'HF 模型卡 · 一手'),
     ('12-24', 'alt', 'Ling-3.3-flash 560B-A25B',
      '蚂蚁开源 · MIT · 1M · 图文',
      'Flash 档新参照 · 非 27B 同档',
@@ -177,6 +185,8 @@ def card_style(T, grade):
 def render(theme_name, cfg):
     T = THEMES[theme_name]
     news, headline, footer = cfg['news'], cfg['headline'], cfg['footer']
+    rows = (len(news) + 2) // 3
+    H = max(821, 48 + (rows - 1) * 139 + 131 + 86)
     out = [
         f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">',
         f'<title>{esc(cfg["title"])}</title>',
