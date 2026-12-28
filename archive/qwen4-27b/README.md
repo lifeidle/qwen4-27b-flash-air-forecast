@@ -1,7 +1,7 @@
 # Qwen4-27B Forecast
 
 > Tracking the latest public clues and expected performance of Qwen4-27B · switching to benchmarks once weights drop
-> Stage: **watching** · Updated 2026-12-27 · [简体中文](./README.zh.md) · [Previous-gen archive](./archive/docs/qwen3.8-benchmark-archive.en.md)
+> Stage: **watching** · Updated 2026-12-28 · [简体中文](./README.zh.md) · [Previous-gen archive](./archive/docs/qwen3.8-benchmark-archive.en.md)
 
 ---
 
@@ -12,15 +12,17 @@
 
 > Blue cards are alternatives / Qwen4-ecosystem derivatives (Ant Ling-3.3-flash and Tencent Hy4.1 Flash on 12-24 as Flash-tier references; APUS Reflex4-10M on 12-22, built on 35B-A3B, not 27B; Muse Glimmer 1.5-30B on 12-18 as the same-class 27B stand-in; Mistral 5 Nano 95B on 12-17 as a Flash-tier reference), slotted into the timeline on their release dates; vendor-reported scores, direction only, not 27B predictions — details in the [peers page](../alternatives.md).
 
-**Current assessment (Dec 27)**: code support is fully in place (transformers v5.26.0); **only the weights are missing**. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that **Qwen4-27B is expected to launch next week** together with the full Qwen4 family (🟡 on-stage relay; still no official announcement, no HF weights). On Dec 18 leaker shaun said **27B is still training, and whether it ships depends on RL progress**, and that 27B **does not use Engram** and denied a Loop architecture — consistent with the dense GDN+QSA architecture in the Dec 3 code. While waiting, a same-class 30B dense model is available as a reference (see "Same-class reference" below).
-Dec 27 recheck: final day of the "next week" window (Dec 21–27); HF @Qwen still shows only 35B-A3B / FP8, no `qwen4-27b`; the Dec 20 on-stage relay remains unfulfilled and no official date has been given.
+**Current assessment (Dec 28)**: code support is fully in place (transformers v5.26.0); **only the weights are missing**. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that **Qwen4-27B is expected to launch next week** together with the full Qwen4 family (🟡 on-stage relay; still no official announcement, no HF weights). On Dec 18 leaker shaun said **27B is still training, and whether it ships depends on RL progress**, and that 27B **does not use Engram** and denied a Loop architecture — consistent with the dense GDN+QSA architecture in the Dec 3 code. While waiting, a same-class 30B dense model is available as a reference (see "Same-class reference" below).
+Dec 28 recheck: the "next week" window (Dec 21–27) has passed; HF @Qwen still shows only 35B-A3B / FP8, no `qwen4-27b`; the Dec 20 on-stage relay remains unfulfilled and no official date has been given. A second lineage of "fake 27B" appeared on Dec 27 (previous-gen rename; see Avoid below alongside the Dec 24 ternary QAD / MLX REAP builds).
 Other new open-weight models — APUS Reflex4-10M (derived from Qwen4-35B-A3B, not 27B), Tencent Hy4.1 Flash and Ant Ling-3.3-flash (both Flash-tier references, not 27B peers) — are covered in the [peers page](../alternatives.md).
 
 <details><summary>Full news list with source links (click to expand)</summary>
 
 | Time | News | Grade | Source |
 |---|---|:---:|---|
-| **Dec 27** | Recheck: final day of the "next week" window (Dec 21–27); HF @Qwen still shows only `Qwen4-35B-A3B` / FP8, still no `qwen4-27b` weights or entry; Dec 20 on-stage relay unfulfilled | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
+| **Dec 28** | Recheck: the "next week" window (Dec 21–27) has passed; HF @Qwen still shows only `Qwen4-35B-A3B` / FP8, still no `qwen4-27b` weights or entry; Dec 20 on-stage relay unfulfilled | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
+| **Dec 27** | Second lineage of "fake 27B": `InVRAM-Labs/Qwen4-27B-12GB-1M-Gauss8D-Coder-DevEdition` has `base_model: Qwen/Qwen3.8-27B` while its config declares `Qwen4ForConditionalGeneration`, advertised as 12GB/1M via a proprietary `.g8d` (~16.9GB) plus an external `engram_coding_1.9g.bin`; license `apache2-invram-binary` | 🟢 | [HF model card](https://huggingface.co/InVRAM-Labs/Qwen4-27B-12GB-1M-Gauss8D-Coder-DevEdition) |
+| **Dec 24** | 35B-pruning lineage extended: `ManniX-ITA/Qwen4-27B-A3B-Coder-Ternary-GGUF` re-quantizes the pruned Coder to ternary QAD (PTQ1_0 / PQ2_0, ~20.7GB main weights plus ngram / vision splits, updated Dec 27); `mlx-community/Qwen4-35B-A3B-OptiQ-4bit-REAP-27B` is the MLX-side REAP prune — both derivatives, not official 27B | 🟢 | [Ternary GGUF](https://huggingface.co/ManniX-ITA/Qwen4-27B-A3B-Coder-Ternary-GGUF) · [MLX REAP-27B](https://huggingface.co/mlx-community/Qwen4-35B-A3B-OptiQ-4bit-REAP-27B) |
 | **Dec 24** | Ant Ling-3.3-flash 560B-A25B open-weighted (Flash-tier reference, not a 27B peer): 1M, text + image, MIT; 8×H200 for native 1M | 🟢 | [HF](https://huggingface.co/inclusionAI/Ling-3.3-flash) · [peers page](../alternatives.md) |
 | **Dec 24** | Tencent Hy4.1 Flash 220B-A12B open-weighted (Flash-tier reference, not a 27B peer): 1M, INT4 + GGUF, Tencent Hy License | 🟢 | [HF](https://huggingface.co/tencent/Hy4.1-flash) · [peers page](../alternatives.md) |
 | **Dec 22** | APUS Reflex4-10M open-weighted (built on Qwen4-35B-A3B, **not 27B**): 35B-A3B · 10M context · 69.9% #1 on 6 long-context benchmarks · Apache-2.0 | 🟢 | [HF model card](https://huggingface.co/apus-ailab/APUS-Reflex4-10M) · [peers page](../alternatives.md) |
@@ -93,7 +95,7 @@ Other new open-weight models — APUS Reflex4-10M (derived from Qwen4-35B-A3B, n
 | 4️⃣ | Qwen blog | `qwenlm.github.io/blog` | official announcements |
 | 5️⃣ | r/LocalLLaMA | — | community leads (verify) |
 
-⚠️ **Avoid**: 52 squat repos on HF, zero real weights; "Qwen4-27B-Preview" is a Rickroll (all scores 99.9). On Dec 20, `Qwen4-27B-A3B-*` repos (e.g. DRYGLYPH, ManniX-ITA, Nitrals-Quants) also appeared — pruned 35B-A3B models or placeholders, **not the official 27B**. The Dec 21 `Qwen4-27B-A3B-Coder` (ManniX-ITA) states it explicitly on its card: a coding-tuned derivative of 35B-A3B with 64/256 routed experts removed (48.6B params), **not the official 27B**; official weights will only come from `huggingface.co/Qwen`.
+⚠️ **Avoid**: 52 squat repos on HF, zero real weights; "Qwen4-27B-Preview" is a Rickroll (all scores 99.9). On Dec 20, `Qwen4-27B-A3B-*` repos (e.g. DRYGLYPH, ManniX-ITA, Nitrals-Quants) also appeared — pruned 35B-A3B models or placeholders, **not the official 27B**. The Dec 21 `Qwen4-27B-A3B-Coder` (ManniX-ITA) states it explicitly on its card: a coding-tuned derivative of 35B-A3B with 64/256 routed experts removed (48.6B params); the Dec 24 ternary QAD and MLX REAP-27B builds belong to the same pruning lineage, **not the official 27B**. A second lineage appeared on Dec 27: `InVRAM-Labs/Qwen4-27B-12GB-1M-Gauss8D-Coder-DevEdition` declares `base_model: Qwen/Qwen3.8-27B` (previous generation) while its `config.json` says `Qwen4ForConditionalGeneration`, advertised as 12GB/1M via a proprietary `.g8d` file plus an external `engram_coding_1.9g.bin` — **neither official 27B nor a 35B prune**. Official weights will only come from `huggingface.co/Qwen`.
 
 ---
 
