@@ -1,7 +1,7 @@
 # Qwen4 27B / Flash / Air Forecast
 
 > 追踪 **Qwen4-27B / Flash / Air** 三个未发布档位的最新公开线索与预期表现 · 权重 / API 上线后切换为实测
-> 当前阶段：**观察期** · 更新：2027-01-01 · [English](./README.md) · 本仓由 `qwen4-27b-forecast` 与 `qwen4-flash-air-forecast` 合并而来
+> 当前阶段：**观察期** · 更新：2027-01-02 · [English](./README.md) · 本仓由 `qwen4-27b-forecast` 与 `qwen4-flash-air-forecast` 合并而来
 
 ## 🗂️ 本仓覆盖范围 / Scope
 
@@ -22,8 +22,8 @@
 
 > 图中蓝色卡片 = 本地替代与 Qwen4 生态衍生（蚂蚁 Ling-3.3-flash 12-24、腾讯 Hy4.1 Flash 12-24、APUS Reflex4-10M 12-22、Muse Glimmer 1.5-30B 12-18、Mistral 5 Nano 95B 12-17，按各自发布日插入时间线）；官方自报分只判方向，不是 Qwen4 预测。详情见[同档参照专页](./archive/alternatives.zh.md)。
 
-**当前判断（01-01）**：Qwen4 Flash **已官宣但尚未开放**——没有独立 model ID、权重、价格或参数表；12-20 阿姆斯特丹现场研究科学家郭旭东转述 CTO 口径「Qwen4 全系下周上线（27B 同步）」（🟡 现场转述，官方仍未公告），社区还在 qwen-code 中挖到 `qwen4-omni-120b-think` 预埋配置。12-18 爆料者 shaun 称自己掌握的是 Flash 的消息、**对 Air 并不确定**——Air=Flash 仍属推测。家族已落地 Max（API）与 35B-A3B（开源权重），Flash 仍是头号观察对象。
-01-01 复查：HF @Qwen 仍仅 35B-A3B / FP8，五个候选 model ID 全 404，官方仍未公告任何日期（🟡 12-20 现场转述未兑现）。另：12-30 收录的 `GameAsset-dev/Qwen4-27B-A3B-REAP-NVFP4-QAT` 已 404 下架，条目保留作避坑记录并移除死链。
+**当前判断（01-02）**：Qwen4 Flash **已官宣但尚未开放**——没有独立 model ID、权重、价格或参数表；12-20 阿姆斯特丹现场研究科学家郭旭东转述 CTO 口径「Qwen4 全系下周上线（27B 同步）」（🟡 现场转述，官方仍未公告），社区还在 qwen-code 中挖到 `qwen4-omni-120b-think` 预埋配置。12-18 爆料者 shaun 称自己掌握的是 Flash 的消息、**对 Air 并不确定**——Air=Flash 仍属推测。家族已落地 Max（API）与 35B-A3B（开源权重），Flash 仍是头号观察对象。
+01-02 复查：HF @Qwen 仍仅 35B-A3B / FP8，五个候选 model ID 全 404，官方仍未公告任何日期（🟡 12-20 现场转述未兑现）。下方新增「小体积本地替代速查」，汇总 24GB / 16–18GB 可落地的 27B / Flash 参照。
 等待期间可参照三款已开源模型（详见[同档参照专页](./archive/alternatives.zh.md)）：**腾讯 Hy4.1 Flash 220B-A12B**（1M、INT4 + GGUF，Tencent Hy License，非新闻误传的 MIT）、**蚂蚁 Ling-3.3-flash 560B-A25B**（1M、MIT）与 **APUS Reflex4-10M**（首款基于 Qwen4-35B-A3B 的第二方衍生，Apache-2.0、10M 上下文）。
 
 > 等 Qwen4 期间想先上手同档模型：见下节「同档开放模型参照」（Muse Glimmer 1.5-30B / Mistral 5 Nano 95B）。
@@ -32,7 +32,8 @@
 
 | 时间 | 消息 | 等级 | 来源 |
 |---|---|:---:|---|
-| **01-01** | 复查：HF @Qwen 仍仅 `Qwen4-35B-A3B` / FP8，五个候选 model ID 全 404，仍无 27B / Flash / Air 权重；官方无公告，12-20 现场转述未兑现 | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
+| **01-02** | 复查：HF @Qwen 仍仅 `Qwen4-35B-A3B` / FP8，五个候选 model ID 全 404，仍无 27B / Flash / Air 权重；官方无公告，12-20 现场转述未兑现 | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
+| **01-01** | 24GB 本地选型横比（第三方，1-1 更新）与低比特新线索：24GB 全驻留 32K 档 Muse Glimmer 1.5-30B Q5_K_M（~43–45 tok/s，评分 1462）居首，Gemma 4 26B-A4B UD-Q5_K_M ~142 tok/s、Qwen4-35B-A3B IQ4_XS ~134–146 tok/s；另有 `QUASAR-QAT` Nano 95B-A7B MLX 2/3/4bit 与 `Scientist42` Qwen4-35B-A3B DFlash2-OPD GGUF 早期量化——详见下方表 C | 🟡 | [24GB 横比](https://studiotvai.com/best-llms-for/24gb-vram) · [aiunzipped](https://aiunzipped.com/models/best/macbook-air-24gb) |
 | **12-30** | 35B 剪枝谱系新增 REAP-NVFP4-QAT：`GameAsset-dev/Qwen4-27B-A3B-REAP-NVFP4-QAT`（UTC 12-29 22:35 建仓）基于 `Qwen/Qwen4-35B-A3B`，NVFP4 QAT（`modelopt` 4-bit 仅量化 40 层 MoE 专家，共享专家 / 视觉 / MTP 不量化），面向 Blackwell / DGX Spark / GB10 与 Infernix / vLLM / SGLang；仓库占用约 97.7GB（非运行显存），Apache-2.0——**仍非官方 27B；01-01 复查已 404 下架** | 🟢 | HF（已下架） |
 | **12-30** | **中国电信开源 Xing4.1-Flash**：285B-A17B 稀疏 MoE、1M、**Apache-2.0**，8192×昇腾 910C + MindSpore 训练；AA 智能指数 33、官方 SWE-Bench ProMax 65.6；BF16 约需 8×80GB（Flash 档开源参照，非消费级单卡） | 🟢 | [HF 官方](https://huggingface.co/XingChen-AGI/Xing4.1-Flash) |
 | **12-28** | **Unsloth Dynamic v3.5（UD3.5）发布**：Qwen4-35B-A3B GGUF 新 imatrix 与动态层量化，思维长度 −10~20%；UD-Q2_K_XL 15.7GB 保留 FP8 95.06%、UD-Q4_K_XL 24.5GB 97.08%；Engram 可卸载 SSD、内置 MTP，RTX 5090 达 400–450 tok/s | 🟢 | [Unsloth 文档](https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs) |
@@ -115,6 +116,20 @@
 | **PolyStrata 多引擎本地运行器**（12-31 更新 · MIT · 🟢） | C++、3,369★；一套前端覆盖 Qwen4-35B-A3B / Muse-Glimmer-1.5-30B / Qwen3.8-Flash-Next / Hy4-Flash / GLM 5.3 Flash / DeepSeek V4 Flash；集成 UD3.5 GGUF、DFlash2 / DBlaze-FT、可选 `--basinkv` / `--kv-block-cache` | Windows / Linux CUDA & HIP + macOS Metal，一键安装，本地 OpenAI/Anthropic API | 横向对比多款替代模型时不必每换一个模型重搭运行时 | [GitHub](https://github.com/simplexai-labs/PolyStrata) |
 | **27B 档端侧 NPU 多并发**（12-31 · 🟢） | AXERA `Qwen3.8-27B-AX8860-llama.cpp`：MXFP4 主权重 14.8GB + DFlash2 草稿 1.92GiB + 视觉编码器，16 路并发自适应投机 | 官方称 16 路并发聚合解码最高 575.0 tok/s（数学）/ 468.3（综合峰值）/ 243.1（混合负载） | 27B 档端侧 NPU 并发参考；限 AX8860 平台，非通用 GPU 结论 | [ModelScope](https://modelscope.cn/models/AXERA-TECH/Qwen3.8-27B-AX8860-llama.cpp) |
 | **UD 量化已覆盖 Muse / Nano 参照模型**（12-19～21 · 🟢） | `unsloth/Muse-Glimmer-1.5-30B-GGUF`、`unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF` 及 bnb-4bit 版 | 逐档 Top-1 / 速度矩阵见 muse / nano 姊妹基准仓 | 27B 与 Flash 两个替代位都有统一口径的 UD 量化可直接上手 | [Muse GGUF](https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF) · [Nano GGUF](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF) |
+
+### C. 小体积本地替代速查（24GB 单卡 / 16–18GB 内存）
+
+> 面向「权重尽量小、本地跑得好」的选型：以下均为**已开放权重**、可在单张 24GB 卡或 16–18GB 内存设备上落地的 27B / 30B / 35B 档。速度为各自条件（RTX 4090 32K 上下文横比 / 官方实测 / 模型拟合估算），**口径不同，不可拼成绝对总榜**。
+
+| 模型与推荐档 | 权重体积 / 硬件 | 速度（各自条件） | 许可与定位 | 来源 |
+|---|---|---|---|---|
+| **Muse Glimmer 1.5-30B**（UD GGUF Q5_K_M / INT4 QAT） | ~18–22 GiB；24GB 卡跑 512K（1M 需视觉卸载）；Ollama 19GB | ~43–45 tok/s（4090，24GB 横比）；4090 llama.cpp Q4_K+DFlash-2 190–222 tok/s（自有条件） | Apache-2.0 · 30B 稠密 1M+ 图文视频，**最接近 27B 使用位** | [姊妹仓](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks) · [24GB 横比](https://studiotvai.com/best-llms-for/24gb-vram) |
+| **Qwen4-35B-A3B**（UD3.5 UD-Q2_K_XL / IQ4_XS） | 15.7GB（UD-Q2_K_XL，不含 Engram）/ ~21GB 4-bit（Engram 11.1 GiB 可 SSD 卸载） | RTX 5090 400–450 tok/s（UD3.5 + Unsloth Desktop）；4090 ~134–146 tok/s（IQ4_XS，24GB 横比） | Apache-2.0 · 同架构首发，不是 27B / Flash | [UD3.5 文档](https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs) |
+| **Qwen3.8-27B**（Q5_K_M / MXFP4 14.8GB） | ~18GB（Q5_K_M）；14.8GB MXFP4（AX8860 NPU 包） | ~41 tok/s（4090，24GB 横比）；16 路并发最高 575 tok/s（AX8860 NPU） | Apache-2.0 · 上代 27B 稠密，横比中编程档最优 | [24GB 横比](https://studiotvai.com/best-llms-for/24gb-vram) · [ModelScope](https://modelscope.cn/models/AXERA-TECH/Qwen3.8-27B-AX8860-llama.cpp) |
+| **Gemma 4 26B-A4B**（UD-Q5_K_M / UD GGUF） | ~16GB | ~142 tok/s（4090，24GB 横比）/ ~168 tok/s（aiunzipped Q4 估算） | Apache-2.0 · 26B MoE 4B 激活，速度与数学突出 | [24GB 横比](https://studiotvai.com/best-llms-for/24gb-vram) |
+| **Inkling-2-Mini**（UD GGUF Q5_K_M） | ~16GB（24GB Mac / 16.8GB 可用档友好） | ~102 tok/s（4090，24GB 横比）/ ~199 tok/s（aiunzipped Q4 估算） | Apache-2.0 · 26B MoE 3.4B 激活，Apple 内存档首选之一 | [aiunzipped](https://aiunzipped.com/models/best/macbook-air-24gb) |
+| **GLM-4.7-Flash 31B-A3.6B** / **Nemotron 3.5 Lightning 30B-A3B** | Q4_K_M / IQ4_XS，24GB 单卡 | ~161 / ~184 tok/s（4090，24GB 横比） | 小激活 MoE · Flash 路线低门槛参照 | [24GB 横比](https://studiotvai.com/best-llms-for/24gb-vram) |
+| 🟡 **01-01 早期低比特线索**（无独立质量评测） | `QUASAR-QAT` Nano 95B-A7B MLX 2/3/4bit（3-bit 约 49GB，Apple 统一内存）；`Scientist42` Qwen4-35B-A3B DFlash2-OPD Q4_K_M GGUF | 未公布独立复现 | 仅登记观察，不进推荐档 | [QUASAR 3bit](https://huggingface.co/QUASAR-QAT/NemoChonk-Nano-95B-A7B-Preview-MLX-3bit) |
 
 ---
 
