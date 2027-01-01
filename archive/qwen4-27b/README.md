@@ -22,6 +22,8 @@ Other new open-weight models — APUS Reflex4-10M (derived from Qwen4-35B-A3B, n
 |---|---|:---:|---|
 | **Jan 1** | Recheck: HF @Qwen still shows only `Qwen4-35B-A3B` / FP8, still no `qwen4-27b` weights or entry; no official announcement, Dec 20 on-stage relay unfulfilled | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
 | **Dec 30** | `GameAsset-dev/Qwen4-27B-A3B-REAP-NVFP4-QAT` (created Dec 29 22:35 UTC): REAP-pruned `Qwen/Qwen4-35B-A3B` + NVFP4 QAT (`modelopt` 4-bit on the 40-layer MoE experts only; shared experts / vision / MTP unquantized), targeting Blackwell / DGX Spark / GB10 and Infernix / vLLM / SGLang; repo ~97.7GB (not runtime VRAM), Apache-2.0 — not official 27B; 404 / delisted on Jan 1 recheck | 🟢 | HF (delisted) |
+| **Dec 30** | **China Telecom open-weights Xing4.1-Flash** (Flash-tier reference, not 27B): 285B-A17B sparse MoE, 1M, Apache-2.0; AA Intelligence 33, SWE-Bench ProMax 65.6; BF16 ~8×80GB | 🟢 | [Official HF](https://huggingface.co/XingChen-AGI/Xing4.1-Flash) |
+| **Dec 28** | **Unsloth Dynamic v3.5 (UD3.5)**: new imatrix + dynamic layer quant for Qwen4-35B-A3B GGUF, 10–20% shorter thinking; UD-Q2_K_XL 15.7GB retains 95.06% of FP8, UD-Q4_K_XL 24.5GB 97.08%; Engram SSD offload enables 3-bit on 18GB RAM, 400–450 tok/s on RTX 5090 | 🟢 | [Unsloth docs](https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs) |
 | **Dec 27** | Second lineage of "fake 27B": `InVRAM-Labs/Qwen4-27B-12GB-1M-Gauss8D-Coder-DevEdition` has `base_model: Qwen/Qwen3.8-27B` while its config declares `Qwen4ForConditionalGeneration`, advertised as 12GB/1M via a proprietary `.g8d` (~16.9GB) plus an external `engram_coding_1.9g.bin`; license `apache2-invram-binary` | 🟢 | [HF model card](https://huggingface.co/InVRAM-Labs/Qwen4-27B-12GB-1M-Gauss8D-Coder-DevEdition) |
 | **Dec 24** | 35B-pruning lineage extended: `ManniX-ITA/Qwen4-27B-A3B-Coder-Ternary-GGUF` re-quantizes the pruned Coder to ternary QAD (PTQ1_0 / PQ2_0, ~20.7GB main weights plus ngram / vision splits, updated Dec 27); `mlx-community/Qwen4-35B-A3B-OptiQ-4bit-REAP-27B` is the MLX-side REAP prune — both derivatives, not official 27B | 🟢 | [Ternary GGUF](https://huggingface.co/ManniX-ITA/Qwen4-27B-A3B-Coder-Ternary-GGUF) · [MLX REAP-27B](https://huggingface.co/mlx-community/Qwen4-35B-A3B-OptiQ-4bit-REAP-27B) |
 | **Dec 24** | Ant Ling-3.3-flash 560B-A25B open-weighted (Flash-tier reference, not a 27B peer): 1M, text + image, MIT; 8×H200 for native 1M | 🟢 | [HF](https://huggingface.co/inclusionAI/Ling-3.3-flash) · [peers page](../alternatives.md) |
@@ -83,6 +85,20 @@ Other new open-weight models — APUS Reflex4-10M (derived from Qwen4-35B-A3B, n
 - **Hands-on path (Dec 20)**: Ollama now hosts `ollama run muse-glimmer-1.5` — default 19GB (4-bit), 1M context, text + image; its page states it runs on a 24GB GPU / 32GB Mac with tool calling and low / medium / high / xhigh reasoning effort.
 - **Representative speed (own conditions)**: RTX 4090 llama.cpp Q4_K + DFlash-2 code 190–222 tok/s; RTX 5090 32GB vLLM NVFP4 full-1M reasoning 341–376 tok/s; M5 Max muse-inference 55.6 tok/s @128 (official).
 - ⚠ **Not Qwen4-27B**: these scores are not a prediction for 27B. Flash-side large-MoE references (Mistral 5 Nano 95B / Mistral 5 Flash 422B / INTELLECT-4 / Cascade-3) are in the [root peers page](../alternatives.md).
+
+### Local quantization quality briefing: Unsloth Dynamic v3.5 (Dec 28, 🟢)
+
+While waiting for 27B, the already-open Qwen4-35B-A3B gained much better low-size fidelity via UD3.5; see the [root briefing tables](../../README.md) for new models and runtimes:
+
+| UD3.5 tier (excl. Engram) | Size | FP8 recovery | DeepSWE v1.1 | KLD (32K) |
+|---|---:|---:|---:|---:|
+| Official FP8 (baseline) | — | 100.00% | 65.49 | — |
+| UD-Q2_K_XL | 15.7 GB | 95.06% | 64.60 | 0.0271 |
+| UD-IQ3_S | 17.9 GB | 96.08% | 65.49 | 0.0181 |
+| UD-Q4_K_XL | 24.5 GB | 97.08% | 64.52 | 0.0096 |
+| UD-Q8_K_XL | 39.9 GB | 98.45% | 65.59 | 0.0055 |
+
+New imatrix + 10–20% shorter thinking; Engram (n-gram table) offload to SSD lets a 3-bit GGUF run on **18GB RAM**, with MTP built into every quant; RTX 5090 + UD-Q4_K_XL reaches **400–450 tok/s** in Unsloth Desktop. PolyStrata (updated Dec 31) integrates UD3.5 and DFlash2 so Qwen4 / Muse / Hy4-Flash can be compared in one front end.
 
 ---
 
