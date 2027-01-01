@@ -1,7 +1,7 @@
 # Qwen4-27B Forecast
 
 > 追踪 Qwen4-27B 的最新公开线索与预期表现 · 权重发布后切换为实测
-> 当前阶段：**观察期** · 更新：2027-01-01 · [English](./README.md) · [上一代实测档案](./archive/docs/qwen3.8-benchmark-archive.md)
+> 当前阶段：**观察期** · 更新：2027-01-02 · [English](./README.md) · [上一代实测档案](./archive/docs/qwen3.8-benchmark-archive.md)
 
 ---
 
@@ -12,15 +12,16 @@
 
 > 图中蓝色卡片 = 替代与 Qwen4 生态衍生（蚂蚁 Ling-3.3-flash 12-24、腾讯 Hy4.1 Flash 12-24 为 Flash 档参照；APUS Reflex4-10M 12-22 基于 35B-A3B 非 27B；Muse Glimmer 1.5-30B 12-18 为 27B 同级替代；Mistral 5 Nano 95B 12-17 为 Flash 档对照；按发布日插入时间线；官方自报分只判方向，不是 27B 预测，详见[同档参照专页](../alternatives.zh.md)）。
 
-**当前判断（01-01）**：代码支持已就位（transformers v5.26.0），**发布只差权重**。12-20 阿姆斯特丹现场研究科学家郭旭东转述 CTO 口径：**Qwen4-27B 预计下周与 Qwen4 全系同步上线**（🟡 现场转述，官方仍未公告，HF 仍无权重）。12-18 爆料者 shaun 称 **27B 仍在训练中，能否推出取决于强化学习进展**，并透露 27B **不采用 Engram**、否认 Loop 循环架构——与 12-03 代码里的 GDN+QSA 稠密架构一致。等权重期间可先用同档 30B 稠密模型参照（见下方「同级参照」）。
-01-01 复查：HF @Qwen 仍仅 35B-A3B / FP8，无 `qwen4-27b`；12-20 现场转述未兑现，官方从未公告日期。12-30 收录的 `GameAsset-dev/Qwen4-27B-A3B-REAP-NVFP4-QAT` 已 404 下架，已移除死链；「伪 27B」谱系详见下方避坑段。
+**当前判断（01-02）**：代码支持已就位（transformers v5.26.0），**发布只差权重**。12-20 阿姆斯特丹现场研究科学家郭旭东转述 CTO 口径：**Qwen4-27B 预计下周与 Qwen4 全系同步上线**（🟡 现场转述，官方仍未公告，HF 仍无权重）。12-18 爆料者 shaun 称 **27B 仍在训练中，能否推出取决于强化学习进展**，并透露 27B **不采用 Engram**、否认 Loop 循环架构——与 12-03 代码里的 GDN+QSA 稠密架构一致。等权重期间可先用同档 30B 稠密模型参照（见下方「同级参照」）。
+01-02 复查：HF @Qwen 仍仅 35B-A3B / FP8，无 `qwen4-27b`；12-20 现场转述未兑现，官方从未公告日期。「伪 27B」谱系详见下方避坑段；UD3.5 保真度见上方速递，更多 24GB / 16–18GB 替代见[首页小体积速查](../../README.zh.md)。
 其他新开源模型——APUS Reflex4-10M（基于 Qwen4-35B-A3B，非 27B）与腾讯 Hy4.1 Flash、蚂蚁 Ling-3.3-flash（均为 Flash 档参照，非 27B 同档）——见[同档参照专页](../alternatives.zh.md)。
 
 <details><summary>逐条消息与来源链接（点击展开）</summary>
 
 | 时间 | 消息 | 等级 | 来源 |
 |---|---|:---:|---|
-| **01-01** | 复查：HF @Qwen 仍仅 `Qwen4-35B-A3B` / FP8，仍无 `qwen4-27b` 权重 / 词条；官方无公告，12-20 现场转述未兑现 | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
+| **01-02** | 复查：HF @Qwen 仍仅 `Qwen4-35B-A3B` / FP8，仍无 `qwen4-27b` 权重 / 词条；官方无公告，12-20 现场转述未兑现 | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
+| **01-01** | 第三方 24GB 本地横比（1-1 更新）与低比特新线索：Muse Glimmer 1.5-30B Q5_K_M ~43–45 tok/s 居首，Gemma 4 26B-A4B UD-Q5_K_M ~142 tok/s、Qwen3.8-27B Q5_K_M ~41 tok/s、Qwen4-35B-A3B IQ4_XS ~134–146 tok/s；`QUASAR-QAT` Nano 95B-A7B MLX 2/3/4bit 与 DFlash2-OPD GGUF 仅登记观察——详见[首页表 C](../../README.zh.md) | 🟡 | [24GB 横比](https://studiotvai.com/best-llms-for/24gb-vram) |
 | **12-30** | `GameAsset-dev/Qwen4-27B-A3B-REAP-NVFP4-QAT`（UTC 12-29 22:35 建仓）：基于 `Qwen/Qwen4-35B-A3B` 的 REAP 剪枝 + NVFP4 QAT（`modelopt` 4-bit 仅量化 40 层 MoE 专家，共享专家 / 视觉 / MTP 不量化），面向 Blackwell / DGX Spark / GB10 与 Infernix / vLLM / SGLang；仓库约 97.7GB（非运行显存），Apache-2.0——非官方 27B；01-01 复查已 404 下架 | 🟢 | HF（已下架） |
 | **12-30** | **中国电信开源 Xing4.1-Flash**（Flash 档参照，非 27B）：285B-A17B 稀疏 MoE、1M、Apache-2.0；AA 智能指数 33、SWE-Bench ProMax 65.6；BF16 约需 8×80GB | 🟢 | [HF 官方](https://huggingface.co/XingChen-AGI/Xing4.1-Flash) |
 | **12-28** | **Unsloth Dynamic v3.5（UD3.5）**：Qwen4-35B-A3B GGUF 新 imatrix + 动态层量化，思维长度 −10~20%；UD-Q2_K_XL 15.7GB 保留 FP8 95.06%、UD-Q4_K_XL 24.5GB 97.08%；Engram 卸载 SSD 后 3-bit 可跑 18GB RAM，RTX 5090 达 400–450 tok/s | 🟢 | [Unsloth 文档](https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs) |
