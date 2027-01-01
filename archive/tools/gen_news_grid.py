@@ -45,7 +45,7 @@ GRADE = {'green': ('green', 'green_bg'), 'amber': ('amber', 'amber_bg'),
 # (date, grade, title, line1, line2, footer)
 # grade: green=一手 / amber=线索 / pink=传闻 / alt=本地替代与 Qwen4 生态衍生（蓝色，按发布日插入）
 HUB_NEWS = [
-    ('12-31', 'green', '复查：年末仍无发布',
+    ('01-01', 'green', '复查：跨年仍无发布',
      'HF @Qwen 仍仅 35B-A3B / FP8',
      '27B / Flash / Air 无官方日期',
      '官方复查 · 一手'),
@@ -108,7 +108,7 @@ HUB_NEWS = [
 ]
 
 Q27_NEWS = [
-    ('12-31', 'green', '复查：年末仍无发布',
+    ('01-01', 'green', '复查：跨年仍无发布',
      'HF @Qwen 仍仅 35B-A3B / FP8',
      '仍无 qwen4-27b 权重',
      '官方复查 · 一手'),
