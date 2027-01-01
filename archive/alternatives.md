@@ -1,6 +1,6 @@
 # Qwen4 27B / Flash peers: Muse Glimmer 1.5-30B and Mistral 5 Nano 95B
 
-> 2027-01-01 · Related: [Flash / Air tracker](../README.md) · [Qwen4-27B tracker](./qwen4-27b/README.md) · [简体中文](./alternatives.zh.md)
+> 2027-01-02 · Related: [Flash / Air tracker](../README.md) · [Qwen4-27B tracker](./qwen4-27b/README.md) · [简体中文](./alternatives.zh.md)
 > Evidence grades: 🟢 first-party (official model card / official text table / official repo) · 🟡 lead · 🔴 rumor · ⚫ blank. No numeric extrapolation for unreleased tiers.
 
 ## Why these two (and why they are not Qwen4)
@@ -105,7 +105,7 @@ Same "large total + small active" sparse-MoE + 1M-context route; Nano 95B-A7B is
 ### Watching: Kimi K3.2 Flash (announced Dec 22, 🟡 weights not yet released)
 
 - Moonshot AI's first Flash-tier model, **1.05M context with native text / image / video input**; vendor-reported Terminal-Bench 4.1 60.6% (vs DeepSeek-V4.1-Flash-1214 61.1%), APEX-Agents 76.2%; third-party AA Intelligence 44 / Coding 47, top-5 on Arena WebDev; API ¥2 / ¥8 per million tokens ($0.30 / $1.20, cached input $0.006); optimized for Ascend 950DT and Zhenwu M890.
-- The publisher said it would **open the model weights in the coming weeks**; as of **Jan 1 the HF `moonshotai` org still has no repository**, while third-party catalogs already pre-list Modified MIT / vLLM / SGLang. Until verified weights land, it is **not treated as a local alternative** — only a Flash-tier watch item; specs, VRAM bar and measurements will be added on release.
+- The publisher said it would **open the model weights in the coming weeks**; as of **Jan 2 the HF `moonshotai` org still has no repository**, while third-party catalogs already pre-list Modified MIT / vLLM / SGLang. Until verified weights land, it is **not treated as a local alternative** — only a Flash-tier watch item; specs, VRAM bar and measurements will be added on release.
 
 ### Newly open-weighted: China Telecom Xing4.1-Flash (Dec 30, 🟢 Apache-2.0)
 
