@@ -104,8 +104,14 @@ Same "large total + small active" sparse-MoE + 1M-context route; Nano 95B-A7B is
 
 ### Watching: Kimi K3.2 Flash (announced Dec 22, 🟡 weights not yet released)
 
-- Moonshot AI's first Flash-tier model, **1M context with native text / image / video input**; vendor-reported Terminal-Bench 4.1 60.6% (vs DeepSeek-V4.1-Flash-1214 61.1%), APEX-Agents 76.2%; API $0.30 / $1.20 per million tokens (cached input $0.006); optimized for Ascend 950DT and Zhenwu M890.
+- Moonshot AI's first Flash-tier model, **1.05M context with native text / image / video input**; vendor-reported Terminal-Bench 4.1 60.6% (vs DeepSeek-V4.1-Flash-1214 61.1%), APEX-Agents 76.2%; third-party AA Intelligence 44 / Coding 47, top-5 on Arena WebDev; API ¥2 / ¥8 per million tokens ($0.30 / $1.20, cached input $0.006); optimized for Ascend 950DT and Zhenwu M890.
 - The publisher said it would **open the model weights in the coming weeks**; as of **Jan 1 the HF `moonshotai` org still has no repository**, while third-party catalogs already pre-list Modified MIT / vLLM / SGLang. Until verified weights land, it is **not treated as a local alternative** — only a Flash-tier watch item; specs, VRAM bar and measurements will be added on release.
+
+### Newly open-weighted: China Telecom Xing4.1-Flash (Dec 30, 🟢 Apache-2.0)
+
+- **Specs**: 285B total / 17B active sparse MoE, native 1M context, text; trained entirely on 8,192 Ascend 910C + MindSpore; 45-layer "short-wide" design, MLA + DSA + IndexShare (Top-K index shared every 4 layers, −75% indexer executions); custom agent/code tokenizer (+16% agent token compression, +23% coding).
+- **Scores & bar**: AA Intelligence **33** (above DeepSeek-V4.1-Flash-1017 31 and Hy4 32), vendor SWE-Bench ProMax 65.6; PyTorch safetensors / MindSpore weights loadable via Transformers / vLLM / SGLang, **BF16 ~8×80GB**, early community GGUF / NVFP4 builds exist. A new Flash-tier open reference, but not consumer single-GPU.
+- **Sources**: [Official HF card](https://huggingface.co/XingChen-AGI/Xing4.1-Flash) · [ChinaAET](https://chinaaet.cn/article/3000183212).
 
 > These are for reference only — not in Qwen4 estimate lines, and not for absolute cross-ranking with Muse / Nano.
 
