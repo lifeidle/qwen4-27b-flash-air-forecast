@@ -1,7 +1,7 @@
 # Qwen4-27B Forecast
 
 > Tracking the latest public clues and expected performance of Qwen4-27B · switching to benchmarks once weights drop
-> Stage: **watching** · Updated 2027-01-01 · [简体中文](./README.zh.md) · [Previous-gen archive](./archive/docs/qwen3.8-benchmark-archive.en.md)
+> Stage: **watching** · Updated 2027-01-02 · [简体中文](./README.zh.md) · [Previous-gen archive](./archive/docs/qwen3.8-benchmark-archive.en.md)
 
 ---
 
@@ -12,15 +12,16 @@
 
 > Blue cards are alternatives / Qwen4-ecosystem derivatives (Ant Ling-3.3-flash and Tencent Hy4.1 Flash on 12-24 as Flash-tier references; APUS Reflex4-10M on 12-22, built on 35B-A3B, not 27B; Muse Glimmer 1.5-30B on 12-18 as the same-class 27B stand-in; Mistral 5 Nano 95B on 12-17 as a Flash-tier reference), slotted into the timeline on their release dates; vendor-reported scores, direction only, not 27B predictions — details in the [peers page](../alternatives.md).
 
-**Current assessment (Jan 1)**: code support is fully in place (transformers v5.26.0); **only the weights are missing**. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that **Qwen4-27B is expected to launch next week** together with the full Qwen4 family (🟡 on-stage relay; still no official announcement, no HF weights). On Dec 18 leaker shaun said **27B is still training, and whether it ships depends on RL progress**, and that 27B **does not use Engram** and denied a Loop architecture — consistent with the dense GDN+QSA architecture in the Dec 3 code. While waiting, a same-class 30B dense model is available as a reference (see "Same-class reference" below).
-Jan 1 recheck: HF @Qwen still shows only 35B-A3B / FP8, no `qwen4-27b`; the Dec 20 on-stage relay remains unfulfilled and no official date has been given. The Dec 30 `GameAsset-dev/Qwen4-27B-A3B-REAP-NVFP4-QAT` is now 404 / delisted (dead link removed); see Avoid below for the "fake 27B" lineages.
+**Current assessment (Jan 2)**: code support is fully in place (transformers v5.26.0); **only the weights are missing**. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that **Qwen4-27B is expected to launch next week** together with the full Qwen4 family (🟡 on-stage relay; still no official announcement, no HF weights). On Dec 18 leaker shaun said **27B is still training, and whether it ships depends on RL progress**, and that 27B **does not use Engram** and denied a Loop architecture — consistent with the dense GDN+QSA architecture in the Dec 3 code. While waiting, a same-class 30B dense model is available as a reference (see "Same-class reference" below).
+Jan 2 recheck: HF @Qwen still shows only 35B-A3B / FP8, no `qwen4-27b`; the Dec 20 on-stage relay remains unfulfilled and no official date has been given. See Avoid below for the "fake 27B" lineages, the UD3.5 table above, and the [root small-footprint brief](../../README.md) for 24GB / 16–18GB stand-ins.
 Other new open-weight models — APUS Reflex4-10M (derived from Qwen4-35B-A3B, not 27B), Tencent Hy4.1 Flash and Ant Ling-3.3-flash (both Flash-tier references, not 27B peers) — are covered in the [peers page](../alternatives.md).
 
 <details><summary>Full news list with source links (click to expand)</summary>
 
 | Time | News | Grade | Source |
 |---|---|:---:|---|
-| **Jan 1** | Recheck: HF @Qwen still shows only `Qwen4-35B-A3B` / FP8, still no `qwen4-27b` weights or entry; no official announcement, Dec 20 on-stage relay unfulfilled | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
+| **Jan 2** | Recheck: HF @Qwen still shows only `Qwen4-35B-A3B` / FP8, still no `qwen4-27b` weights or entry; no official announcement, Dec 20 on-stage relay unfulfilled | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
+| **Jan 1** | Third-party 24GB cross-comparison (updated Jan 1) and early low-bit leads: Muse Glimmer 1.5-30B Q5_K_M ~43–45 tok/s leads, Gemma 4 26B-A4B UD-Q5_K_M ~142 tok/s, Qwen3.8-27B Q5_K_M ~41 tok/s, Qwen4-35B-A3B IQ4_XS ~134–146 tok/s; `QUASAR-QAT` Nano 95B-A7B MLX 2/3/4-bit and DFlash2-OPD GGUF watch-only — see [root table C](../../README.md) | 🟡 | [24GB cross-comp](https://studiotvai.com/best-llms-for/24gb-vram) |
 | **Dec 30** | `GameAsset-dev/Qwen4-27B-A3B-REAP-NVFP4-QAT` (created Dec 29 22:35 UTC): REAP-pruned `Qwen/Qwen4-35B-A3B` + NVFP4 QAT (`modelopt` 4-bit on the 40-layer MoE experts only; shared experts / vision / MTP unquantized), targeting Blackwell / DGX Spark / GB10 and Infernix / vLLM / SGLang; repo ~97.7GB (not runtime VRAM), Apache-2.0 — not official 27B; 404 / delisted on Jan 1 recheck | 🟢 | HF (delisted) |
 | **Dec 30** | **China Telecom open-weights Xing4.1-Flash** (Flash-tier reference, not 27B): 285B-A17B sparse MoE, 1M, Apache-2.0; AA Intelligence 33, SWE-Bench ProMax 65.6; BF16 ~8×80GB | 🟢 | [Official HF](https://huggingface.co/XingChen-AGI/Xing4.1-Flash) |
 | **Dec 28** | **Unsloth Dynamic v3.5 (UD3.5)**: new imatrix + dynamic layer quant for Qwen4-35B-A3B GGUF, 10–20% shorter thinking; UD-Q2_K_XL 15.7GB retains 95.06% of FP8, UD-Q4_K_XL 24.5GB 97.08%; Engram SSD offload enables 3-bit on 18GB RAM, 400–450 tok/s on RTX 5090 | 🟢 | [Unsloth docs](https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs) |
