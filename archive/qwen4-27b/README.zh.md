@@ -22,6 +22,8 @@
 |---|---|:---:|---|
 | **01-01** | 复查：HF @Qwen 仍仅 `Qwen4-35B-A3B` / FP8，仍无 `qwen4-27b` 权重 / 词条；官方无公告，12-20 现场转述未兑现 | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
 | **12-30** | `GameAsset-dev/Qwen4-27B-A3B-REAP-NVFP4-QAT`（UTC 12-29 22:35 建仓）：基于 `Qwen/Qwen4-35B-A3B` 的 REAP 剪枝 + NVFP4 QAT（`modelopt` 4-bit 仅量化 40 层 MoE 专家，共享专家 / 视觉 / MTP 不量化），面向 Blackwell / DGX Spark / GB10 与 Infernix / vLLM / SGLang；仓库约 97.7GB（非运行显存），Apache-2.0——非官方 27B；01-01 复查已 404 下架 | 🟢 | HF（已下架） |
+| **12-30** | **中国电信开源 Xing4.1-Flash**（Flash 档参照，非 27B）：285B-A17B 稀疏 MoE、1M、Apache-2.0；AA 智能指数 33、SWE-Bench ProMax 65.6；BF16 约需 8×80GB | 🟢 | [HF 官方](https://huggingface.co/XingChen-AGI/Xing4.1-Flash) |
+| **12-28** | **Unsloth Dynamic v3.5（UD3.5）**：Qwen4-35B-A3B GGUF 新 imatrix + 动态层量化，思维长度 −10~20%；UD-Q2_K_XL 15.7GB 保留 FP8 95.06%、UD-Q4_K_XL 24.5GB 97.08%；Engram 卸载 SSD 后 3-bit 可跑 18GB RAM，RTX 5090 达 400–450 tok/s | 🟢 | [Unsloth 文档](https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs) |
 | **12-27** | 「伪 27B」第二谱系：`InVRAM-Labs/Qwen4-27B-12GB-1M-Gauss8D-Coder-DevEdition` 基座实为 `Qwen/Qwen3.8-27B`，配置却写 `Qwen4ForConditionalGeneration`，以私有 `.g8d`（约 16.9GB）+ 外挂 `engram_coding_1.9g.bin` 宣称 12GB/1M；许可 `apache2-invram-binary` | 🟢 | [HF 模型卡](https://huggingface.co/InVRAM-Labs/Qwen4-27B-12GB-1M-Gauss8D-Coder-DevEdition) |
 | **12-24** | 35B 剪枝谱系延伸：`ManniX-ITA/Qwen4-27B-A3B-Coder-Ternary-GGUF` 在三值 QAD（PTQ1_0 / PQ2_0）上再量化（主体约 20.7GB，另带 ngram / 视觉分片，12-27 更新）；`mlx-community/Qwen4-35B-A3B-OptiQ-4bit-REAP-27B` 为 MLX 侧 REAP 剪枝版——同属衍生，非官方 27B | 🟢 | [Ternary GGUF](https://huggingface.co/ManniX-ITA/Qwen4-27B-A3B-Coder-Ternary-GGUF) · [MLX REAP-27B](https://huggingface.co/mlx-community/Qwen4-35B-A3B-OptiQ-4bit-REAP-27B) |
 | **12-24** | 蚂蚁 Ling-3.3-flash 560B-A25B 开源（Flash 档新参照，非 27B）：1M、图文、MIT；8×H200 满 1M | 🟢 | [HF](https://huggingface.co/inclusionAI/Ling-3.3-flash) · [专页](../alternatives.zh.md) |
@@ -83,6 +85,20 @@
 - **上手通道（12-20）**：Ollama 已上架 `ollama run muse-glimmer-1.5`，默认 19GB（4-bit）、1M 上下文、文本 / 图像；官方页标明 24GB GPU / 32GB Mac 可跑，支持工具调用与 low / medium / high / xhigh 推理档。
 - **速度代表（各自条件）**：RTX 4090 llama.cpp Q4_K + DFlash-2 code 190–222 tok/s；RTX 5090 32GB vLLM NVFP4 满 1M reasoning 341–376 tok/s；M5 Max muse-inference 55.6 tok/s @128（官方）。
 - ⚠ **不是 Qwen4-27B**：官方分不是对 27B 的预测；Flash 侧的大 MoE 参照（Mistral 5 Nano 95B / Mistral 5 Flash 422B / INTELLECT-4 / Cascade-3）见[根页同档参照专页](../alternatives.zh.md)。
+
+### 本地量化质量速递：Unsloth Dynamic v3.5（12-28，🟢）
+
+等 27B 期间，已开源的 Qwen4-35B-A3B 通过 UD3.5 明显提高了低体积档保真度；完整新模型 / 引擎速递见[首页表格](../../README.zh.md)：
+
+| UD3.5 档位（不含 Engram） | 体积 | FP8 综合保留率 | DeepSWE v1.1 | KLD (32K) |
+|---|---:|---:|---:|---:|
+| 官方 FP8（基线） | — | 100.00% | 65.49 | — |
+| UD-Q2_K_XL | 15.7 GB | 95.06% | 64.60 | 0.0271 |
+| UD-IQ3_S | 17.9 GB | 96.08% | 65.49 | 0.0181 |
+| UD-Q4_K_XL | 24.5 GB | 97.08% | 64.52 | 0.0096 |
+| UD-Q8_K_XL | 39.9 GB | 98.45% | 65.59 | 0.0055 |
+
+新 imatrix + 思维长度减少 10–20%；Engram（n-gram 表）可卸载 SSD 使 3-bit GGUF 可在 **18GB RAM** 运行，MTP 内置于每个量化档；RTX 5090 + UD-Q4_K_XL 在 Unsloth Desktop 达 **400–450 tok/s**。12-31 更新的 PolyStrata 已集成 UD3.5 与 DFlash2，可在一套前端里横向对比 Qwen4 / Muse / Hy4-Flash 等。
 
 ---
 
