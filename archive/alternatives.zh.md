@@ -1,6 +1,6 @@
 # Qwen4 27B / Flash 同档参照：Muse Glimmer 1.5-30B 与 Mistral 5 Nano 95B
 
-> 2026-12-31 · 相关页面：[Flash / Air 追踪](../README.zh.md) · [Qwen4-27B 追踪](./qwen4-27b/README.zh.md) · [English](./alternatives.md)
+> 2027-01-01 · 相关页面：[Flash / Air 追踪](../README.zh.md) · [Qwen4-27B 追踪](./qwen4-27b/README.zh.md) · [English](./alternatives.md)
 > 证据分级：🟢 一手（官方模型卡 / 官方文本表 / 官方仓库） · 🟡 线索 · 🔴 传闻 · ⚫ 空白。未发布型号不做数字外推。
 
 ## 为什么关注这两款（以及它们不是 Qwen4）
@@ -105,7 +105,7 @@ Qwen4 全系在 12-20 阿姆斯特丹现场被转述为「下周上线」（🟡
 ### 观察中：Kimi K3.2 Flash（12-22 发布，🟡 权重尚未落地）
 
 - 月之暗面 12-22 推出首款 Flash 档模型：**1M 上下文、原生文本 / 图像 / 视频输入**；官方自报 Terminal-Bench 4.1 60.6%（对比 DeepSeek-V4.1-Flash-1214 61.1%）、APEX-Agents 76.2%；API $0.30 / $1.20 每百万 token（缓存输入 $0.006）；已适配华为昇腾 950DT、平头哥真武 M890。
-- 官方称「未来几周内上线 API 并公开模型权重」；但截至 **12-31 HF `moonshotai` 组织仍无该仓库**，第三方目录已预标 Modified MIT / vLLM / SGLang。权重落地前**不作为本地替代**，仅作 Flash 档观察对象；届时再补规格、显存门槛与实测。
+- 官方称「未来几周内上线 API 并公开模型权重」；但截至 **01-01 HF `moonshotai` 组织仍无该仓库**，第三方目录已预标 Modified MIT / vLLM / SGLang。权重落地前**不作为本地替代**，仅作 Flash 档观察对象；届时再补规格、显存门槛与实测。
 
 > 以上均只作情报 / 选型参照，不进 Qwen4 估算线，也不与 Muse / Nano 做绝对分横比。
 
