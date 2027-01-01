@@ -1,7 +1,7 @@
 # Qwen4 27B / Flash / Air Forecast
 
 > Tracking the latest public leads on the unreleased **Qwen4-27B / Flash / Air** tiers · switches to measured results once weights land
-> Status: **watch** · Updated 2027-01-01 · [简体中文](./README.zh.md) · Merged from `qwen4-27b-forecast` + `qwen4-flash-air-forecast`
+> Status: **watch** · Updated 2027-01-02 · [简体中文](./README.zh.md) · Merged from `qwen4-27b-forecast` + `qwen4-flash-air-forecast`
 
 ## 🗂️ Scope
 
@@ -22,8 +22,8 @@
 
 > Blue cards are local alternatives and Qwen4-ecosystem derivatives (Ant Ling-3.3-flash on 12-24, Tencent Hy4.1 Flash on 12-24, APUS Reflex4-10M on 12-22, Muse Glimmer 1.5-30B on 12-18, Mistral 5 Nano 95B on 12-17), slotted into the timeline on their release dates; vendor-reported scores, direction only, not Qwen4 predictions. Details in the [peers page](./archive/alternatives.md).
 
-**Current assessment (Jan 1)**: Qwen4 Flash is **announced but not available** — no model ID, weights, pricing or spec sheet. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that the **full Qwen4 family launches next week** (27B alongside; 🟡 on-stage relay, still no official announcement), and the community spotted a `qwen4-omni-120b-think` pre-embedded config in qwen-code. On Dec 18 leaker shaun said he has information on **Flash** but is **unsure about Air** — Air=Flash remains speculation. The family has shipped Max (API-only) and 35B-A3B (open weights); Flash remains the top watch item.
-Jan 1 recheck: HF @Qwen still shows only 35B-A3B / FP8, all five candidate IDs are 404, and no official date has been announced (🟡 Dec 20 on-stage relay unfulfilled). Also: `GameAsset-dev/Qwen4-27B-A3B-REAP-NVFP4-QAT`, logged on Dec 30, is now 404 / delisted; the entry is kept as a cautionary note with the dead link removed.
+**Current assessment (Jan 2)**: Qwen4 Flash is **announced but not available** — no model ID, weights, pricing or spec sheet. On Dec 20 at the Amsterdam event, Qwen research scientist Guo Xudong relayed the CTO's line that the **full Qwen4 family launches next week** (27B alongside; 🟡 on-stage relay, still no official announcement), and the community spotted a `qwen4-omni-120b-think` pre-embedded config in qwen-code. On Dec 18 leaker shaun said he has information on **Flash** but is **unsure about Air** — Air=Flash remains speculation. The family has shipped Max (API-only) and 35B-A3B (open weights); Flash remains the top watch item.
+Jan 2 recheck: HF @Qwen still shows only 35B-A3B / FP8, all five candidate IDs are 404, and no official date has been announced (🟡 Dec 20 on-stage relay unfulfilled). A new "Small-footprint local stand-ins" table below summarizes 24GB / 16–18GB options for the 27B / Flash slots.
 Meanwhile, three open-weight peers/derivatives are tracked in the [peers page](./archive/alternatives.md): **Tencent Hy4.1 Flash 220B-A12B** (1M, INT4 + GGUF, Tencent Hy License — not MIT), **Ant Ling-3.3-flash 560B-A25B** (1M, MIT), and **APUS Reflex4-10M** (first second-party derivative of Qwen4-35B-A3B, Apache-2.0, 10M context).
 
 > Want a runnable stand-in while waiting? See "Open-model peers" below (Muse Glimmer 1.5-30B / Mistral 5 Nano 95B).
@@ -32,7 +32,8 @@ Meanwhile, three open-weight peers/derivatives are tracked in the [peers page](.
 
 | Time | News | Grade | Source |
 |---|---|:---:|---|
-| **Jan 1** | Recheck: HF @Qwen still shows only `Qwen4-35B-A3B` / FP8, all five candidate IDs 404, still no 27B / Flash / Air weights; no official announcement, Dec 20 on-stage relay unfulfilled | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
+| **Jan 2** | Recheck: HF @Qwen still shows only `Qwen4-35B-A3B` / FP8, all five candidate IDs 404, still no 27B / Flash / Air weights; no official announcement, Dec 20 on-stage relay unfulfilled | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
+| **Jan 1** | Third-party 24GB cross-comparison (updated Jan 1) and early low-bit leads: among fully resident 32K-context 24GB models, Muse Glimmer 1.5-30B Q5_K_M leads (~43–45 tok/s, score 1462), Gemma 4 26B-A4B UD-Q5_K_M ~142 tok/s, Qwen4-35B-A3B IQ4_XS ~134–146 tok/s; early `QUASAR-QAT` Nano 95B-A7B MLX 2/3/4-bit and `Scientist42` Qwen4-35B-A3B DFlash2-OPD GGUF — see table C below | 🟡 | [24GB cross-comp](https://studiotvai.com/best-llms-for/24gb-vram) · [aiunzipped](https://aiunzipped.com/models/best/macbook-air-24gb) |
 | **Dec 30** | 35B-pruning lineage adds REAP-NVFP4-QAT: `GameAsset-dev/Qwen4-27B-A3B-REAP-NVFP4-QAT` (created Dec 29 22:35 UTC) is based on `Qwen/Qwen4-35B-A3B`, with NVFP4 QAT (`modelopt` 4-bit on the 40-layer MoE experts only; shared experts / vision / MTP left unquantized), targeting Blackwell / DGX Spark / GB10 and Infernix / vLLM / SGLang; repo size ~97.7GB (not runtime VRAM), Apache-2.0 — **still not official 27B; 404 / delisted on Jan 1 recheck** | 🟢 | HF (delisted) |
 | **Dec 30** | **China Telecom open-weights Xing4.1-Flash**: 285B-A17B sparse MoE, 1M, **Apache-2.0**, trained on 8,192 Ascend 910C + MindSpore; AA Intelligence 33, vendor SWE-Bench ProMax 65.6; BF16 ~8×80GB (Flash-tier open reference, not consumer single-GPU) | 🟢 | [Official HF](https://huggingface.co/XingChen-AGI/Xing4.1-Flash) |
 | **Dec 28** | **Unsloth Dynamic v3.5 (UD3.5) released**: new imatrix + dynamic layer quant for Qwen4-35B-A3B GGUF, 10–20% shorter thinking; UD-Q2_K_XL 15.7GB retains 95.06% of FP8, UD-Q4_K_XL 24.5GB 97.08%; Engram SSD offload + built-in MTP, 400–450 tok/s on RTX 5090 | 🟢 | [Unsloth docs](https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs) |
@@ -115,6 +116,20 @@ Meanwhile, three open-weight peers/derivatives are tracked in the [peers page](.
 | **PolyStrata multi-engine local runner** (updated Dec 31 · MIT · 🟢) | C++, 3,369★; one front end covering Qwen4-35B-A3B / Muse-Glimmer-1.5-30B / Qwen3.8-Flash-Next / Hy4-Flash / GLM 5.3 Flash / DeepSeek V4 Flash; integrates UD3.5 GGUF, DFlash2 / DBlaze-FT, optional `--basinkv` / `--kv-block-cache` | Windows / Linux CUDA & HIP + macOS Metal, one-click install, local OpenAI/Anthropic API | Compare multiple stand-ins without rebuilding a runtime for every model | [GitHub](https://github.com/simplexai-labs/PolyStrata) |
 | **27B-class edge NPU multi-concurrency** (Dec 31 · 🟢) | AXERA `Qwen3.8-27B-AX8860-llama.cpp`: MXFP4 main 14.8GB + DFlash2 drafter 1.92GiB + vision encoder, 16-way adaptive speculative decoding | Vendor reports up to 575.0 tok/s aggregated (math) / 468.3 (composite peak) / 243.1 (mixed) at 16 concurrent streams | Reference for 27B-class NPU concurrency; specific to AX8860, not a general GPU result | [ModelScope](https://modelscope.cn/models/AXERA-TECH/Qwen3.8-27B-AX8860-llama.cpp) |
 | **UD quants now cover Muse / Nano peers** (Dec 19–21 · 🟢) | `unsloth/Muse-Glimmer-1.5-30B-GGUF`, `unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF` plus bnb-4bit builds | Per-tier Top-1 / speed matrices in the Muse / Nano sister benchmark repos | Both the 27B and Flash stand-in slots have consistent UD quant ladders ready to run | [Muse GGUF](https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF) · [Nano GGUF](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF) |
+
+### C. Small-footprint local stand-ins (24GB single GPU / 16–18GB RAM)
+
+> For "small weights, strong local quality": all entries below are **open-weighted** 27B / 30B / 35B-class models that fit on a single 24GB card or 16–18GB memory device. Speeds come from their own conditions (RTX 4090 32K-context cross-comparison / vendor measurements / modeled estimates) — **different protocols, not an absolute leaderboard**.
+
+| Model & recommended tier | Weight size / hardware | Speed (own conditions) | License & role | Source |
+|---|---|---|---|---|
+| **Muse Glimmer 1.5-30B** (UD GGUF Q5_K_M / INT4 QAT) | ~18–22 GiB; 24GB runs 512K (1M needs vision offload); Ollama 19GB | ~43–45 tok/s (4090, 24GB cross-comp); 4090 llama.cpp Q4_K + DFlash-2 190–222 tok/s (own condition) | Apache-2.0 · 30B dense, 1M+ text/image/video, **closest 27B usage stand-in** | [Sister repo](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks) · [24GB cross-comp](https://studiotvai.com/best-llms-for/24gb-vram) |
+| **Qwen4-35B-A3B** (UD3.5 UD-Q2_K_XL / IQ4_XS) | 15.7GB (UD-Q2_K_XL, excl. Engram) / ~21GB 4-bit (Engram 11.1 GiB SSD-offloadable) | RTX 5090 400–450 tok/s (UD3.5 + Unsloth Desktop); 4090 ~134–146 tok/s (IQ4_XS, 24GB cross-comp) | Apache-2.0 · same-architecture first open tier, not 27B / Flash | [UD3.5 docs](https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs) |
+| **Qwen3.8-27B** (Q5_K_M / MXFP4 14.8GB) | ~18GB (Q5_K_M); 14.8GB MXFP4 (AX8860 NPU package) | ~41 tok/s (4090, 24GB cross-comp); up to 575 tok/s aggregated at 16 streams (AX8860 NPU) | Apache-2.0 · previous-gen 27B dense, best coding pick in the cross-comp | [24GB cross-comp](https://studiotvai.com/best-llms-for/24gb-vram) · [ModelScope](https://modelscope.cn/models/AXERA-TECH/Qwen3.8-27B-AX8860-llama.cpp) |
+| **Gemma 4 26B-A4B** (UD-Q5_K_M / UD GGUF) | ~16GB | ~142 tok/s (4090, 24GB cross-comp) / ~168 tok/s (aiunzipped Q4 estimate) | Apache-2.0 · 26B MoE / 4B active, speed & math standout | [24GB cross-comp](https://studiotvai.com/best-llms-for/24gb-vram) |
+| **Inkling-2-Mini** (UD GGUF Q5_K_M) | ~16GB (fits 24GB Mac / 16.8GB usable tier) | ~102 tok/s (4090, 24GB cross-comp) / ~199 tok/s (aiunzipped Q4 estimate) | Apache-2.0 · 26B MoE / 3.4B active, strong Apple-memory choice | [aiunzipped](https://aiunzipped.com/models/best/macbook-air-24gb) |
+| **GLM-4.7-Flash 31B-A3.6B** / **Nemotron 3.5 Lightning 30B-A3B** | Q4_K_M / IQ4_XS, 24GB single GPU | ~161 / ~184 tok/s (4090, 24GB cross-comp) | Low-activation MoE · low-bar Flash-route references | [24GB cross-comp](https://studiotvai.com/best-llms-for/24gb-vram) |
+| 🟡 **Jan 1 early low-bit leads** (no independent quality data) | `QUASAR-QAT` Nano 95B-A7B MLX 2/3/4-bit (3-bit ~49GB, Apple unified memory); `Scientist42` Qwen4-35B-A3B DFlash2-OPD Q4_K_M GGUF | No independent reproduction yet | Watch only, not recommended tiers | [QUASAR 3-bit](https://huggingface.co/QUASAR-QAT/NemoChonk-Nano-95B-A7B-Preview-MLX-3bit) |
 
 ---
 
