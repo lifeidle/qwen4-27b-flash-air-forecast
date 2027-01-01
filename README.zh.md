@@ -34,6 +34,8 @@
 |---|---|:---:|---|
 | **01-01** | 复查：HF @Qwen 仍仅 `Qwen4-35B-A3B` / FP8，五个候选 model ID 全 404，仍无 27B / Flash / Air 权重；官方无公告，12-20 现场转述未兑现 | 🟢 | [HF @Qwen](https://huggingface.co/Qwen) |
 | **12-30** | 35B 剪枝谱系新增 REAP-NVFP4-QAT：`GameAsset-dev/Qwen4-27B-A3B-REAP-NVFP4-QAT`（UTC 12-29 22:35 建仓）基于 `Qwen/Qwen4-35B-A3B`，NVFP4 QAT（`modelopt` 4-bit 仅量化 40 层 MoE 专家，共享专家 / 视觉 / MTP 不量化），面向 Blackwell / DGX Spark / GB10 与 Infernix / vLLM / SGLang；仓库占用约 97.7GB（非运行显存），Apache-2.0——**仍非官方 27B；01-01 复查已 404 下架** | 🟢 | HF（已下架） |
+| **12-30** | **中国电信开源 Xing4.1-Flash**：285B-A17B 稀疏 MoE、1M、**Apache-2.0**，8192×昇腾 910C + MindSpore 训练；AA 智能指数 33、官方 SWE-Bench ProMax 65.6；BF16 约需 8×80GB（Flash 档开源参照，非消费级单卡） | 🟢 | [HF 官方](https://huggingface.co/XingChen-AGI/Xing4.1-Flash) |
+| **12-28** | **Unsloth Dynamic v3.5（UD3.5）发布**：Qwen4-35B-A3B GGUF 新 imatrix 与动态层量化，思维长度 −10~20%；UD-Q2_K_XL 15.7GB 保留 FP8 95.06%、UD-Q4_K_XL 24.5GB 97.08%；Engram 可卸载 SSD、内置 MTP，RTX 5090 达 400–450 tok/s | 🟢 | [Unsloth 文档](https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs) |
 | **12-27** | 「伪 27B」出现第二谱系：`InVRAM-Labs/Qwen4-27B-12GB-1M-Gauss8D-Coder-DevEdition` 基座实为 `Qwen/Qwen3.8-27B`，配置却写 `Qwen4ForConditionalGeneration`，以私有 `.g8d` + 外挂 `engram_coding_1.9g.bin` 宣称 12GB/1M；另有 12-24 三值 QAD 与 MLX REAP-27B 延续 35B 剪枝谱系——**均非官方 27B** | 🟢 | [HF 模型卡](https://huggingface.co/InVRAM-Labs/Qwen4-27B-12GB-1M-Gauss8D-Coder-DevEdition) |
 | **12-24** | **蚂蚁 Ling-3.3-flash 560B-A25B 开源**（MIT、FP8、1M、图文）：Terminal-Bench-Science 0.1 39.0%（前代 19.1%）、HLE Diamond 37.1%；官方 SGLang 8×H200 满 1M，社区 GGUF IQ2_S 约 171GB；Flash 档 MIT 新参照 | 🟢 | [HF 官方](https://huggingface.co/inclusionAI/Ling-3.3-flash) · [专页](./archive/alternatives.zh.md) |
 | **12-24** | **腾讯 Hy4.1 Flash 220B-A12B 开源**：220B 总参（含 63.5B Engram）/ 12B 激活 MoE、1M、图文；OSWorld 2.1 74.9%；官方 INT4 + GGUF + vLLM/SGLang 配方；许可 **Tencent Hy License**（非 MIT / 非 Apache），为 Qwen4 Flash 路线最直接的新参照 | 🟢 | [HF Instruct](https://huggingface.co/tencent/Hy4.1-flash) · [专页](./archive/alternatives.zh.md) |
@@ -90,6 +92,29 @@
 - **已可一键试**：Ollama 已上架 `ollama run muse-glimmer-1.5`（19GB · 1M · 图文，12-20）与 `ollama run mistral-5-nano`（53–54GB · 1M，12-21）；同门 `mistral-5-flash`（232–234GB）一并上架。
 - 同期更大的 **Mistral 5 Flash 422B-A24B**（422.1B / 24.1B 激活，AA 40.4，1M）与 **INTELLECT-4**（284B-A13B，MIT，1M，基于 DeepSeek-V4-Flash）、**NVIDIA Cascade-3-30B-A3B** 也在[专页](./archive/alternatives.zh.md)收录，作为 Flash / 30B 档观察对象。
 - ⚠ 以上均为跨发布方、各自 harness 的官方自报分；**不能当 Qwen4-27B / Flash 的预测，也不要拼成绝对总榜**。量化 × 硬件 × 引擎实测矩阵见各自的姊妹基准仓（专页附链接）。
+
+---
+
+## 🆕 新模型与本地部署质量速递（12-22 → 01-01）
+
+> 与上方「同档参照」互补：这里收录**近期新发布的模型动态**与**直接提升本地运行质量的量化 / 引擎进展**。数字均来自一手模型卡 / 官方文档或注明的第三方榜单，**不外推为 Qwen4-27B / Flash 的预测**。
+
+### A. 近期新模型
+
+| 模型 / 日期 | 规格与许可 | 关键分（各自口径） | 本地可用性 | 来源 |
+|---|---|---|---|---|
+| **Kimi K3.2 Flash**（12-22 · 月之暗面 · 🟡 权重未落地） | 首款 Flash 档；1.05M 上下文、文本 / 图像 / 视频；API ¥2 / ¥8 每百万 token（$0.30 / $1.20） | 官方 TB 4.1 60.6%、APEX-Agents 76.2%；AA 智能指数 44 / 编程 47；Arena 网页编程榜前五 | 官方称「未来几周开放权重」，01-01 HF `moonshotai` 仍无仓库 → **暂不可本地部署**；已适配昇腾 950DT / 真武 M890 | [专页观察](./archive/alternatives.zh.md) · [AA 镜像](https://arena.atease.dev/aa/) |
+| **Xing4.1-Flash**（12-30 · 中国电信星辰 AGI · 🟢 已开源） | 285B 总参 / 17B 激活稀疏 MoE、1M、**Apache-2.0**；8192×昇腾 910C + MindSpore 训练；MLA + DSA + IndexShare（每 4 层共享 Top-K 索引，Indexer 执行次数 −75%） | AA 智能指数 33；官方 SWE-Bench ProMax 65.6（同表 DeepSeek-V4.1-Flash-1017 为 45） | PyTorch safetensors / MindSpore 权重，Transformers / vLLM / SGLang 加载；BF16 约需 8×80GB → **Flash 档开源参照，非消费级单卡**；社区已有 GGUF / NVFP4 早期量化 | [HF 官方](https://huggingface.co/XingChen-AGI/Xing4.1-Flash) |
+
+### B. 本地量化与运行质量
+
+| 进展 / 日期 | 核心改进 | 关键实测（一手） | 对你意味着什么 | 来源 |
+|---|---|---|---|---|
+| **Unsloth Dynamic v3.5（UD3.5）**（12-28 发布 / 12-29 更新 · 🟢） | 首发 `unsloth/Qwen4-35B-A3B-GGUF`；新 imatrix（样本外 agentic coding / 推理 + 10+ 语言聊天、指令、JSON）；思维长度减少 10–20%、更接近 FP8 | 16–19GB 同体积 KLD 比 GSQ-RCO 低 11–23%；UD-IQ2_XS 12.5GB 保留 FP8 **93.35%**、UD-Q2_K_XL 15.7GB **95.06%**（DeepSWE 64.60% vs FP8 65.49%）、UD-IQ3_S 17.9GB **96.08%**、UD-Q4_K_XL 24.5GB **97.08%**、UD-Q8_K_XL 39.9GB **98.45%** | 16GB RAM 档也能跑近满血 Qwen4；UD-Q5_K_S / Q5_K_M / Q6_K_XL 本轮暂未更新 | [Unsloth 文档](https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs) · [HF 权重](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) |
+| **Engram SSD 卸载 + 内置 MTP + 引擎提速**（12-28～30 · 🟢） | Engram（n-gram 表）可卸载到 SSD 以降低 RAM/VRAM；MTP 已内置每个量化档；Unsloth Desktop 自动完成卸载 | 3-bit GGUF 可在 **18GB RAM** 运行；RTX 5090 + UD-Q4_K_XL 经 Unsloth Desktop / `unsloth run` 达 **400–450 tok/s**（高吞吐 vLLM 每任务 150–250） | 等 27B / Flash 期间，先用 35B-A3B 的实际硬件门槛明显下降 | [HF 模型卡](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) |
+| **PolyStrata 多引擎本地运行器**（12-31 更新 · MIT · 🟢） | C++、3,369★；一套前端覆盖 Qwen4-35B-A3B / Muse-Glimmer-1.5-30B / Qwen3.8-Flash-Next / Hy4-Flash / GLM 5.3 Flash / DeepSeek V4 Flash；集成 UD3.5 GGUF、DFlash2 / DBlaze-FT、可选 `--basinkv` / `--kv-block-cache` | Windows / Linux CUDA & HIP + macOS Metal，一键安装，本地 OpenAI/Anthropic API | 横向对比多款替代模型时不必每换一个模型重搭运行时 | [GitHub](https://github.com/simplexai-labs/PolyStrata) |
+| **27B 档端侧 NPU 多并发**（12-31 · 🟢） | AXERA `Qwen3.8-27B-AX8860-llama.cpp`：MXFP4 主权重 14.8GB + DFlash2 草稿 1.92GiB + 视觉编码器，16 路并发自适应投机 | 官方称 16 路并发聚合解码最高 575.0 tok/s（数学）/ 468.3（综合峰值）/ 243.1（混合负载） | 27B 档端侧 NPU 并发参考；限 AX8860 平台，非通用 GPU 结论 | [ModelScope](https://modelscope.cn/models/AXERA-TECH/Qwen3.8-27B-AX8860-llama.cpp) |
+| **UD 量化已覆盖 Muse / Nano 参照模型**（12-19～21 · 🟢） | `unsloth/Muse-Glimmer-1.5-30B-GGUF`、`unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF` 及 bnb-4bit 版 | 逐档 Top-1 / 速度矩阵见 muse / nano 姊妹基准仓 | 27B 与 Flash 两个替代位都有统一口径的 UD 量化可直接上手 | [Muse GGUF](https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF) · [Nano GGUF](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF) |
 
 ---
 
